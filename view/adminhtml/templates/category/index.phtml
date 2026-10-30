@@ -1,0 +1,129 @@
+<?php
+/**
+ * SMCstylus_ProductFeed – Categories Mapping.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-feed
+ */
+declare(strict_types=1);
+
+/** @var \SMCstylus\ProductFeed\Block\Adminhtml\Category\Index $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$e = static fn($v) => $escaper->escapeHtml((string)$v);
+$a = static fn($v) => $escaper->escapeHtmlAttr((string)$v);
+$stores = $block->stores();
+$feeds = $block->feedOptions();
+$locales = $block->locales();
+$locale = $block->locale();
+$rows = $locale !== '' ? $block->rows() : [];
+$canEdit = $block->canEdit();
+$config = [
+    'searchUrl' => $block->url('search'),
+    'locale' => $locale,
+    'canEdit' => $canEdit,
+    'text' => [
+        'google' => (string)__('Google id %1'),
+        'own' => (string)__('Own name'),
+        'none' => (string)__('No match. Keep typing, or leave your own text as the name.'),
+        'changes' => (string)__('%1 unsaved'),
+        'leave' => (string)__('You have unsaved changes. Leave without saving?'),
+        'failed' => (string)__('The search could not be loaded.'),
+    ],
+];
+?>
+<div class="smcpf-cat" data-mage-init="<?= $a(json_encode(['SMCstylus_ProductFeed/js/category' => $config], JSON_UNESCAPED_SLASHES)) ?>">
+    <div class="smcpf-cat-head">
+        <form class="smcpf-cat-filters" method="get" action="<?= $a($block->url('index')) ?>" data-filters>
+            <label class="smcpf-cat-f"><span><?= $e(__('Store')) ?></span>
+                <select class="admin__control-select" name="store">
+                    <?php foreach ($stores as $id => $label): ?>
+                        <option value="<?= $a($id) ?>"<?= $id === $block->storeId() ? ' selected' : '' ?>><?= $e($label) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
+            <label class="smcpf-cat-f"><span><?= $e(__('Feed')) ?></span>
+                <select class="admin__control-select" name="feed">
+                    <option value="0"><?= $e(__('All feeds')) ?></option>
+                    <?php foreach ($feeds as $id => $name): ?>
+                        <option value="<?= $a($id) ?>"<?= $id === $block->feedId() ? ' selected' : '' ?>><?= $e($name) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
+            <?php if ($locales): ?>
+                <label class="smcpf-cat-f"><span><?= $e(__('Category list')) ?></span>
+                    <select class="admin__control-select" name="locale">
+                        <?php foreach ($locales as $l): ?>
+                            <option value="<?= $a($l) ?>"<?= $l === $locale ? ' selected' : '' ?>><?= $e($l) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
+            <?php endif; ?>
+            <noscript><button type="submit" class="action-default"><span><?= $e(__('Show')) ?></span></button></noscript>
+        </form>
+        <?php if ($canEdit): ?>
+            <form method="post" action="<?= $a($block->url('download')) ?>" class="smcpf-cat-dl">
+                <input type="hidden" name="form_key" value="<?= $a($block->getFormKey()) ?>">
+                <input type="hidden" name="store" value="<?= $a($block->storeId()) ?>">
+                <input type="hidden" name="feed" value="<?= $a($block->feedId()) ?>">
+                <button type="submit" class="action-default" data-busy-text="<?= $a(__('Downloading...')) ?>"><span><?= $e($locales ? __('Update Google category lists') : __('Download Google category lists')) ?></span></button>
+            </form>
+            <p class="smcpf-muted"><?= $e(__('Downloading the lists from Google can take up to a few minutes.')) ?></p>
+        <?php endif; ?>
+    </div>
+
+    <?php if ($locale === ''): ?>
+        <div class="smcpf-cat-empty">
+            <p class="smcpf-cat-empty-title"><?= $e(__('The Google category lists are not downloaded yet')) ?></p>
+            <p class="smcpf-muted"><?= $e(__('They come straight from Google and are kept on this server only. Download them once, then search them here.')) ?></p>
+            <?php if (!$canEdit): ?>
+                <p class="smcpf-muted"><?= $e(__('Ask someone who can edit feeds to download them.')) ?></p>
+            <?php endif; ?>
+        </div>
+    <?php elseif (!$rows): ?>
+        <div class="smcpf-cat-empty"><p class="smcpf-cat-empty-title"><?= $e(__('This store has no categories')) ?></p></div>
+    <?php else: ?>
+        <form method="post" action="<?= $a($block->url('save')) ?>" data-save-form>
+            <input type="hidden" name="form_key" value="<?= $a($block->getFormKey()) ?>">
+            <input type="hidden" name="store" value="<?= $a($block->storeId()) ?>">
+            <input type="hidden" name="feed" value="<?= $a($block->feedId()) ?>">
+            <input type="hidden" name="locale" value="<?= $a($locale) ?>">
+            <p class="smcpf-muted smcpf-cat-help">
+                <?= $e($block->feedId()
+                    ? __('Only for this feed. A category left empty uses the "All feeds" value shown under it.')
+                    : __('For every feed that has no mapping of its own. A subcategory without a value uses its parent\'s.')) ?>
+            </p>
+            <div class="smcpf-cat-list" role="table" aria-label="<?= $a(__('Categories Mapping')) ?>">
+                <div class="smcpf-cat-row smcpf-cat-hd" role="row">
+                    <span role="columnheader"><?= $e(__('Store category')) ?></span>
+                    <span role="columnheader"><?= $e(__('Channel category')) ?></span>
+                    <span role="columnheader"><?= $e(__('Leave out')) ?></span>
+                </div>
+                <?php foreach ($rows as $cid => $r): ?>
+                    <div class="smcpf-cat-row<?= $r['skip'] ? ' is-skipped' : '' ?>" role="row" data-cid="<?= $a($cid) ?>" data-id="<?= $a($r['id']) ?>">
+                        <span class="smcpf-cat-name" role="cell" data-level="<?= $a(max(0, min(8, $r['level'] - 2))) ?>"><?= $e($r['name']) ?></span>
+                        <span class="smcpf-cat-pick" role="cell">
+                            <input type="text" class="admin__control-text smcpf-cat-input" autocomplete="off" value="<?= $a($r['id'] !== '' ? $r['id'] . ' - ' . $r['path'] : $r['path']) ?>"
+                                   role="combobox" aria-expanded="false" aria-autocomplete="list" aria-label="<?= $a(__('Channel category of %1', $r['name'])) ?>"
+                                   placeholder="<?= $a(__('Search the list, or type your own name')) ?>"<?= $canEdit ? '' : ' readonly' ?>>
+                            <span class="smcpf-pill smcpf-cat-state" aria-live="polite"></span>
+                            <?php if ($r['inherited'] !== ''): ?>
+                                <span class="smcpf-cat-inh"><?= $e(__('All feeds: %1', $r['inherited'])) ?></span>
+                            <?php endif; ?>
+                            <ul class="smcpf-cat-menu" role="listbox" hidden></ul>
+                        </span>
+                        <label class="smcpf-cat-skip" role="cell"><input type="checkbox" class="smcpf-cat-skipbox"<?= $r['skip'] ? ' checked' : '' ?><?= $canEdit ? '' : ' disabled' ?>
+                               aria-label="<?= $a(__('Leave out %1', $r['name'])) ?>"></label>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+            <?php if ($canEdit): ?>
+                <div class="smcpf-cat-bar">
+                    <span class="smcpf-cat-count" data-count aria-live="polite"></span>
+                    <button type="submit" class="action-primary" data-save disabled><span><?= $e(__('Save mapping')) ?></span></button>
+                </div>
+            <?php endif; ?>
+        </form>
+    <?php endif; ?>
+</div>

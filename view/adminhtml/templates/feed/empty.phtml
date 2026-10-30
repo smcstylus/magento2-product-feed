@@ -1,0 +1,22 @@
+<?php
+/**
+ * SMCstylus_ProductFeed – Feeds list empty state.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-feed
+ */
+declare(strict_types=1);
+
+/** @var \SMCstylus\ProductFeed\Block\Adminhtml\Feed\EmptyState $block */
+/** @var \Magento\Framework\Escaper $escaper */
+if ($block->hasFeeds()) {
+    return;
+}
+?>
+<div class="smcpf-empty">
+    <p class="smcpf-empty-title"><?= $escaper->escapeHtml(__('No feeds yet')) ?></p>
+    <p><?= $escaper->escapeHtml(__('A feed is the product file a channel such as Google reads. Create the first one in three short steps.')) ?></p>
+    <a class="action-primary" href="<?= $escaper->escapeUrl($block->wizardUrl()) ?>"><?= $escaper->escapeHtml(__('New feed')) ?></a>
+</div>

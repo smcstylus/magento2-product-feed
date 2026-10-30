@@ -1,0 +1,18 @@
+{
+    "order": 90,
+    "label": "Plain file",
+    "description": "CSV with the basics, for any other channel.",
+    "mark": "CSV",
+    "tone": "c",
+    "format": "csv",
+    "filename": "products.csv",
+    "preview": ["sku", "name", "price", "url", "image"],
+    "inputs": [],
+    "fields": [
+        {"type": "field", "tag": "sku", "source": {"kind": "attribute", "code": "sku"}},
+        {"type": "field", "tag": "name", "source": {"kind": "attribute", "code": "name"}, "modifiers": ["strip_tags", "trim"]},
+        {"type": "field", "tag": "price", "source": {"kind": "computed", "code": "final_price"}},
+        {"type": "field", "tag": "url", "source": {"kind": "computed", "code": "url_short"}, "parent": "yes"},
+        {"type": "field", "tag": "image", "source": {"kind": "computed", "code": "image_base"}, "parent": "if_empty"}
+    ]
+}

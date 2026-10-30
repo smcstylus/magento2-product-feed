@@ -1,0 +1,23 @@
+{
+    "order": 91,
+    "label": "Plain XML file",
+    "description": "XML with the basics, for any other channel.",
+    "mark": "XML",
+    "tone": "c",
+    "format": "xml",
+    "filename": "products.xml",
+    "preview": ["sku", "name", "price", "url", "image"],
+    "inputs": [],
+    "content": {
+        "header": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<products>\n",
+        "footer": "</products>\n",
+        "item_tag": "product"
+    },
+    "fields": [
+        {"type": "field", "tag": "sku", "source": {"kind": "attribute", "code": "sku"}},
+        {"type": "field", "tag": "name", "source": {"kind": "attribute", "code": "name"}, "modifiers": ["strip_tags", "trim"], "cdata": true},
+        {"type": "field", "tag": "price", "source": {"kind": "computed", "code": "final_price"}},
+        {"type": "field", "tag": "url", "source": {"kind": "computed", "code": "url_short"}, "parent": "yes"},
+        {"type": "field", "tag": "image", "source": {"kind": "computed", "code": "image_base"}, "parent": "if_empty"}
+    ]
+}

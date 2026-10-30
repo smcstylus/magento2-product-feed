@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_ProductFeed – Email templates.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-feed
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="smc_product_feed_alerts_email_template" label="Product Feed: Alert" file="alert.html"
+              type="html" module="SMCstylus_ProductFeed" area="frontend"/>
+    <template id="smc_product_feed_digest_email_template" label="Product Feed: Several Alerts" file="digest.html"
+              type="html" module="SMCstylus_ProductFeed" area="frontend"/>
+    <template id="smc_product_feed_success_email_template" label="Product Feed: Feed Published" file="success.html"
+              type="html" module="SMCstylus_ProductFeed" area="frontend"/>
+</config>

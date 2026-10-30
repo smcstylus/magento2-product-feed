@@ -1,0 +1,30 @@
+{
+    "order": 20,
+    "label": "Facebook and Instagram (Meta catalog)",
+    "description": "CSV in the Meta catalog columns, checked on every product.",
+    "mark": "M",
+    "tone": "m",
+    "format": "csv",
+    "filename": "meta.csv",
+    "preview": ["id", "title", "price", "availability", "image_link"],
+    "inputs": [
+        {"code": "brand_attr", "type": "attribute", "label": "Brand comes from", "required": true, "default": ["brand_logo", "manufacturer"]}
+    ],
+    "fields": [
+        {"type": "field", "tag": "id", "source": {"kind": "attribute", "code": "sku"}},
+        {"type": "field", "tag": "title", "source": {"kind": "attribute", "code": "name"}, "modifiers": ["strip_tags", "length:200", "trim"]},
+        {"type": "field", "tag": "description", "source": {"kind": "attribute", "code": "description|meta_description|short_description"}, "modifiers": ["strip_tags", "length:9999", "trim"]},
+        {"type": "field", "tag": "availability", "source": {"kind": "computed", "code": "stock_status"}, "modifiers": ["replace:1^in stock", "replace:0^out of stock"]},
+        {"type": "static", "tag": "condition", "source": {"kind": "static", "code": "new"}},
+        {"type": "field", "tag": "price", "source": {"kind": "computed", "code": "regular_price"}, "modifiers": ["price"]},
+        {"type": "field", "tag": "sale_price", "source": {"kind": "computed", "code": "sale_price_if_lower"}, "modifiers": ["price"], "optional": true},
+        {"type": "field", "tag": "link", "source": {"kind": "computed", "code": "url_short"}, "parent": "yes"},
+        {"type": "field", "tag": "image_link", "source": {"kind": "computed", "code": "image_main"}, "parent": "if_empty"},
+        {"type": "repeat", "tag": "additional_image_link", "source": {"kind": "computed", "code": "image_base"}, "repeat": {"from": "gallery", "max": 10}},
+        {"type": "field", "tag": "brand", "source": {"kind": "attribute", "code": "{brand_attr}"}},
+        {"type": "field", "tag": "google_product_category", "source": {"kind": "computed", "code": "category_mapped"}, "optional": true},
+        {"type": "field", "tag": "product_type", "source": {"kind": "computed", "code": "category_path"}, "optional": true},
+        {"type": "field", "tag": "item_group_id", "source": {"kind": "computed", "code": "item_group_id"}, "optional": true},
+        {"type": "field", "tag": "quantity_to_sell_on_facebook", "source": {"kind": "computed", "code": "qty"}, "modifiers": ["integer"], "optional": true}
+    ]
+}

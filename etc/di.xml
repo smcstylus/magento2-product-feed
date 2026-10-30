@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_ProductFeed – DI.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-feed
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="SMCstylus\ProductFeed\Model\Condition\ConditionApplierInterface" type="SMCstylus\ProductFeed\Model\ConditionApplier"/>
+    <preference for="SMCstylus\ProductFeed\Model\Calculated\CalculatedValueInterface" type="SMCstylus\ProductFeed\Model\Calculated\Evaluator"/>
+    <preference for="SMCstylus\ProductFeed\Model\Modifier\ChainInterface" type="SMCstylus\ProductFeed\Model\Modifier\Chain"/>
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="smcstylus_feed_generate" xsi:type="object">SMCstylus\ProductFeed\Console\Command\Generate</item>
+                <item name="smcstylus_feed_list" xsi:type="object">SMCstylus\ProductFeed\Console\Command\ListFeeds</item>
+                <item name="smcstylus_feed_import_amasty" xsi:type="object">SMCstylus\ProductFeed\Console\Command\ImportAmasty</item>
+                <item name="smcstylus_feed_import_magebees_templates" xsi:type="object">SMCstylus\ProductFeed\Console\Command\ImportMagebeesTemplates</item>
+                <item name="smcstylus_feed_taxonomy_update" xsi:type="object">SMCstylus\ProductFeed\Console\Command\TaxonomyUpdate</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="SMCstylus\ProductFeed\Ui\DataProvider\FeedDataProvider">
+        <arguments>
+            <argument name="name" xsi:type="string">smcproductfeed_feed_listing_data_source</argument>
+            <argument name="primaryFieldName" xsi:type="string">feed_id</argument>
+            <argument name="requestFieldName" xsi:type="string">id</argument>
+        </arguments>
+    </type>
+</config>

@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_ProductFeed – New feed wizard layout.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-feed
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      layout="admin-1column"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="smc_admin_page"/>
+    <head>
+        <css src="SMCstylus_ProductFeed::css/wizard.css"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="SMCstylus\ProductFeed\Block\Adminhtml\Wizard\Form" name="smcstylus_productfeed_wizard"
+                   template="SMCstylus_ProductFeed::wizard/form.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

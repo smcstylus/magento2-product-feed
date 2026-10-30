@@ -1,0 +1,94 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_ProductFeed – System Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-feed
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="smc_product_feed" translate="label" sortOrder="270" showInDefault="1">
+            <label>Product Feed</label>
+            <tab>smcstylus</tab>
+            <resource>SMCstylus_ProductFeed::config</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1">
+                <label>General</label>
+                <field id="batch_size" translate="label comment" type="text" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Products per Batch</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>How many products are read and written at a time.</comment>
+                </field>
+                <field id="budget_seconds" translate="label comment" type="text" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Default Time Budget (seconds)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>A run that takes longer stops and goes on at the next cron run. Can be set for each feed.</comment>
+                </field>
+            </group>
+            <group id="safety" translate="label comment" sortOrder="20" showInDefault="1">
+                <label>Safety</label>
+                <comment>Default thresholds; each feed can use its own. A feed that breaks them is not published.</comment>
+                <field id="stale_days" translate="label comment" type="text" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Feed Is Late After (days)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>A feed that is read but not refreshed for this long raises an alert.</comment>
+                </field>
+                <field id="used_window_days" translate="label comment" type="text" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Feed Counts as Read For (days)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>A feed downloaded in this window by an outside reader is in use.</comment>
+                </field>
+                <field id="unused_days" translate="label comment" type="text" sortOrder="30" showInDefault="1" canRestore="1">
+                    <label>Feed Counts as Unused After (days)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>Not downloaded for this long.</comment>
+                </field>
+                <field id="drop_percent" translate="label comment" type="text" sortOrder="40" showInDefault="1" canRestore="1">
+                    <label>Product Count Drop (%)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>Do not publish when the number of products falls by more than this.</comment>
+                </field>
+                <field id="missing_percent" translate="label comment" type="text" sortOrder="50" showInDefault="1" canRestore="1">
+                    <label>Missing Required Fields (%)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>Do not publish when more than this share of products miss a required field.</comment>
+                </field>
+            </group>
+            <group id="alerts" translate="label comment" sortOrder="30" showInDefault="1">
+                <label>Alerts</label>
+                <comment>One email per problem when it starts and one when it is over.</comment>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="recipients" translate="label comment" type="text" sortOrder="20" showInDefault="1">
+                    <label>Recipients</label>
+                    <comment>Email addresses separated by commas. Alerts are sent only when at least one valid address is set.</comment>
+                </field>
+                <field id="sender" translate="label" type="select" sortOrder="30" showInDefault="1" canRestore="1">
+                    <label>Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                </field>
+                <field id="email_template" translate="label" type="select" sortOrder="40" showInDefault="1" canRestore="1">
+                    <label>Email Template</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+            </group>
+            <group id="retention" translate="label" sortOrder="40" showInDefault="1">
+                <label>Retention</label>
+                <field id="download_days" translate="label" type="text" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Keep Download Log (days)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                </field>
+                <field id="run_days" translate="label" type="text" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Keep Run History (days)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

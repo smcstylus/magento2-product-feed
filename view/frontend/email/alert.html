@@ -1,0 +1,46 @@
+<!--
+/**
+ * SMCstylus_ProductFeed – Alert email.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-feed
+ */
+-->
+<!--@subject {{var subject}} @-->
+<!--@vars {
+"var subject":"Subject line",
+"var headline":"What happened, one line",
+"var summary":"Explanation",
+"var status_label":"Open or Resolved",
+"var opened_at":"When it started (UTC)",
+"var resolved_at":"When it ended (UTC), empty while open",
+"var details":"Last message",
+"var feeds_url":"Link to the Feeds page in the admin"
+} @-->
+{{template config_path="design/email/header_template"}}
+
+<table>
+    <tr class="email-intro">
+        <td>
+            <p class="greeting">{{var headline}}</p>
+            <p>{{var summary}}</p>
+        </td>
+    </tr>
+    <tr class="email-information">
+        <td>
+            <p><strong>{{trans "Status"}}:</strong> {{var status_label}}</p>
+            <p><strong>{{trans "Since"}}:</strong> {{var opened_at}} UTC</p>
+            {{if resolved_at}}
+            <p><strong>{{trans "Resolved"}}:</strong> {{var resolved_at}} UTC</p>
+            {{/if}}
+            {{if details}}
+            <p><strong>{{trans "Details"}}:</strong> {{var details}}</p>
+            {{/if}}
+            <p><a href="{{var feeds_url}}">{{trans "Open the Feeds page"}}</a></p>
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}

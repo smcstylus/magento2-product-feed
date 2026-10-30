@@ -1,0 +1,21 @@
+{
+    "order": 60,
+    "label": "Roomvo",
+    "description": "The product id, title and link Roomvo reads, as the Magebees Roomvo feeds had them.",
+    "mark": "R",
+    "tone": "r",
+    "format": "xml",
+    "filename": "roomvo.xml",
+    "preview": ["g:id", "title", "link"],
+    "inputs": [],
+    "content": {
+        "header": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\" xmlns:g=\"http://base.google.com/ns/1.0\">\n<channel>\n<title>{{store_name}}</title>\n<link>{{store_url}}</link>\n<description>Roomvo product feed</description>\n",
+        "footer": "</channel>\n</rss>\n",
+        "item_tag": "item"
+    },
+    "fields": [
+        {"type": "field", "tag": "g:id", "source": {"kind": "attribute", "code": "sku"}},
+        {"type": "field", "tag": "title", "source": {"kind": "attribute", "code": "name"}, "modifiers": ["length:150"], "cdata": true},
+        {"type": "field", "tag": "link", "source": {"kind": "computed", "code": "url_short"}, "parent": "yes", "cdata": true}
+    ]
+}

@@ -1,0 +1,34 @@
+<!--
+/**
+ * SMCstylus_ProductFeed – Several alerts email.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-feed
+ */
+-->
+<!--@subject {{var subject}} @-->
+<!--@vars {
+"var subject":"Subject line",
+"var headline":"Summary line",
+"var lines":"One problem per line",
+"var feeds_url":"Link to the Feeds page in the admin"
+} @-->
+{{template config_path="design/email/header_template"}}
+
+<table>
+    <tr class="email-intro">
+        <td>
+            <p class="greeting">{{var headline}}</p>
+        </td>
+    </tr>
+    <tr class="email-information">
+        <td>
+            <p style="white-space: pre-line;">{{var lines}}</p>
+            <p><a href="{{var feeds_url}}">{{trans "Open the Feeds page"}}</a></p>
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}

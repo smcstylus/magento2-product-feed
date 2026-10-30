@@ -1,0 +1,374 @@
+<?php
+/**
+ * SMCstylus_ProductFeed – feed editor.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-feed
+ */
+declare(strict_types=1);
+
+/** @var \SMCstylus\ProductFeed\Block\Adminhtml\Feed\Edit $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$feed = $block->feed();
+$s = $block->state();
+$errors = $block->errors();
+$canEdit = $block->allowed('edit');
+$canManage = $block->allowed('manage');
+$e = static fn($v) => $escaper->escapeHtml((string)$v);
+$a = static fn($v) => $escaper->escapeHtmlAttr((string)$v);
+$checked = static fn($v) => !empty($v) && $v !== '0' ? ' checked' : '';
+$err = static function (string $key) use ($errors, $e): string {
+    $m = $errors[$key] ?? null;
+    return $m === null ? '' : '<div class="smcpf-field-error" role="alert" data-error-for="' . $e($key) . '">' . $e(implode(' ', (array)$m)) . '</div>';
+};
+$bad = static fn(string $key) => isset($errors[$key]) ? ' aria-invalid="true"' : '';
+$fv = (array)($s['format'] ?? []);
+$uv = (array)($s['utm'] ?? []);
+$dv = (array)($s['delivery'] ?? []);
+$sv = (array)($s['safety'] ?? []);
+$qv = (array)($s['quick'] ?? []);
+$sched = (array)($s['schedule'] ?? []);
+$days = array_map('strval', (array)($sched['days'] ?? []));
+$times = array_values((array)($sched['times'] ?? []));
+$times || $times = [''];
+$activity = $block->activity();
+$tabs = $block->tabs();
+$active = $block->activeTab();
+$errorTabs = array_count_values(array_map([$block, 'tabOf'], array_keys($errors)));
+$statusPill = match ($feed->getStatus()) {
+    'ok' => ['smcpf-ok', __('Published')], 'error' => ['smcpf-err', __('Error')], default => ['smcpf-grey', __('Never generated')],
+};
+$dayNames = [1 => __('Monday'), 2 => __('Tuesday'), 3 => __('Wednesday'), 4 => __('Thursday'), 5 => __('Friday'), 6 => __('Saturday'), 0 => __('Sunday')];
+$quickLabels = ['visible' => __('Only products visible in the catalog'), 'in_stock' => __('Only products in stock'),
+    'enabled' => __('Leave out disabled products'), 'exclude_disabled_parent' => __('Leave out children of a disabled parent'),
+    'skip_mapped_categories' => __('Leave out products whose only categories are skipped in Categories Mapping')];
+$fmt = (string)($s['file_format'] ?? $feed->getFormat());
+$form = static fn(string $field, string $label, string $control, string $key = '', string $hint = '') => '<div class="admin__field">'
+    . '<label class="admin__field-label" for="smcpf-' . $key . '"><span>' . $label . '</span></label>'
+    . '<div class="admin__field-control">' . $control . ($hint !== '' ? '<div class="smcpf-hint">' . $hint . '</div>' : '') . ($key !== '' ? '' : '') . '</div></div>';
+$text = static fn(string $name, $val, string $key, string $extra = '') => '<input type="text" class="admin__control-text" id="smcpf-' . $key . '" name="feed[' . $name . ']" value="'
+    . $a($val) . '" ' . $extra . '>';
+$select = static function (string $name, array $options, $val, string $key, string $extra = '') use ($a, $e): string {
+    $h = '<select class="admin__control-select" id="smcpf-' . $key . '" name="feed[' . $name . ']" ' . $extra . '>';
+    foreach ($options as $k => $label) {
+        $h .= '<option value="' . $a($k) . '"' . ((string)$k === (string)$val ? ' selected' : '') . '>' . $e($label) . '</option>';
+    }
+    return $h . '</select>';
+};
+$withErr = static fn(string $control, string $key) => $control . $err($key);
+?>
+<div class="smcpf-ed" data-mage-init="<?= $a(json_encode(['SMCstylus_ProductFeed/js/editor' => $block->jsConfig()], JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP)) ?>">
+    <div class="smcpf-ed-head">
+        <div>
+            <p class="smcpf-muted smcpf-ed-sub">
+                <span class="smcpf-pill <?= $a($statusPill[0]) ?>"><?= $e($statusPill[1]) ?></span>
+                <span class="smcpf-pill <?= $feed->getMode() === 'auto' ? 'smcpf-ok' : 'smcpf-grey' ?>"><?= $feed->getMode() === 'auto' ? $e(__('Automatic')) : $e(__('Manual')) ?></span>
+                <?php if (!$feed->getIsActive()): ?><span class="smcpf-pill smcpf-warn"><?= $e(__('Disabled')) ?></span><?php endif; ?>
+                <?= $e($feed->getPublishedCount()) ?> <?= $e(__('products in the file')) ?>, <?= $e($feed->getSkippedCount()) ?> <?= $e(__('left out')) ?>
+            </p>
+        </div>
+        <div class="smcpf-ed-buttons">
+            <a class="action-default" href="<?= $a($block->getUrl('smcproductfeed/feed/index')) ?>"><?= $e(__('Back to feeds')) ?></a>
+            <?php if ($canEdit): ?>
+                <button type="submit" form="smcpf-edit-form" class="action-primary" data-save><span><?= $e(__('Save')) ?></span></button>
+            <?php endif; ?>
+        </div>
+    </div>
+
+    <?php if ($errors): ?>
+        <div class="smcpf-error" role="alert"><?= $e(__('Nothing was saved. Fix the marked values (tabs with a red number) and save again; what you typed is still here.')) ?></div>
+    <?php endif; ?>
+
+    <div class="smcpf-tabs" role="tablist" aria-label="<?= $a(__('Feed settings')) ?>">
+        <?php foreach ($tabs as $id => $label): ?>
+            <button type="button" role="tab" class="smcpf-tab<?= $id === $active ? ' is-current' : '' ?>" id="smcpf-tab-<?= $a($id) ?>" data-tab="<?= $a($id) ?>"
+                    aria-controls="smcpf-pane-<?= $a($id) ?>" aria-selected="<?= $id === $active ? 'true' : 'false' ?>"><?= $e($label) ?><?php if (!empty($errorTabs[$id])): ?><span class="smcpf-badge" aria-label="<?= $a(__('%1 values need attention', $errorTabs[$id])) ?>"><?= $e($errorTabs[$id]) ?></span><?php endif; ?></button>
+        <?php endforeach; ?>
+    </div>
+
+    <form id="smcpf-edit-form" method="post" action="<?= $a($block->url('save')) ?>" novalidate>
+        <input type="hidden" name="form_key" value="<?= $a($block->getFormKey()) ?>">
+        <input type="hidden" name="tab" value="<?= $a($active) ?>" data-current-tab>
+        <input type="hidden" name="feed[fields_json]" value="" data-fields-json>
+        <fieldset class="smcpf-lock" <?= $canEdit ? '' : 'disabled' ?>>
+
+        <!-- General -->
+        <section class="smcpf-panel" role="tabpanel" id="smcpf-pane-general" aria-labelledby="smcpf-tab-general" data-pane="general"<?= $active === 'general' ? '' : ' hidden' ?>>
+            <div class="smcpf-cols">
+                <div>
+                    <?= $form('name', $e(__('Name')), $withErr($text('name', $s['name'] ?? '', 'name', 'maxlength="255" required' . $bad('name')), 'name'), 'name') ?>
+                    <?= $form('filename', $e(__('File name')), $withErr($text('filename', $s['filename'] ?? '', 'filename', 'maxlength="200" required' . $bad('filename')), 'filename'), 'filename',
+                        $e(__('Letters, digits, dot, dash and underscore. This is the name the channel downloads.'))) ?>
+                    <?= $form('store_id', $e(__('Store view')), $withErr($select('store_id', $block->storeOptions(), $s['store_id'] ?? '', 'store_id', $bad('store_id')), 'store_id'), 'store_id',
+                        $e(__('Prices, URLs, texts and currency come from this store view.'))) ?>
+                    <?= $form('file_format', $e(__('Format')), $withErr($select('file_format', ['csv' => 'CSV', 'txt' => 'TXT', 'xml' => 'XML'], $fmt, 'file_format', $bad('file_format')), 'file_format'), 'file_format') ?>
+                </div>
+                <div>
+                    <?= $form('channel', $e(__('Channel')), $withErr($select('channel', $block->channelOptions(), $s['channel'] ?? 'custom', 'channel', $bad('channel')), 'channel'), 'channel',
+                        $e(__('The channel decides which fields are required in the safety checks.'))) ?>
+                    <?= $form('compress', $e(__('Compression')), $withErr($select('compress', $block->compressOptions(), $s['compress'] ?? 'none', 'compress', $bad('compress')), 'compress'), 'compress') ?>
+                    <?= $form('budget_seconds', $e(__('Time budget (seconds)')), $withErr($text('budget_seconds', $s['budget_seconds'] ?? '', 'budget_seconds', 'inputmode="numeric" placeholder="' . $a(__('Default from Settings')) . '"' . $bad('budget_seconds')), 'budget_seconds'), 'budget_seconds',
+                        $e(__('A run that takes longer fails and the public file stays as it was.'))) ?>
+                    <div class="smcpf-checks">
+                        <label class="smcpf-check"><input type="checkbox" name="feed[is_active]" value="1"<?= $checked($s['is_active'] ?? '') ?>> <?= $e(__('Active (served to the channel)')) ?></label>
+                        <label class="smcpf-check"><input type="checkbox" name="feed[notify_success]" value="1"<?= $checked($s['notify_success'] ?? '') ?>> <?= $e(__('Email when a run succeeds')) ?></label>
+                    </div>
+                </div>
+            </div>
+            <h3 class="smcpf-sub-h"><?= $e(__('Download link')) ?></h3>
+            <?php if ($block->publicUrl() !== '' && !$canEdit): ?>
+                <p class="smcpf-muted"><?= $e(__('The link is hidden: it carries the secret token and is shown only to users who can edit feeds.')) ?></p>
+            <?php elseif ($block->publicUrl() !== ''): ?>
+                <div class="smcpf-linkrow">
+                    <input type="text" class="admin__control-text" readonly value="<?= $a($block->publicUrl()) ?>" data-link aria-label="<?= $a(__('Download link')) ?>">
+                    <button type="button" class="action-default" data-copy><?= $e(__('Copy')) ?></button>
+                    <?php if ($canManage): ?>
+                        <button type="submit" form="smcpf-act-token" class="action-default" data-confirm="<?= $a(__('Create a new link? The current link stops working at once, and the channel has to be given the new one.')) ?>"><?= $e(__('Regenerate token')) ?></button>
+                    <?php endif; ?>
+                </div>
+            <?php else: ?>
+                <p class="smcpf-muted"><?= $e(__('The link appears after the first successful generation.')) ?></p>
+            <?php endif; ?>
+        </section>
+
+        <!-- Content -->
+        <section class="smcpf-panel" role="tabpanel" id="smcpf-pane-content" aria-labelledby="smcpf-tab-content" data-pane="content"<?= $active === 'content' ? '' : ' hidden' ?>>
+            <div class="smcpf-content-tools">
+                <div class="admin__field smcpf-sku">
+                    <label class="admin__field-label" for="smcpf-sku"><span><?= $e(__('Example product (SKU)')) ?></span></label>
+                    <div class="admin__field-control">
+                        <input type="text" class="admin__control-text" id="smcpf-sku" name="sku" value="" autocomplete="off" placeholder="<?= $a(__('First product of the feed')) ?>" data-sku>
+                    </div>
+                </div>
+                <p class="smcpf-muted smcpf-sample" data-sample aria-live="polite"></p>
+            </div>
+            <?= $err('fields') ?>
+            <div class="smcpf-fields-head" aria-hidden="true">
+                <span></span><span><?= $e(__('Field in feed')) ?></span><span><?= $e(__('Source')) ?></span><span><?= $e(__('Modifiers')) ?></span><span><?= $e(__('Example')) ?></span><span></span>
+            </div>
+            <div class="smcpf-fields" data-fields></div>
+            <p class="smcpf-actions-row">
+                <button type="button" class="action-default" data-add-field><?= $e(__('Add field')) ?></button>
+                <span class="smcpf-muted"><?= $e(__('Any product attribute, a computed value, a calculated field or a fixed text. Drag the handle (or use the arrows) to reorder.')) ?></span>
+            </p>
+
+            <div class="smcpf-opts" data-opts-csv>
+                <h3 class="smcpf-sub-h"><?= $e(__('CSV / TXT options')) ?></h3>
+                <div class="smcpf-cols">
+                    <div>
+                        <?= $form('delimiter', $e(__('Delimiter')), $withErr($select('delimiter', [',' => __('Comma'), ';' => __('Semicolon'), '|' => __('Pipe'), "\t" => __('Tab')], $s['delimiter'] ?? ',', 'delimiter', $bad('delimiter')), 'delimiter'), 'delimiter') ?>
+                        <?= $form('enclosure', $e(__('Enclosure')), $withErr($select('enclosure', ['"' => __('Double quote'), "'" => __('Single quote'), ' ' => __('Space'), 'none' => __('None')], $s['enclosure'] ?? '"', 'enclosure', $bad('enclosure')), 'enclosure'), 'enclosure') ?>
+                    </div>
+                    <div class="smcpf-checks">
+                        <label class="smcpf-check"><input type="checkbox" name="feed[header]" value="1"<?= $checked($s['header'] ?? '') ?>> <?= $e(__('Write the column names as the first row')) ?></label>
+                        <label class="smcpf-check"><input type="checkbox" name="feed[excel_safe]" value="1"<?= $checked($s['excel_safe'] ?? '') ?>> <?= $e(__('Excel safe (stop cells from being read as formulas)')) ?></label>
+                        <label class="smcpf-check"><input type="checkbox" name="feed[bom]" value="1"<?= $checked($s['bom'] ?? '') ?>> <?= $e(__('UTF-8 byte order mark')) ?></label>
+                    </div>
+                </div>
+            </div>
+            <div class="smcpf-opts" data-opts-xml>
+                <h3 class="smcpf-sub-h"><?= $e(__('XML options')) ?></h3>
+                <?= $form('item_tag', $e(__('Item tag')), $withErr($text('item_tag', $s['item_tag'] ?? '', 'item_tag', 'placeholder="item"' . $bad('item_tag')), 'item_tag'), 'item_tag') ?>
+                <div class="smcpf-cols">
+                    <?= $form('xml_header', $e(__('Header (before the items)')), $withErr('<textarea class="admin__control-textarea smcpf-code" id="smcpf-xml_header" name="feed[xml_header]" rows="7"' . $bad('xml_header') . '>' . $e($s['xml_header'] ?? '') . '</textarea>', 'xml_header'), 'xml_header',
+                        $e(__('Placeholders: {{store_url}}, {{store_name}}, {{date}}. Empty = the default RSS header.'))) ?>
+                    <?= $form('xml_footer', $e(__('Footer (after the items)')), '<textarea class="admin__control-textarea smcpf-code" id="smcpf-xml_footer" name="feed[xml_footer]" rows="7">' . $e($s['xml_footer'] ?? '') . '</textarea>', 'xml_footer') ?>
+                </div>
+            </div>
+        </section>
+
+        <!-- Format -->
+        <section class="smcpf-panel" role="tabpanel" id="smcpf-pane-format" aria-labelledby="smcpf-tab-format" data-pane="format"<?= $active === 'format' ? '' : ' hidden' ?>>
+            <div class="smcpf-cols">
+                <div>
+                    <?= $form('currency', $e(__('Currency')), $withErr('<input type="text" class="admin__control-text" id="smcpf-currency" name="feed[format][currency]" maxlength="3" value="' . $a($fv['currency'] ?? '') . '" placeholder="' . $a(__('Store currency')) . '"' . $bad('format.currency') . '>', 'format.currency'), 'currency',
+                        $e(__('Prices are converted to this currency when it differs from the store currency.'))) ?>
+                    <div class="smcpf-checks"><label class="smcpf-check"><input type="checkbox" name="feed[format][currency_show]" value="1"<?= $checked($fv['currency_show'] ?? '1') ?>> <?= $e(__('Show the currency code after prices')) ?></label></div>
+                    <?= $form('tax', $e(__('Prices')), $withErr('<select class="admin__control-select" id="smcpf-tax" name="feed[format][tax]"><option value="incl"' . (($fv['tax'] ?? 'incl') !== 'excl' ? ' selected' : '') . '>' . $e(__('With tax')) . '</option><option value="excl"' . (($fv['tax'] ?? '') === 'excl' ? ' selected' : '') . '>' . $e(__('Without tax')) . '</option></select>', 'format.tax'), 'tax') ?>
+                </div>
+                <div>
+                    <?= $form('decimals', $e(__('Decimals')), $withErr('<input type="text" class="admin__control-text" id="smcpf-decimals" name="feed[format][decimals]" inputmode="numeric" maxlength="1" value="' . $a($fv['decimals'] ?? 2) . '"' . $bad('format.decimals') . '>', 'format.decimals'), 'decimals') ?>
+                    <?= $form('decimal_point', $e(__('Decimal point')), $withErr('<input type="text" class="admin__control-text" id="smcpf-decimal_point" name="feed[format][decimal_point]" maxlength="1" value="' . $a($fv['decimal_point'] ?? '.') . '"' . $bad('format.decimal_point') . '>', 'format.decimal_point'), 'decimal_point') ?>
+                    <?= $form('thousands', $e(__('Thousands separator')), $withErr('<input type="text" class="admin__control-text" id="smcpf-thousands" name="feed[format][thousands]" maxlength="1" value="' . $a($fv['thousands'] ?? '') . '"' . $bad('format.thousands') . '>', 'format.thousands'), 'thousands',
+                        $e(__('Empty means none.'))) ?>
+                    <?= $form('date', $e(__('Date format')), $withErr('<input type="text" class="admin__control-text" id="smcpf-date" name="feed[format][date]" maxlength="40" value="' . $a($fv['date'] ?? 'Y-m-d') . '"' . $bad('format.date') . '>', 'format.date'), 'date',
+                        $e(__('A PHP date() format, for example Y-m-d or d.m.Y.'))) ?>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conditions -->
+        <section class="smcpf-panel" role="tabpanel" id="smcpf-pane-conditions" aria-labelledby="smcpf-tab-conditions" data-pane="conditions"<?= $active === 'conditions' ? '' : ' hidden' ?>>
+            <h3 class="smcpf-sub-h"><?= $e(__('Quick filters')) ?></h3>
+            <fieldset class="smcpf-checks">
+                <?php foreach ($quickLabels as $k => $label): ?>
+                    <label class="smcpf-check"><input type="checkbox" name="feed[quick][<?= $a($k) ?>]" value="1"<?= $checked($qv[$k] ?? '') ?>> <?= $e($label) ?></label>
+                <?php endforeach; ?>
+            </fieldset>
+            <?php $excluded = array_map('strval', (array)($qv['exclude_categories'] ?? [])); ?>
+            <div class="admin__field">
+                <label class="admin__field-label" for="smcpf-exclude"><span><?= $e(__('Leave out these categories')) ?></span></label>
+                <div class="admin__field-control">
+                    <select multiple size="6" class="admin__control-multiselect" id="smcpf-exclude" name="feed[quick][exclude_categories][]">
+                        <?php foreach ($block->categoryOptions() as $cid => $name): ?>
+                            <option value="<?= $a($cid) ?>"<?= in_array((string)$cid, $excluded, true) ? ' selected' : '' ?>><?= $e($name) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                    <div class="smcpf-hint"><?= $e(__('Ctrl or Cmd click to pick several.')) ?></div>
+                </div>
+            </div>
+            <h3 class="smcpf-sub-h"><?= $e(__('Product rules')) ?></h3>
+            <p class="smcpf-muted"><?= $e(__('Add conditions on any attribute, attribute set, type, category or stock. Leave empty to use every product that passes the quick filters.')) ?></p>
+            <?= $err('conditions') ?>
+            <?= /* @noEscape */ $block->conditionsHtml() ?>
+        </section>
+
+        <!-- Schedule -->
+        <section class="smcpf-panel" role="tabpanel" id="smcpf-pane-schedule" aria-labelledby="smcpf-tab-schedule" data-pane="schedule"<?= $active === 'schedule' ? '' : ' hidden' ?>>
+            <fieldset class="smcpf-checks">
+                <legend><?= $e(__('Generation')) ?></legend>
+                <label class="smcpf-check"><input type="radio" name="feed[mode]" value="manual"<?= ($s['mode'] ?? 'manual') !== 'auto' ? ' checked' : '' ?> data-mode> <?= $e(__('Manual: only when you press Generate')) ?></label>
+                <label class="smcpf-check"><input type="radio" name="feed[mode]" value="auto"<?= ($s['mode'] ?? '') === 'auto' ? ' checked' : '' ?> data-mode> <?= $e(__('Automatic: on the days and times below')) ?></label>
+            </fieldset>
+            <?= $err('schedule') ?>
+            <div data-schedule>
+                <p class="smcpf-muted"><?= $e(__('Days and times are in the time zone of the feed store view: %1.', $block->timezoneLabel())) ?></p>
+                <fieldset class="smcpf-checks smcpf-days">
+                    <legend><?= $e(__('Days')) ?></legend>
+                    <?php foreach ($dayNames as $n => $label): ?>
+                        <label class="smcpf-check"><input type="checkbox" name="feed[schedule][days][]" value="<?= $a($n) ?>"<?= in_array((string)$n, $days, true) ? ' checked' : '' ?>> <?= $e($label) ?></label>
+                    <?php endforeach; ?>
+                </fieldset>
+                <fieldset class="smcpf-checks">
+                    <legend><?= $e(__('Times')) ?></legend>
+                    <div data-times>
+                        <?php foreach ($times as $t): ?>
+                            <div class="smcpf-time"><input type="time" class="admin__control-text" name="feed[schedule][times][]" value="<?= $a($t) ?>" aria-label="<?= $a(__('Time')) ?>"><button type="button" class="action-default" data-time-remove aria-label="<?= $a(__('Remove this time')) ?>">&times;</button></div>
+                        <?php endforeach; ?>
+                    </div>
+                    <button type="button" class="action-default" data-time-add><?= $e(__('Add time')) ?></button>
+                </fieldset>
+            </div>
+        </section>
+
+        <!-- Analytics -->
+        <section class="smcpf-panel" role="tabpanel" id="smcpf-pane-analytics" aria-labelledby="smcpf-tab-analytics" data-pane="analytics"<?= $active === 'analytics' ? '' : ' hidden' ?>>
+            <p class="smcpf-muted"><?= $e(__('These parameters are added to every product URL the feed writes (URL sources). Empty ones are left out.')) ?></p>
+            <div class="smcpf-cols">
+                <div>
+                    <?php foreach (['source' => __('Campaign source'), 'medium' => __('Campaign medium'), 'campaign' => __('Campaign name')] as $k => $label): ?>
+                        <?= $form('utm_' . $k, $e($label) . ' (utm_' . $e($k) . ')', $withErr('<input type="text" class="admin__control-text" id="smcpf-utm_' . $a($k) . '" name="feed[utm][' . $a($k) . ']" maxlength="100" value="' . $a($uv[$k] ?? '') . '"' . $bad('utm.' . $k) . '>', 'utm.' . $k), 'utm_' . $k) ?>
+                    <?php endforeach; ?>
+                </div>
+                <div>
+                    <?php foreach (['term' => __('Campaign term'), 'content' => __('Campaign content')] as $k => $label): ?>
+                        <?= $form('utm_' . $k, $e($label) . ' (utm_' . $e($k) . ')', $withErr('<input type="text" class="admin__control-text" id="smcpf-utm_' . $a($k) . '" name="feed[utm][' . $a($k) . ']" maxlength="100" value="' . $a($uv[$k] ?? '') . '"' . $bad('utm.' . $k) . '>', 'utm.' . $k), 'utm_' . $k) ?>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        </section>
+
+        <!-- FTP Settings -->
+        <section class="smcpf-panel" role="tabpanel" id="smcpf-pane-ftp" aria-labelledby="smcpf-tab-ftp" data-pane="ftp"<?= $active === 'ftp' ? '' : ' hidden' ?>>
+            <?= $err('delivery.target') ?>
+            <?php if (!$canManage): ?><p class="smcpf-muted"><?= $e(__('The upload type, server, port, user and CA file can be changed only with the permission "Publish Anyway, Delete and Regenerate Token". The other values here are yours to edit.')) ?></p><?php endif; ?>
+            <div class="smcpf-cols">
+                <div>
+                    <?= $form('d_type', $e(__('Upload after each generation')), $withErr($select('delivery][type', ['none' => __('No upload'), 'ftp' => 'FTP', 'ftps' => 'FTPS (explicit TLS)', 'sftp' => 'SFTP'], $dv['type'] ?? 'none', 'd_type', 'data-d="type"' . $bad('delivery.type')), 'delivery.type'), 'd_type') ?>
+                    <?= $form('d_host', $e(__('Host')), $withErr('<input type="text" class="admin__control-text" id="smcpf-d_host" name="feed[delivery][host]" value="' . $a($dv['host'] ?? '') . '" data-d="host"' . $bad('delivery.host') . '>', 'delivery.host'), 'd_host') ?>
+                    <?= $form('d_port', $e(__('Port')), $withErr('<input type="text" class="admin__control-text" id="smcpf-d_port" name="feed[delivery][port]" inputmode="numeric" value="' . $a($dv['port'] ?? '') . '" placeholder="21 / 22" data-d="port"' . $bad('delivery.port') . '>', 'delivery.port'), 'd_port') ?>
+                    <?= $form('d_path', $e(__('Remote folder')), $withErr('<input type="text" class="admin__control-text" id="smcpf-d_path" name="feed[delivery][path]" value="' . $a($dv['path'] ?? '') . '" data-d="path"' . $bad('delivery.path') . '>', 'delivery.path'), 'd_path') ?>
+                </div>
+                <div>
+                    <?= $form('d_user', $e(__('User')), '<input type="text" class="admin__control-text" id="smcpf-d_user" name="feed[delivery][user]" value="' . $a($dv['user'] ?? '') . '" autocomplete="off" data-d="user">', 'd_user') ?>
+                    <?= $form('d_password', $e(__('Password')), '<input type="password" class="admin__control-text" id="smcpf-d_password" name="feed[delivery][password]" value="" autocomplete="new-password" placeholder="' . $a($block->hasPassword() ? __('Saved. Leave empty to keep it.') : '') . '" data-d="password">' . $err('delivery.password'), 'd_password',
+                        $e(__('Stored encrypted. Empty keeps the saved password, unless the type, server, port, user or CA file changes: then the password must be typed again.'))) ?>
+                    <div class="smcpf-checks"><label class="smcpf-check"><input type="checkbox" name="feed[delivery][passive]" value="1"<?= $checked($dv['passive'] ?? '1') ?> data-d="passive"> <?= $e(__('Passive mode (FTP / FTPS)')) ?></label></div>
+                    <?= $form('d_ca', $e(__('CA certificate file (FTPS, optional)')), '<input type="text" class="admin__control-text" id="smcpf-d_ca" name="feed[delivery][ca_path]" value="' . $a($dv['ca_path'] ?? '') . '" data-d="ca_path">' . $err('delivery.ca_path'), 'd_ca') ?>
+                </div>
+            </div>
+            <div class="smcpf-testrow">
+                <?php if ($canEdit): ?><button type="button" class="action-default" data-test><?= $e(__('Test connection')) ?></button><?php endif; ?>
+                <span class="smcpf-test-result" data-test-result role="status" aria-live="polite"></span>
+            </div>
+            <h3 class="smcpf-sub-h"><?= $e(__('SFTP host key')) ?></h3>
+            <p class="smcpf-muted">
+                <?php if ($block->hostKey() !== ''): ?>
+                    <code><?= $e($block->hostKey()) ?></code>
+                    <?= $e(__('The first key the server showed is pinned. An upload to a server with another key is refused.')) ?>
+                <?php else: ?>
+                    <?= $e(__('Nothing pinned yet. The key the server presents on the first upload is pinned.')) ?>
+                <?php endif; ?>
+                <?php if ($canManage && $block->hostKey() !== ''): ?>
+                    <button type="submit" form="smcpf-act-hostkey" class="action-default" data-confirm="<?= $a(__('Clear the pinned host key? Only do this if the server was replaced on purpose.')) ?>"><?= $e(__('Clear host key')) ?></button>
+                <?php endif; ?>
+            </p>
+        </section>
+
+        <!-- Safety -->
+        <section class="smcpf-panel" role="tabpanel" id="smcpf-pane-safety" aria-labelledby="smcpf-tab-safety" data-pane="safety"<?= $active === 'safety' ? '' : ' hidden' ?>>
+            <p class="smcpf-muted"><?= $e(__('A new file replaces the public one only if it passes these checks. Empty uses the default from Settings. An empty or broken file is never published.')) ?></p>
+            <div class="smcpf-cols">
+                <div>
+                    <?= $form('drop', $e(__('Block when the product count falls by more than (%)')), $withErr('<input type="text" class="admin__control-text" id="smcpf-drop" name="feed[safety][drop_percent]" inputmode="numeric" value="' . $a($sv['drop_percent'] ?? '') . '" placeholder="20"' . $bad('safety.drop_percent') . '>', 'safety.drop_percent'), 'drop') ?>
+                </div>
+                <div>
+                    <?= $form('missing', $e(__('Block when required fields are missing in more than (% of products)')), $withErr('<input type="text" class="admin__control-text" id="smcpf-missing" name="feed[safety][missing_percent]" inputmode="numeric" value="' . $a($sv['missing_percent'] ?? '') . '" placeholder="10"' . $bad('safety.missing_percent') . '>', 'safety.missing_percent'), 'missing') ?>
+                </div>
+            </div>
+        </section>
+        </fieldset>
+
+        <!-- Activity -->
+        <section class="smcpf-panel" role="tabpanel" id="smcpf-pane-activity" aria-labelledby="smcpf-tab-activity" data-pane="activity"<?= $active === 'activity' ? '' : ' hidden' ?>>
+            <div class="smcpf-act-head">
+                <h3 class="smcpf-sub-h"><?= $e(__('Generations')) ?></h3>
+                <?php if ($block->canPublishAnyway()): ?>
+                    <button type="submit" form="smcpf-act-publish" class="action-default" data-confirm="<?= $a(__('Publish this feed although a safety check refused it? The public file is replaced with the new one.')) ?>" data-confirm-field="confirm"><?= $e(__('Publish anyway')) ?></button>
+                <?php endif; ?>
+            </div>
+            <?php if (!$activity['runs']): ?>
+                <p class="smcpf-muted"><?= $e(__('No generation yet. Use Generate in the feeds list.')) ?></p>
+            <?php else: ?>
+                <div class="smcpf-scroll"><table class="smcpf-table">
+                    <thead><tr><th><?= $e(__('When')) ?></th><th><?= $e(__('Result')) ?></th><th><?= $e(__('Duration')) ?></th><th><?= $e(__('Products')) ?></th><th><?= $e(__('Left out')) ?></th><th><?= $e(__('Reason')) ?></th></tr></thead>
+                    <tbody>
+                    <?php foreach ($activity['runs'] as $r): ?>
+                        <?php $cls = ['published' => 'smcpf-ok', 'blocked' => 'smcpf-warn', 'failed' => 'smcpf-err'][$r['status']] ?? 'smcpf-grey';
+                        $label = ['published' => __('Published'), 'blocked' => __('Blocked'), 'failed' => __('Failed'), 'skipped' => __('Skipped'), 'running' => __('Running')][$r['status']] ?? $r['status']; ?>
+                        <tr>
+                            <td><?= $e($r['at']) ?></td>
+                            <td><span class="smcpf-pill <?= $a($cls) ?>"><?= $e($label) ?></span></td>
+                            <td><?= $r['seconds'] === null ? '' : $e($r['seconds'] . ' s') ?></td>
+                            <td><?= $e($r['products']) ?></td>
+                            <td><?= $e($r['skipped']) ?></td>
+                            <td class="smcpf-reason"><?= $e($r['message']) ?>
+                                <?php foreach ($r['reasons'] as $why => $n): ?><div class="smcpf-muted"><?= $e($why) ?>: <?= $e($n) ?></div><?php endforeach; ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody></table></div>
+            <?php endif; ?>
+            <h3 class="smcpf-sub-h"><?= $e(__('Downloads')) ?></h3>
+            <?php if (!$activity['downloads']): ?>
+                <p class="smcpf-muted"><?= $e(__('Nobody has downloaded this feed yet.')) ?></p>
+            <?php else: ?>
+                <div class="smcpf-scroll"><table class="smcpf-table">
+                    <thead><tr><th><?= $e(__('When')) ?></th><th><?= $e(__('Who')) ?></th><th><?= $e(__('Agent')) ?></th><th><?= $e(__('Answer')) ?></th></tr></thead>
+                    <tbody>
+                    <?php foreach ($activity['downloads'] as $d): ?>
+                        <tr><td><?= $e($d['at']) ?></td><td><span class="smcpf-pill smcpf-grey"><?= $e($d['class'] !== '' ? $d['class'] : __('unknown')) ?></span></td>
+                            <td class="smcpf-reason"><?= $e($d['agent']) ?></td><td><?= $e($d['status']) ?></td></tr>
+                    <?php endforeach; ?>
+                    </tbody></table></div>
+            <?php endif; ?>
+        </section>
+    </form>
+
+    <?php if ($canManage): ?>
+        <form id="smcpf-act-token" method="post" action="<?= $a($block->url('regenerateToken')) ?>"><input type="hidden" name="form_key" value="<?= $a($block->getFormKey()) ?>"></form>
+        <form id="smcpf-act-hostkey" method="post" action="<?= $a($block->url('clearHostKey')) ?>"><input type="hidden" name="form_key" value="<?= $a($block->getFormKey()) ?>"></form>
+        <form id="smcpf-act-publish" method="post" action="<?= $a($block->url('publishAnyway')) ?>"><input type="hidden" name="form_key" value="<?= $a($block->getFormKey()) ?>"></form>
+    <?php endif; ?>
+</div>

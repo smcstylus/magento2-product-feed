@@ -1,0 +1,636 @@
+SMCstylus Product Feed - Help,SMCstylus Product Feed - Help
+SMCstylus Product Feed - About,SMCstylus Product Feed - About
+SMCstylus Modules,SMCstylus Modules
+Product Feed,Product Feed
+View Feeds,View Feeds
+Generate Feeds,Generate Feeds
+Create and Edit Feeds,Create and Edit Feeds
+"Publish Anyway, Delete and Regenerate Token","Publish Anyway, Delete and Regenerate Token"
+Configuration,Configuration
+About Page,About Page
+Feeds,Feeds
+New feed,New feed
+Categories Mapping,Categories Mapping
+Calculated Fields,Calculated Fields
+Settings,Settings
+Help,Help
+About,About
+General,General
+Products per Batch,Products per Batch
+How many products are read and written at a time.,How many products are read and written at a time.
+Default Time Budget (seconds),Default Time Budget (seconds)
+A run that takes longer stops and goes on at the next cron run. Can be set for each feed.,A run that takes longer stops and goes on at the next cron run. Can be set for each feed.
+Safety,Safety
+Default thresholds; each feed can use its own. A feed that breaks them is not published.,Default thresholds; each feed can use its own. A feed that breaks them is not published.
+Feed Is Late After (days),Feed Is Late After (days)
+A feed that is read but not refreshed for this long raises an alert.,A feed that is read but not refreshed for this long raises an alert.
+Feed Counts as Read For (days),Feed Counts as Read For (days)
+A feed downloaded in this window by an outside reader is in use.,A feed downloaded in this window by an outside reader is in use.
+Feed Counts as Unused After (days),Feed Counts as Unused After (days)
+Not downloaded for this long.,Not downloaded for this long.
+Product Count Drop (%),Product Count Drop (%)
+Do not publish when the number of products falls by more than this.,Do not publish when the number of products falls by more than this.
+Missing Required Fields (%),Missing Required Fields (%)
+Do not publish when more than this share of products miss a required field.,Do not publish when more than this share of products miss a required field.
+Alerts,Alerts
+One email per problem when it starts and one when it is over.,One email per problem when it starts and one when it is over.
+Enabled,Enabled
+Recipients,Recipients
+Email addresses separated by commas. Alerts are sent only when at least one valid address is set.,Email addresses separated by commas. Alerts are sent only when at least one valid address is set.
+Sender,Sender
+Email Template,Email Template
+Retention,Retention
+Keep Download Log (days),Keep Download Log (days)
+Keep Run History (days),Keep Run History (days)
+1. Feeds,1. Feeds
+2. New feed,2. New feed
+What it does,What it does
+Product feeds for every channel,Product feeds for every channel
+"Builds the product files for Google, Facebook and other channels on a schedule, from the catalog of the store.","Builds the product files for Google, Facebook and other channels on a schedule, from the catalog of the store."
+Never publishes a broken file,Never publishes a broken file
+"A new file replaces the published one only when it passes the safety checks, so a bad run never reaches the channel.","A new file replaces the published one only when it passes the safety checks, so a bad run never reaches the channel."
+Tells you when a feed has a problem,Tells you when a feed has a problem
+"One email when a feed is late or blocked, and one when it is fine again.","One email when a feed is late or blocked, and one when it is fine again."
+"%1 in file, %2 left out","%1 in file, %2 left out"
+"""%1"" is now Automatic.","""%1"" is now Automatic."
+"""%1"" is now Manual.","""%1"" is now Manual."
+Actions,Actions
+A feed is the product file a channel such as Google reads. Create the first one in three short steps.,A feed is the product file a channel such as Google reads. Create the first one in three short steps.
+All feeds,All feeds
+All stores,All stores
+Automatic,Automatic
+Behind,Behind
+Behind: %1 days,Behind: %1 days
+Channel,Channel
+"Created ""%1"". It is Manual and disabled until you enable it.","Created ""%1"". It is Manual and disabled until you enable it."
+Delete,Delete
+"Deleted ""%1"" and its published file.","Deleted ""%1"" and its published file."
+Deleted %1 feed(s) and their published files.,Deleted %1 feed(s) and their published files.
+Delete feed,Delete feed
+Delete feeds,Delete feeds
+Delete the selected feeds and their published files? The channels will stop receiving them.,Delete the selected feeds and their published files? The channels will stop receiving them.
+Delete this feed and its published file? The channel will stop receiving it.,Delete this feed and its published file? The channel will stop receiving it.
+Disabled,Disabled
+Download,Download
+Duplicate,Duplicate
+Edit,Edit
+Error,Error
+Feed,Feed
+Generate,Generate
+Generated,Generated
+Generate feeds,Generate feeds
+Manual,Manual
+Mode,Mode
+Never generated,Never generated
+Nobody yet,Nobody yet
+No feeds yet,No feeds yet
+Nothing selected.,Nothing selected.
+Not read,Not read
+Queued %1 feed(s): they run within a minute.,Queued %1 feed(s): they run within a minute.
+"Queued: ""%1"" runs within a minute.","Queued: ""%1"" runs within a minute."
+Queue the selected feeds? They run within a minute.,Queue the selected feeds? They run within a minute.
+Read by,Read by
+Recent readers: %1,Recent readers: %1
+Show,Show
+State,State
+Switch to Automatic,Switch to Automatic
+Switch to Automatic? It will generate on its schedule.,Switch to Automatic? It will generate on its schedule.
+Switch to Manual,Switch to Manual
+Switch to Manual? It will generate only when you ask.,Switch to Manual? It will generate only when you ask.
+Up to date,Up to date
+Generate feed,Generate feed
+Generate this feed now? It is queued and runs within a minute.,Generate this feed now? It is queued and runs within a minute.
+Duplicate feed,Duplicate feed
+Create a copy of this feed? The copy is Manual and disabled.,Create a copy of this feed? The copy is Manual and disabled.
+Used and new feeds,Feeds in use and new
+Not read lately,Not read lately
+In use,In use
+Yes,Yes
+No,No
+The preview could not be built. See the log for details.,The preview could not be built. See the log for details.
+Feed created - generating within a minute.,Feed created - generating within a minute.
+The feed could not be created. See the log for details.,The feed could not be created. See the log for details.
+Ready,Ready
+Missing: %1,Missing: %1
+No product matches these choices. Go back and relax a filter.,No product matches these choices. Go back and relax a filter.
+The preview could not be loaded. Go back and try again.,The preview could not be loaded. Go back and try again.
+All of these products are complete.,All of these products are complete.
+"%1 of these products have a problem. They are left out of the file, nothing breaks.","%1 of these products have a problem. They are left out of the file, nothing breaks."
+Creating...,Creating...
+Store and products,Store and products
+Preview and create,Preview and create
+Steps,Steps
+Where will this feed be used?,Where will this feed be used?
+"Which products, and a few details","Which products, and a few details"
+Store view,Store view
+Choose...,Choose...
+Feed name,Feed name
+File name,File name
+"Letters, digits, dot, dash and underscore. Filled in from the name.","Letters, digits, dot, dash and underscore. Filled in from the name."
+Which products go in,Which products go in
+Only products visible in the store,Only products visible in the store
+Only products in stock,Only products in stock
+Leave out disabled products,Leave out disabled products
+Leave out variants whose main product is disabled,Leave out variants whose main product is disabled
+Leave out these categories,Leave out these categories
+Type to find a category,Type to find a category
+Hold Ctrl (Cmd on Mac) to pick more than one.,Hold Ctrl (Cmd on Mac) to pick more than one.
+What %1 needs,What %1 needs
+This file needs nothing more. Check the preview in the next step.,This file needs nothing more. Check the preview in the next step.
+None,None
+"The first products, as the channel will get them","The first products, as the channel will get them"
+Nothing is saved or written yet.,Nothing is saved or written yet.
+Back,Back
+Next,Next
+Save and generate,Save and generate
+Cancel,Cancel
+Choose a channel.,Choose a channel.
+Choose a store view.,Choose a store view.
+Enter a feed name (up to 255 characters).,Enter a feed name (up to 255 characters).
+File name already used by feed %1,File name already used by feed %1
+%1 is required.,%1 is required.
+%1 is not valid.,%1 is not valid.
+Google Shopping,Google Shopping
+"The fields Google asks for, checked on every product.","The fields Google asks for, checked on every product."
+Plain file,Plain file
+"CSV with the basics, for any other channel.","CSV with the basics, for any other channel."
+Google product category id,Google product category id
+The number of your products' category in Google's list. Leave empty to let Google guess.,The number of your products' category in Google's list. Leave empty to let Google guess.
+Open Google's category list,Open Google's category list
+Shipping country,Shipping country
+Shipping price,Shipping price
+Leave empty to send no shipping cost.,Leave empty to send no shipping cost.
+Brand comes from,Brand comes from
+Barcode (GTIN) comes from,Barcode (GTIN) comes from
+Optional. Without it Google is told the products have no identifier.,Optional. Without it Google is told the products have no identifier.
+Content,Content
+Format,Format
+Conditions,Conditions
+Schedule,Schedule
+Analytics,Analytics
+FTP Settings,FTP Settings
+Activity,Activity
+Custom,Custom
+Product rules,Product rules
+No example yet.,No example yet.
+Loading the example...,Loading the example...
+Testing...,Testing...
+The test could not be run. Try again.,The test could not be run. Try again.
+Remove this field?,Remove this field?
+empty,empty
+required,required
+"required, empty here","required, empty here"
+No match. Press Enter to use the text as an attribute code.,No match. Press Enter to use the text as an attribute code.
+You have unsaved changes.,You have unsaved changes.
+New download link created. The old link no longer works; give the new one to the channel.,New download link created. The old link no longer works; give the new one to the channel.
+The example could not be built. See the log for details.,The example could not be built. See the log for details.
+"Saved ""%1"".","Saved ""%1""."
+The feed could not be saved. See the log for details.,The feed could not be saved. See the log for details.
+Not published (%1): %2,Not published (%1): %2
+"Published anyway: %1 products, %2 left out.","Published anyway: %1 products, %2 left out."
+Host key cleared. The next SFTP upload pins the key the server presents.,Host key cleared. The next SFTP upload pins the key the server presents.
+Some values need your attention. Nothing was saved.,Some values need your attention. Nothing was saved.
+Publishing anyway needs the confirmation.,Publishing anyway needs the confirmation.
+"No product with the SKU ""%1"".","No product with the SKU ""%1""."
+No product matches this feed yet.,No product matches this feed yet.
+"The product ""%1"" is not part of this feed (store view or conditions leave it out).","The product ""%1"" is not part of this feed (store view or conditions leave it out)."
+x,x
+"Choose CSV, TXT or XML.","Choose CSV, TXT or XML."
+Unknown channel.,Unknown channel.
+Unknown compression.,Unknown compression.
+"Use a number of seconds between 10 and 86400, or leave empty for the default.","Use a number of seconds between 10 and 86400, or leave empty for the default."
+The field list could not be read. Reload the page and try again.,The field list could not be read. Reload the page and try again.
+Add at least one field.,Add at least one field.
+"Choose comma, semicolon, pipe or tab.","Choose comma, semicolon, pipe or tab."
+Choose a quote character or none.,Choose a quote character or none.
+Use an XML tag name such as item or entry.,Use an XML tag name such as item or entry.
+Header and footer together must make well-formed XML.,Header and footer together must make well-formed XML.
+"Use a 3-letter currency code, or leave empty for the store currency.","Use a 3-letter currency code, or leave empty for the store currency."
+Use 0 to 4 decimals.,Use 0 to 4 decimals.
+"Use one character, or leave empty.","Use one character, or leave empty."
+Enter a PHP date format such as Y-m-d.,Enter a PHP date format such as Y-m-d.
+Choose with or without tax.,Choose with or without tax.
+The rule contains a condition this module does not know.,The rule contains a condition this module does not know.
+Automatic needs at least one day and one time.,Automatic needs at least one day and one time.
+"Up to 100 characters, no line breaks.","Up to 100 characters, no line breaks."
+"Choose none, FTP, FTPS or SFTP.","Choose none, FTP, FTPS or SFTP."
+"Enter the server name or IP address, without ftp:// or spaces.","Enter the server name or IP address, without ftp:// or spaces."
+"Use a port between 1 and 65535, or leave empty for the default.","Use a port between 1 and 65535, or leave empty for the default."
+"The remote folder cannot contain "".."".","The remote folder cannot contain ""..""."
+"Use a whole number from 1 to 100, or leave empty for the default.","Use a whole number from 1 to 100, or leave empty for the default."
+Gallery image %1 (without the base image),Gallery image %1 (without the base image)
+"Gallery image %1 (every gallery row, base image included)","Gallery image %1 (every gallery row, base image included)"
+Published,Published
+Monday,Monday
+Tuesday,Tuesday
+Wednesday,Wednesday
+Thursday,Thursday
+Friday,Friday
+Saturday,Saturday
+Sunday,Sunday
+Only products visible in the catalog,Only products visible in the catalog
+Leave out children of a disabled parent,Leave out children of a disabled parent
+products in the file,products in the file
+left out,left out
+Back to feeds,Back to feeds
+Save,Save
+Nothing was saved. Fix the marked values (tabs with a red number) and save again; what you typed is still here.,Nothing was saved. Fix the marked values (tabs with a red number) and save again; what you typed is still here.
+Feed settings,Feed settings
+%1 values need attention,%1 values need attention
+Name,Name
+"Letters, digits, dot, dash and underscore. This is the name the channel downloads.","Letters, digits, dot, dash and underscore. This is the name the channel downloads."
+"Prices, URLs, texts and currency come from this store view.","Prices, URLs, texts and currency come from this store view."
+The channel decides which fields are required in the safety checks.,The channel decides which fields are required in the safety checks.
+Compression,Compression
+Time budget (seconds),Time budget (seconds)
+Default from Settings,Default from Settings
+A run that takes longer fails and the public file stays as it was.,A run that takes longer fails and the public file stays as it was.
+Active (served to the channel),Active (served to the channel)
+Email when a run succeeds,Email when a run succeeds
+Download link,Download link
+Copy,Copy
+"Create a new link? The current link stops working at once, and the channel has to be given the new one.","Create a new link? The current link stops working at once, and the channel has to be given the new one."
+Regenerate token,Regenerate token
+The link appears after the first successful generation.,The link appears after the first successful generation.
+Example product (SKU),Example product (SKU)
+First product of the feed,First product of the feed
+Field in feed,Field in feed
+Source,Source
+Modifiers,Modifiers
+Example,Example
+Add field,Add field
+"Any product attribute, a computed value, a calculated field or a fixed text. Drag the handle (or use the arrows) to reorder.","Any product attribute, a computed value, a calculated field or a fixed text. Drag the handle (or use the arrows) to reorder."
+CSV / TXT options,CSV / TXT options
+Delimiter,Delimiter
+Comma,Comma
+Semicolon,Semicolon
+Pipe,Pipe
+Tab,Tab
+Enclosure,Enclosure
+Double quote,Double quote
+Single quote,Single quote
+Space,Space
+Write the column names as the first row,Write the column names as the first row
+Excel safe (stop cells from being read as formulas),Excel safe (stop cells from being read as formulas)
+UTF-8 byte order mark,UTF-8 byte order mark
+XML options,XML options
+Item tag,Item tag
+Header (before the items),Header (before the items)
+"Placeholders: {{store_url}}, {{store_name}}, {{date}}. Empty = the default RSS header.","Placeholders: {{store_url}}, {{store_name}}, {{date}}. Empty = the default RSS header."
+Footer (after the items),Footer (after the items)
+Currency,Currency
+Store currency,Store currency
+Prices are converted to this currency when it differs from the store currency.,Prices are converted to this currency when it differs from the store currency.
+Show the currency code after prices,Show the currency code after prices
+Prices,Prices
+With tax,With tax
+Without tax,Without tax
+Decimals,Decimals
+Decimal point,Decimal point
+Thousands separator,Thousands separator
+Empty means none.,Empty means none.
+Date format,Date format
+"A PHP date() format, for example Y-m-d or d.m.Y.","A PHP date() format, for example Y-m-d or d.m.Y."
+Quick filters,Quick filters
+Ctrl or Cmd click to pick several.,Ctrl or Cmd click to pick several.
+"Add conditions on any attribute, attribute set, type, category or stock. Leave empty to use every product that passes the quick filters.","Add conditions on any attribute, attribute set, type, category or stock. Leave empty to use every product that passes the quick filters."
+Generation,Generation
+Manual: only when you press Generate,Manual: only when you press Generate
+Automatic: on the days and times below,Automatic: on the days and times below
+Days and times are in the time zone of the feed store view: %1.,Days and times are in the time zone of the feed store view: %1.
+Days,Days
+Times,Times
+Time,Time
+Remove this time,Remove this time
+Add time,Add time
+These parameters are added to every product URL the feed writes (URL sources). Empty ones are left out.,These parameters are added to every product URL the feed writes (URL sources). Empty ones are left out.
+Campaign source,Campaign source
+Campaign medium,Campaign medium
+Campaign name,Campaign name
+Campaign term,Campaign term
+Campaign content,Campaign content
+Upload after each generation,Upload after each generation
+No upload,No upload
+Host,Host
+Port,Port
+Remote folder,Remote folder
+User,User
+Password,Password
+Saved. Leave empty to keep it.,Saved. Leave empty to keep it.
+Passive mode (FTP / FTPS),Passive mode (FTP / FTPS)
+"CA certificate file (FTPS, optional)","CA certificate file (FTPS, optional)"
+Test connection,Test connection
+SFTP host key,SFTP host key
+The first key the server showed is pinned. An upload to a server with another key is refused.,The first key the server showed is pinned. An upload to a server with another key is refused.
+Nothing pinned yet. The key the server presents on the first upload is pinned.,Nothing pinned yet. The key the server presents on the first upload is pinned.
+Clear the pinned host key? Only do this if the server was replaced on purpose.,Clear the pinned host key? Only do this if the server was replaced on purpose.
+Clear host key,Clear host key
+A new file replaces the public one only if it passes these checks. Empty uses the default from Settings. An empty or broken file is never published.,A new file replaces the public one only if it passes these checks. Empty uses the default from Settings. An empty or broken file is never published.
+Block when the product count falls by more than (%),Block when the product count falls by more than (%)
+Block when required fields are missing in more than (% of products),Block when required fields are missing in more than (% of products)
+Generations,Generations
+Publish this feed although a safety check refused it? The public file is replaced with the new one.,Publish this feed although a safety check refused it? The public file is replaced with the new one.
+Publish anyway,Publish anyway
+No generation yet. Use Generate in the feeds list.,No generation yet. Use Generate in the feeds list.
+When,When
+Result,Result
+Duration,Duration
+Products,Products
+Left out,Left out
+Reason,Reason
+Blocked,Blocked
+Failed,Failed
+Skipped,Skipped
+Running,Running
+Downloads,Downloads
+Nobody has downloaded this feed yet.,Nobody has downloaded this feed yet.
+Who,Who
+Agent,Agent
+Answer,Answer
+unknown,unknown
+Field,Field
+Fixed text,Fixed text
+Group,Group
+Repeated,Repeated
+Raw XML,Raw XML
+Attribute,Attribute
+Computed,Computed
+Calculated,Calculated
+Own value,Own value
+From parent,From parent
+Parent if empty,Parent if empty
+Modifier,Modifier
+Argument,Argument
+arg,arg
+Remove modifier,Remove modifier
++ modifier,+ modifier
+"%1 sub-field(s), open More to edit","%1 sub-field(s), open More to edit"
+Source kind,Source kind
+"Search attributes, computed values...","Search attributes, computed values..."
+Value from parent,Value from parent
+Parent product,Parent product
+Text before,Text before
+Text after,Text after
+Wrap in CDATA,Wrap in CDATA
+Leave the tag out when empty,Leave the tag out when empty
+Repeat from,Repeat from
+At most,At most
+Gallery images,Gallery images
+Comma separated list,Comma separated list
+Add sub-field,Add sub-field
+"The gallery images of the product, from the first up to the maximum. No source needed.","The gallery images of the product, from the first up to the maximum. No source needed."
+Tag or column name,Tag or column name
+Drag to reorder,Drag to reorder
+Move up,Move up
+Move down,Move down
+Remove field,Remove field
+More,More
+Copied,Copied
+Field type,Field type
+"Enter the absolute path of a readable certificate file, without "".."".","Enter the absolute path of a readable certificate file, without ""..""."
+"Changing the upload type, server, port, user or CA file needs the permission ""Publish Anyway, Delete and Regenerate Token"".","Changing the upload type, server, port, user or CA file needs the permission ""Publish Anyway, Delete and Regenerate Token""."
+Enter the password for the new server.,Enter the password for the new server.
+"The upload type, server, port, user and CA file can be changed only with the permission ""Publish Anyway, Delete and Regenerate Token"". The other values here are yours to edit.","The upload type, server, port, user and CA file can be changed only with the permission ""Publish Anyway, Delete and Regenerate Token"". The other values here are yours to edit."
+"Stored encrypted. Empty keeps the saved password, unless the type, server, port, user or CA file changes: then the password must be typed again.","Stored encrypted. Empty keeps the saved password, unless the type, server, port, user or CA file changes: then the password must be typed again."
+"""%1"" is used in %2 feed(s); they will write an empty value. Delete it?","""%1"" is used in %2 feed(s); they will write an empty value. Delete it?"
+"A calculated field gives a value that depends on rules, for example ""out_of_stock when the stock status is 0, otherwise in_stock"". Use it as the source of any field in any feed. The first rule that matches wins.","A calculated field gives a value that depends on rules, for example ""out_of_stock when the stock status is 0, otherwise in_stock"". Use it as the source of any field in any feed. The first rule that matches wins."
+"A calculated field with the code ""%1"" exists already.","A calculated field with the code ""%1"" exists already."
+"Add rule","Add rule"
+"A rule contains a condition this module does not know.","A rule contains a condition this module does not know."
+"Back to the list","Back to the list"
+"Checked from top to bottom; the first rule whose conditions the product meets gives the value. A rule without conditions always matches.","Checked from top to bottom; the first rule whose conditions the product meets gives the value. A rule without conditions always matches."
+"Choose what the default value is.","Choose what the default value is."
+"Code","Code"
+"Computed value","Computed value"
+"Create one here, or bring in the ones from Amasty with: bin/magento smcstylus:feed:import-amasty --calculated","Create one here, or bring in the ones from Amasty with: bin/magento smcstylus:feed:import-amasty --calculated"
+"default","default"
+"Default value","Default value"
+"Default value type","Default value type"
+"Delete ""%1""?","Delete ""%1""?"
+"Deleted ""%1"".","Deleted ""%1""."
+"Empty","Empty"
+"Enter a name (up to 255 characters).","Enter a name (up to 255 characters)."
+"Enter the attribute or computed code of the default value.","Enter the attribute or computed code of the default value."
+"Feeds point at this code, so it cannot change.","Feeds point at this code, so it cannot change."
+"Letters, digits, ""_"", ""."" and ""-"". Choose it in a feed as source ""Calculated"".","Letters, digits, ""_"", ""."" and ""-"". Choose it in a feed as source ""Calculated""."
+"New calculated field","New calculated field"
+"New Calculated Field","New Calculated Field"
+"No calculated fields yet","No calculated fields yet"
+"Number change","Number change"
+"Otherwise","Otherwise"
+"Product attribute","Product attribute"
+"Remove","Remove"
+"Remove this rule?","Remove this rule?"
+"Rule %1","Rule %1"
+"Rule %1: choose what the value is.","Rule %1: choose what the value is."
+"Rule %1: enter the attribute or computed code.","Rule %1: enter the attribute or computed code."
+"Rules","Rules"
+"Text with {placeholders}","Text with {placeholders}"
+"The code takes letters, digits, ""_"", ""."" and ""-"" (up to 64).","The code takes letters, digits, ""_"", ""."" and ""-"" (up to 64)."
+"Then","Then"
+"This calculated field no longer exists.","This calculated field no longer exists."
+"Used in feeds","Used in feeds"
+"Used when no rule matches. Product attribute: a code, or several joined by | (the first with a value). In a text, {sku} is an attribute and {computed:final_price} a computed value. The number change (+5, -2.5, +10%) applies to numeric attributes.","Used when no rule matches. Product attribute: a code, or several joined by | (the first with a value). In a text, {sku} is an attribute and {computed:final_price} a computed value. The number change (+5, -2.5, +10%) applies to numeric attributes."
+"Value","Value"
+"Value type","Value type"
+"View","View"
+Facebook and Instagram (Meta catalog),Facebook and Instagram (Meta catalog)
+"CSV in the Meta catalog columns, checked on every product.","CSV in the Meta catalog columns, checked on every product."
+Plain XML file,Plain XML file
+"XML with the basics, for any other channel.","XML with the basics, for any other channel."
+Roomvo,Roomvo
+"The product id, title and link Roomvo reads, as the Magebees Roomvo feeds had them.","The product id, title and link Roomvo reads, as the Magebees Roomvo feeds had them."
+Microsoft Merchant Center (Bing),Microsoft Merchant Center (Bing)
+Tab separated text file with the Bing Merchant Center columns. Check it at first real use.,Tab separated text file with the Bing Merchant Center columns. Check it at first real use.
+Optional. Leave empty if your products have no barcode.,Optional. Leave empty if your products have no barcode.
+Barcode (EAN) comes from,Barcode (EAN) comes from
+Optional. Amazon wants a standard product id for most categories.,Optional. Amazon wants a standard product id for most categories.
+Amazon products,Amazon products
+Product data messages for Amazon Seller Central. Check it at first real use.,Product data messages for Amazon Seller Central. Check it at first real use.
+Amazon stock,Amazon stock
+Stock and availability messages for Amazon. Check it at first real use.,Stock and availability messages for Amazon. Check it at first real use.
+Amazon prices,Amazon prices
+"Price and sale messages for Amazon, in the currency of the store. Check it at first real use.","Price and sale messages for Amazon, in the currency of the store. Check it at first real use."
+Amazon images,Amazon images
+Main image messages for Amazon. Check it at first real use.,Main image messages for Amazon. Check it at first real use.
+"This feed does not exist any more. Nothing was saved.","This feed does not exist any more. Nothing was saved."
+"%1 categories saved.","%1 categories saved."
+"Nothing changed.","Nothing changed."
+"%1 categories do not belong to this store and were ignored.","%1 categories do not belong to this store and were ignored."
+"The mapping could not be saved. See the log for details.","The mapping could not be saved. See the log for details."
+"Status","Status"
+"Since","Since"
+"Resolved","Resolved"
+"Details","Details"
+"Open the Feeds page","Open the Feeds page"
+"Leave out products whose only categories are skipped in Categories Mapping","Leave out products whose only categories are skipped in Categories Mapping"
+"Google id %1","Google id %1"
+"Own name","Own name"
+"No match. Keep typing, or leave your own text as the name.","No match. Keep typing, or leave your own text as the name."
+"%1 unsaved","%1 unsaved"
+"You have unsaved changes. Leave without saving?","You have unsaved changes. Leave without saving?"
+"The search could not be loaded.","The search could not be loaded."
+"Store","Store"
+"Category list","Category list"
+"Downloading...","Downloading..."
+"Update Google category lists","Update Google category lists"
+"Download Google category lists","Download Google category lists"
+"The Google category lists are not downloaded yet","The Google category lists are not downloaded yet"
+"They come straight from Google and are kept on this server only. Download them once, then search them here.","They come straight from Google and are kept on this server only. Download them once, then search them here."
+"Ask someone who can edit feeds to download them.","Ask someone who can edit feeds to download them."
+"This store has no categories","This store has no categories"
+"Only for this feed. A category left empty uses the ""All feeds"" value shown under it.","Only for this feed. A category left empty uses the ""All feeds"" value shown under it."
+"For every feed that has no mapping of its own. A subcategory without a value uses its parent's.","For every feed that has no mapping of its own. A subcategory without a value uses its parent's."
+"Store category","Store category"
+"Channel category","Channel category"
+"Leave out","Leave out"
+"Channel category of %1","Channel category of %1"
+"Search the list, or type your own name","Search the list, or type your own name"
+"All feeds: %1","All feeds: %1"
+"Leave out %1","Leave out %1"
+"Save mapping","Save mapping"
+"Unknown locale %1.","Unknown locale %1."
+"Google answered HTTP %1.","Google answered HTTP %1."
+"%1 categories","%1 categories"
+"Not updated, the old file is kept: %1","Not updated, the old file is kept: %1"
+"The answer is too big to be a Google taxonomy file.","The answer is too big to be a Google taxonomy file."
+"The answer is not a Google taxonomy file.","The answer is not a Google taxonomy file."
+"The file could not be written to var/smcstylus/product-feed/taxonomy.","The file could not be written to var/smcstylus/product-feed/taxonomy."
+"[Product Feed] %1 published","[Product Feed] %1 published"
+"%1 was published with %2 products.","%1 was published with %2 products."
+"Recovered: %1 (%2)","Recovered: %1 (%2)"
+"Feed alert: %1 (%2)","Feed alert: %1 (%2)"
+"%1 is back to normal.","%1 is back to normal."
+"Open","Open"
+"and %1 more","and %1 more"
+"[Product Feed] %1 recovered on %2","[Product Feed] %1 recovered on %2"
+"[Product Feed] %1 problems on %2","[Product Feed] %1 problems on %2"
+"%1 problems are back to normal.","%1 problems are back to normal."
+"%1 new problems.","%1 new problems."
+"Generation failed","Generation failed"
+"Publishing refused","Publishing refused"
+"Feed is out of date","Feed is out of date"
+"Upload failed","Upload failed"
+"The last run of %1 failed; the published file is still the old one.","The last run of %1 failed; the published file is still the old one."
+"The new file of %1 failed the safety checks and was not published.","The new file of %1 failed the safety checks and was not published."
+"%1 is read by others but has not been generated for days. Time to generate it.","%1 is read by others but has not been generated for days. Time to generate it."
+"%1 was published, but sending it to the FTP/SFTP target failed.","%1 was published, but sending it to the FTP/SFTP target failed."
+"Conditions Combination","Conditions Combination"
+"Product Attribute","Product Attribute"
+"Inventory","Inventory"
+"Salable Quantity","Salable Quantity"
+"Quantity","Quantity"
+"Stock Status","Stock Status"
+"In Stock","In Stock"
+"Out of Stock","Out of Stock"
+"Attribute Set","Attribute Set"
+"Type","Type"
+"Invalid file name: %1","Invalid file name: %1"
+"Feed %1 does not exist.","Feed %1 does not exist."
+"skipped","skipped"
+"Price","Price"
+"Final price","Final price"
+"Special price","Special price"
+"Regular price","Regular price"
+"Minimum price","Minimum price"
+"Maximum price","Maximum price"
+"Tax percent","Tax percent"
+"Sale price (only when lower than regular)","Sale price (only when lower than regular)"
+"Stock status","Stock status"
+"Salable quantity","Salable quantity"
+"URL (short)","URL (short)"
+"URL (with category)","URL (with category)"
+"URL (child of a configurable, options preselected)","URL (child of a configurable, options preselected)"
+"Image (base, else the first of the gallery)","Image (base, else the first of the gallery)"
+"Image (base)","Image (base)"
+"Image (small)","Image (small)"
+"Image (thumbnail)","Image (thumbnail)"
+"Category path","Category path"
+"Category (deepest)","Category (deepest)"
+"Category (mapped, Categories Mapping)","Category (mapped, Categories Mapping)"
+"Item group id (parent SKU)","Item group id (parent SKU)"
+"Sale price effective date","Sale price effective date"
+"Store code","Store code"
+"Currency code","Currency code"
+"Marketing > Product Feed > Feeds lists every feed with its channel, format, state, the products in the last published file (and how many were left out), the last generation, who read it, a Manual / Automatic switch and the actions Generate, Edit, Duplicate, Download and Delete. The filter ""in use"" is on by default; clear it to see feeds nobody reads.","Marketing > Product Feed > Feeds lists every feed with its channel, format, state, the products in the last published file (and how many were left out), the last generation, who read it, a Manual / Automatic switch and the actions Generate, Edit, Duplicate, Download and Delete. The filter ""in use"" is on by default; clear it to see feeds nobody reads."
+"Generate never runs inside the page. It queues the feed and the next cron minute builds it, so a large catalog cannot time out the admin. The same works for several feeds at once (mass action).","Generate never runs inside the page. It queues the feed and the next cron minute builds it, so a large catalog cannot time out the admin. The same works for several feeds at once (mass action)."
+"States and which one wins","States and which one wins"
+"When more than one state fits, the first of this list is shown.","When more than one state fits, the first of this list is shown."
+"Meaning","Meaning"
+"The last generation failed or was refused. The published file is still the old one.","The last generation failed or was refused. The published file is still the old one."
+"Somebody outside read the feed in the last 7 days, but the file is older than the limit (2 days) and older than that read.","Somebody outside read the feed in the last 7 days, but the file is older than the limit (2 days) and older than that read."
+"Nobody downloaded it in the last 30 days.","Nobody downloaded it in the last 30 days."
+"No file has been published yet.","No file has been published yet."
+"None of the above.","None of the above."
+"The rule is the same for Manual and Automatic feeds. All limits are in the settings.","The rule is the same for Manual and Automatic feeds. All limits are in the settings."
+"Three steps. 1) Choose the channel from the cards (Google, Meta, Amazon, Bing, Roomvo, plain CSV or XML, or an imported template). 2) Choose the store view, the feed and file name, which products go in (visible, in stock, leave out disabled products and variants of a disabled main product, leave out categories) and the few details the channel needs. 3) A preview of the first products exactly as the channel will get them, with the problems marked on each row.","Three steps. 1) Choose the channel from the cards (Google, Meta, Amazon, Bing, Roomvo, plain CSV or XML, or an imported template). 2) Choose the store view, the feed and file name, which products go in (visible, in stock, leave out disabled products and variants of a disabled main product, leave out categories) and the few details the channel needs. 3) A preview of the first products exactly as the channel will get them, with the problems marked on each row."
+"The preview writes nothing. Save creates the feed as Manual and queues its first generation. You can open it afterwards in the full editor at any time.","The preview writes nothing. Save creates the feed as Manual and queues its first generation. You can open it afterwards in the full editor at any time."
+"3. The feed editor","3. The feed editor"
+"A tab with a red number holds values that were refused; nothing is saved until they are fixed, and what you typed stays on the page.","A tab with a red number holds values that were refused; nothing is saved until they are fixed, and what you typed stays on the page."
+"General: name, file name, active, store view, format (CSV, TXT, XML), compression, time budget and the optional email when a run succeeds. Prices, URLs, texts and currency come from the store view. Here are also the download link and the button to create a new one.","General: name, file name, active, store view, format (CSV, TXT, XML), compression, time budget and the optional email when a run succeeds. Prices, URLs, texts and currency come from the store view. Here are also the download link and the button to create a new one."
+"Content: the fields of the file. For each field choose the source (a product attribute, a computed value, a calculated field or a fixed text), the modifiers applied in order, ""from parent"" (never, always, or only when empty) and text before and after. XML adds nested groups (such as shipping), repeated fields (the gallery images) and the option to leave the tag out when empty. The example column shows a real product (type its SKU, or use the first product) and marks the fields the channel requires.","Content: the fields of the file. For each field choose the source (a product attribute, a computed value, a calculated field or a fixed text), the modifiers applied in order, ""from parent"" (never, always, or only when empty) and text before and after. XML adds nested groups (such as shipping), repeated fields (the gallery images) and the option to leave the tag out when empty. The example column shows a real product (type its SKU, or use the first product) and marks the fields the channel requires."
+"Format: price decimals, separators, currency and currency code, with or without tax, date format.","Format: price decimals, separators, currency and currency code, with or without tax, date format."
+"Conditions: quick filters and a rule builder on any attribute, attribute set, type, category, stock (salable quantity, quantity, stock status) and visibility. A feed can also skip products whose only categories are left out in Categories Mapping.","Conditions: quick filters and a rule builder on any attribute, attribute set, type, category, stock (salable quantity, quantity, stock status) and visibility. A feed can also skip products whose only categories are left out in Categories Mapping."
+"Schedule: Manual (only when you press Generate) or Automatic (days and times).","Schedule: Manual (only when you press Generate) or Automatic (days and times)."
+"Analytics: campaign parameters added to every product URL the feed writes. Empty ones are left out.","Analytics: campaign parameters added to every product URL the feed writes. Empty ones are left out."
+"FTP Settings: where to send the file after each generation (see Sending the file to a server).","FTP Settings: where to send the file after each generation (see Sending the file to a server)."
+"Safety: the limits of this feed (see Safety checks).","Safety: the limits of this feed (see Safety checks)."
+"Activity: the last generations with result, duration, products, left out and the reason, and the last downloads with who read.","Activity: the last generations with result, duration, products, left out and the reason, and the last downloads with who read."
+"4. Categories Mapping","4. Categories Mapping"
+"Maps the store categories to the categories of a channel, with search in the Google category list, your own names, and ""Leave out"". Choose a feed to map for that feed only, or ""All feeds"" for every feed without a mapping of its own. A category without a value uses the ""All feeds"" value, and a subcategory without a value uses its parent.","Maps the store categories to the categories of a channel, with search in the Google category list, your own names, and ""Leave out"". Choose a feed to map for that feed only, or ""All feeds"" for every feed without a mapping of its own. A category without a value uses the ""All feeds"" value, and a subcategory without a value uses its parent."
+"The Google lists are not shipped. Download them once with the button (or smcstylus:feed:taxonomy-update); they come from Google and stay on this server. If Google does not offer a list for a language, type your own category name.","The Google lists are not shipped. Download them once with the button (or smcstylus:feed:taxonomy-update); they come from Google and stay on this server. If Google does not offer a list for a language, type your own category name."
+"5. Calculated Fields","5. Calculated Fields"
+"A named field whose value depends on ordered rules: the first rule that matches wins, then a default applies. A value is a fixed text, a product attribute (optionally plus or minus a number or a percent), a computed value or a text with placeholders. The rule conditions are the same as in the feed Conditions tab. Use it in any feed with the source ""Calculated"".","A named field whose value depends on ordered rules: the first rule that matches wins, then a default applies. A value is a fixed text, a product attribute (optionally plus or minus a number or a percent), a computed value or a text with placeholders. The rule conditions are the same as in the feed Conditions tab. Use it in any feed with the source ""Calculated""."
+"6. Download link and who reads","6. Download link and who reads"
+"Each feed has a public link of the form https://your-store/smcfeed/get/<token>/<file name>. The token is random per feed, so feeds cannot be listed. The link works only while the feed is active, and the answer is never cached by the page cache or Varnish. A wrong token or a feed that is switched off answers 404.","Each feed has a public link of the form https://your-store/smcfeed/get/<token>/<file name>. The token is random per feed, so feeds cannot be listed. The link works only while the feed is active, and the answer is never cached by the page cache or Varnish. A wrong token or a feed that is switched off answers 404."
+"Every download is logged with the time, the user agent, the kind of reader (Google, Meta, Bing, Amazon, Roomvo, other robot, browser) and the answer code. No IP address is stored. The column ""Read by"" in the list and the Activity tab show it. Create a new link in the General tab when the old one has leaked: the old link stops at once and the channel must be given the new one.","Every download is logged with the time, the user agent, the kind of reader (Google, Meta, Bing, Amazon, Roomvo, other robot, browser) and the answer code. No IP address is stored. The column ""Read by"" in the list and the Activity tab show it. Create a new link in the General tab when the old one has leaked: the old link stops at once and the channel must be given the new one."
+"If the store redirects visitors by country, add /smcfeed/ to the excluded paths of that redirect, or the channel robot is sent to another address and the feed counts as not read.","If the store redirects visitors by country, add /smcfeed/ to the excluded paths of that redirect, or the channel robot is sent to another address and the feed counts as not read."
+"7. Safety checks","7. Safety checks"
+"A new file is written to a temporary place and replaces the public file only if it passes the checks. Otherwise the public file stays untouched, the run is marked Blocked or Failed and an alert is raised.","A new file is written to a temporary place and replaces the public file only if it passes the checks. Otherwise the public file stays untouched, the run is marked Blocked or Failed and an alert is raised."
+"Check","Check"
+"Can ""Publish anyway"" override it?","Can ""Publish anyway"" override it?"
+"The file has 0 products","The file has 0 products"
+"No, never.","No, never."
+"The XML is not well-formed, or a CSV row has a different number of columns","The XML is not well-formed, or a CSV row has a different number of columns"
+"The number of products fell by more than the limit (20% by default)","The number of products fell by more than the limit (20% by default)"
+"Yes, after a confirmation.","Yes, after a confirmation."
+"Too many products were left out for missing required fields (10% by default)","Too many products were left out for missing required fields (10% by default)"
+"The run took longer than the time budget, or failed","The run took longer than the time budget, or failed"
+"Nothing to override: the old file stays; fix the cause and generate again.","Nothing to override: the old file stays; fix the cause and generate again."
+"A single product with a missing required field is left out and counted, it does not block the feed. For Google, a product without GTIN or without MPN and brand is not left out: it gets identifier_exists = no. Publish anyway is in the Activity tab and needs a permission and a confirmation.","A single product with a missing required field is left out and counted, it does not block the feed. For Google, a product without GTIN or without MPN and brand is not left out: it gets identifier_exists = no. Publish anyway is in the Activity tab and needs a permission and a confirmation."
+"8. Alerts","8. Alerts"
+"One email when a problem starts and one when it is over; problems that start together come in one email. There is no default recipient: set Recipients in the settings, or nothing is sent.","One email when a problem starts and one when it is over; problems that start together come in one email. There is no default recipient: set Recipients in the settings, or nothing is sent."
+"Alert","Alert"
+"A run failed; the published file is still the old one.","A run failed; the published file is still the old one."
+"The new file failed the safety checks.","The new file failed the safety checks."
+"The feed is Behind: read by others, not generated for days. Works for Manual feeds too: it is time to generate.","The feed is Behind: read by others, not generated for days. Works for Manual feeds too: it is time to generate."
+"The file was published, but sending it to the FTP/SFTP server failed.","The file was published, but sending it to the FTP/SFTP server failed."
+"9. Schedules","9. Schedules"
+"An Automatic feed runs on chosen days and times in the time zone of the feed store view, shown in the Schedule tab. Days are numbered 0 = Sunday to 6 = Saturday. Each scheduled moment runs once, with no bursts after a pause. A Manual feed never runs by itself. Everything is stored in UTC.","An Automatic feed runs on chosen days and times in the time zone of the feed store view, shown in the Schedule tab. Days are numbered 0 = Sunday to 6 = Saturday. Each scheduled moment runs once, with no bursts after a pause. A Manual feed never runs by itself. Everything is stored in UTC."
+"10. Sending the file to a server","10. Sending the file to a server"
+"After each successful publish the file can be sent by FTP, FTPS or SFTP. The password is stored encrypted. Use Test connection before relying on it.","After each successful publish the file can be sent by FTP, FTPS or SFTP. The password is stored encrypted. Use Test connection before relying on it."
+"FTPS checks the server certificate. A certificate from a private authority needs the absolute path of its CA file.","FTPS checks the server certificate. A certificate from a private authority needs the absolute path of its CA file."
+"SFTP trusts the first host key the server shows and pins it. A later upload to a server with another key is refused until someone clears the key on purpose (for example after the server was replaced).","SFTP trusts the first host key the server shows and pins it. A later upload to a server with another key is refused until someone clears the key on purpose (for example after the server was replaced)."
+"A failed upload does not undo the publish; it raises the Upload failed alert.","A failed upload does not undo the publish; it raises the Upload failed alert."
+"11. Moving from Amasty Feed and Magebees","11. Moving from Amasty Feed and Magebees"
+"smcstylus:feed:import-amasty reads the Amasty Feed profiles, their category mapping and custom fields and creates the same feeds here, with the same Manual or Automatic mode. Run it with --dry-run first: the report lists what was imported as it was, what was adapted, what has no equivalent and what should be corrected (for example an availability value Google does not accept). The Amasty tables, files and settings are only read, never changed.","smcstylus:feed:import-amasty reads the Amasty Feed profiles, their category mapping and custom fields and creates the same feeds here, with the same Manual or Automatic mode. Run it with --dry-run first: the report lists what was imported as it was, what was adapted, what has no equivalent and what should be corrected (for example an availability value Google does not accept). The Amasty tables, files and settings are only read, never changed."
+"Before switching, a developer can compare the imported feeds with the Amasty files: an equivalence check script (in the private repository and in the deployment notes) compares both per product id and lists every difference. When the result is accepted, change the address in the channel yourself; switching off Amasty is a separate step.","Before switching, a developer can compare the imported feeds with the Amasty files: an equivalence check script (in the private repository and in the deployment notes) compares both per product id and lists every difference. When the result is accepted, change the address in the channel yourself; switching off Amasty is a separate step."
+"smcstylus:feed:import-magebees-templates imports the Magebees templates as ""Imported: name"" channel templates. Magebees feeds themselves are not imported.","smcstylus:feed:import-magebees-templates imports the Magebees templates as ""Imported: name"" channel templates. Magebees feeds themselves are not imported."
+"12. Permissions","12. Permissions"
+"Permission","Permission"
+"Allows","Allows"
+"See the list, open a feed, Categories Mapping, Calculated Fields, Help.","See the list, open a feed, Categories Mapping, Calculated Fields, Help."
+"Generate one or several feeds.","Generate one or several feeds."
+"New feed, edit, duplicate, switch Manual / Automatic, edit mappings and calculated fields, test the connection. The FTP password and the other delivery values can be edited, except the target below.","New feed, edit, duplicate, switch Manual / Automatic, edit mappings and calculated fields, test the connection. The FTP password and the other delivery values can be edited, except the target below."
+"Publish anyway, delete feeds, create a new download link, clear the SFTP host key, and change where the file is sent (type, server, port, user, CA file).","Publish anyway, delete feeds, create a new download link, clear the SFTP host key, and change where the file is sent (type, server, port, user, CA file)."
+"The settings page.","The settings page."
+"13. Settings and command line","13. Settings and command line"
+"Stores > Configuration > SMCstylus > Product Feed: products per batch (500), default time budget (600 s), the limits for Behind (2 days), read (7 days) and not read (30 days), the safety limits, alerts (enabled, recipients, sender, template) and how long the download log and run history are kept (90 days).","Stores > Configuration > SMCstylus > Product Feed: products per batch (500), default time budget (600 s), the limits for Behind (2 days), read (7 days) and not read (30 days), the safety limits, alerts (enabled, recipients, sender, template) and how long the download log and run history are kept (90 days)."
+"14. What it does not do","14. What it does not do"
+"It does not upload feeds to Google Merchant Center, Meta Commerce Manager or any other channel; the channel reads the download link.","It does not upload feeds to Google Merchant Center, Meta Commerce Manager or any other channel; the channel reads the download link."
+"It does not run a generation inside the admin request, and it never publishes half a file.","It does not run a generation inside the admin request, and it never publishes half a file."
+"It does not keep the old Amasty link working, and it never changes Amasty or Magebees.","It does not keep the old Amasty link working, and it never changes Amasty or Magebees."
+"It does not send alerts to anyone until Recipients is set, and it stores no visitor IP address.","It does not send alerts to anyone until Recipients is set, and it stores no visitor IP address."
+"It does not store files in the public media folder: feeds are served only through the token link.","It does not store files in the public media folder: feeds are served only through the token link."
+"Downloading the lists from Google can take up to a few minutes.","Downloading the lists from Google can take up to a few minutes."
+"The link is hidden: it carries the secret token and is shown only to users who can edit feeds.","The link is hidden: it carries the secret token and is shown only to users who can edit feeds."

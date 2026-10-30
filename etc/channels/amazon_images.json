@@ -1,0 +1,69 @@
+{
+    "order": 43,
+    "label": "Amazon images",
+    "description": "Main image messages for Amazon. Check it at first real use.",
+    "mark": "A",
+    "tone": "a",
+    "format": "xml",
+    "filename": "amazon-images.xml",
+    "preview": [
+        "MessageID",
+        "SKU",
+        "ImageLocation"
+    ],
+    "inputs": [],
+    "content": {
+        "header": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<AmazonEnvelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"amzn-envelope.xsd\">\n<Header><DocumentVersion>1.01</DocumentVersion><MerchantIdentifier>YOUR_MERCHANT_IDENTIFIER</MerchantIdentifier></Header>\n<MessageType>ProductImage</MessageType>\n",
+        "footer": "</AmazonEnvelope>\n",
+        "item_tag": "Message"
+    },
+    "fields": [
+        {
+            "type": "field",
+            "tag": "MessageID",
+            "source": {
+                "kind": "attribute",
+                "code": "entity_id"
+            }
+        },
+        {
+            "type": "static",
+            "tag": "OperationType",
+            "source": {
+                "kind": "static",
+                "code": "Update"
+            }
+        },
+        {
+            "type": "group",
+            "tag": "ProductImage",
+            "children": [
+                {
+                    "type": "field",
+                    "tag": "SKU",
+                    "source": {
+                        "kind": "attribute",
+                        "code": "sku"
+                    }
+                },
+                {
+                    "type": "static",
+                    "tag": "ImageType",
+                    "source": {
+                        "kind": "static",
+                        "code": "Main"
+                    }
+                },
+                {
+                    "type": "field",
+                    "tag": "ImageLocation",
+                    "source": {
+                        "kind": "computed",
+                        "code": "image_base"
+                    },
+                    "parent": "if_empty"
+                }
+            ]
+        }
+    ]
+}

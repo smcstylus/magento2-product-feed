@@ -1,0 +1,43 @@
+/* SMCstylus_ProductFeed - calculated fields. Magento admin look, orange accent. */
+.smcpf-calc { max-width: 1100px; --smcpf-ease: cubic-bezier(0.23, 1, 0.32, 1); }
+.smcpf-calc-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.smcpf-calc-head p { margin: 0; max-width: 70ch; }
+.smcpf-muted, .smcpf-hint { color: #6b6b6b; }
+.smcpf-hint { font-size: 12.5px; margin-top: 4px; }
+.smcpf-code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; }
+.smcpf-sub-h { font-size: 16px; margin: 24px 0 6px; }
+.smcpf-calc button { transition: transform 120ms var(--smcpf-ease); }
+.smcpf-calc button:active { transform: scale(0.97); }
+.smcpf-calc-empty { display: grid; gap: 4px; padding: 28px 20px; border: 1px dashed #adadad; border-radius: 6px; background: #fafafa; }
+.smcpf-calc-actions { display: flex; gap: 14px; align-items: center; }
+.smcpf-calc-actions form { margin: 0; }
+.smcpf-link-danger { background: none; border: 0; padding: 0; color: #a3221b; cursor: pointer; font: inherit; text-decoration: underline; }
+.smcpf-link-danger:focus-visible, .smcpf-mv:focus-visible { outline: 2px solid #1979c3; outline-offset: 2px; }
+
+.smcpf-calc-ident { align-items: start; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; max-width: 760px; }
+.smcpf-calc .admin__field { margin: 0 0 14px !important; padding: 0; }
+.smcpf-calc .admin__field-label { display: block; float: none; width: auto; text-align: left; padding: 0 0 4px; font-weight: 600; }
+.smcpf-calc .admin__field-control { width: 100%; float: none; }
+.smcpf-calc .admin__control-text { width: 100%; box-sizing: border-box; }
+
+.smcpf-rules { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 12px; counter-reset: none; }
+.smcpf-rule { border: 1px solid #e3e1dd; border-radius: 6px; background: #fff; padding: 12px 14px; animation: smcpf-in 160ms var(--smcpf-ease); }
+@keyframes smcpf-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.smcpf-rule-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.smcpf-rule-tools { display: flex; gap: 4px; }
+.smcpf-mv { border: 1px solid #e3e1dd; background: #fff; border-radius: 4px; cursor: pointer; padding: 2px 8px; line-height: 1.4; color: #5f5f5f; }
+.smcpf-mv-del { color: #a3221b; }
+@media (hover: hover) and (pointer: fine) { .smcpf-mv:hover { background: #f5f5f4; } }
+.smcpf-rule-if { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; align-items: start; margin-bottom: 10px; }
+.smcpf-label { font-weight: 600; color: #6b6b6b; padding-top: 4px; }
+.smcpf-rule-if .rule-tree { margin: 0; }
+.smcpf-then { display: grid; grid-template-columns: 48px 200px minmax(0, 1fr) 110px; gap: 8px; align-items: center; }
+.smcpf-calc > .smcpf-then, .smcpf-calc-form > .smcpf-then { grid-template-columns: 200px minmax(0, 1fr) 110px; }
+.smcpf-modify[hidden] { display: none; }
+.smcpf-add { margin-top: 4px; }
+@media (max-width: 767px) {
+    .smcpf-calc-ident { grid-template-columns: 1fr; }
+    .smcpf-then, .smcpf-calc-form > .smcpf-then { grid-template-columns: 1fr; }
+    .smcpf-rule-if { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .smcpf-rule { animation: none; } .smcpf-calc button { transition: none; } }

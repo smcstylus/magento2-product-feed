@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_ProductFeed – Admin Menu Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-feed
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="SMCstylus_ProductFeed::section" title="Product Feed" module="SMCstylus_ProductFeed"
+             parent="SMCstylus_MainCore::root" sortOrder="270" resource="Magento_Backend::admin"/>
+        <add id="SMCstylus_ProductFeed::feeds" title="Feeds" module="SMCstylus_ProductFeed"
+             parent="SMCstylus_ProductFeed::section" action="smcproductfeed/feed/index" sortOrder="271"
+             resource="SMCstylus_ProductFeed::view"/>
+        <add id="SMCstylus_ProductFeed::wizard" title="New feed" module="SMCstylus_ProductFeed"
+             parent="SMCstylus_ProductFeed::section" action="smcproductfeed/wizard/index" sortOrder="272"
+             resource="SMCstylus_ProductFeed::edit"/>
+        <add id="SMCstylus_ProductFeed::category" title="Categories Mapping" module="SMCstylus_ProductFeed"
+             parent="SMCstylus_ProductFeed::section" action="smcproductfeed/category/index" sortOrder="273"
+             resource="SMCstylus_ProductFeed::view"/>
+        <add id="SMCstylus_ProductFeed::calculated" title="Calculated Fields" module="SMCstylus_ProductFeed"
+             parent="SMCstylus_ProductFeed::section" action="smcproductfeed/calculated/index" sortOrder="274"
+             resource="SMCstylus_ProductFeed::edit"/>
+        <add id="SMCstylus_ProductFeed::config" title="Settings" module="SMCstylus_ProductFeed"
+             parent="SMCstylus_ProductFeed::section" action="adminhtml/system_config/edit/section/smc_product_feed"
+             sortOrder="275" resource="SMCstylus_ProductFeed::config"/>
+        <add id="SMCstylus_ProductFeed::help" title="Help" module="SMCstylus_ProductFeed"
+             parent="SMCstylus_ProductFeed::section" action="smcproductfeed/help/index" sortOrder="276"
+             resource="SMCstylus_ProductFeed::view"/>
+        <add id="SMCstylus_ProductFeed::about" title="About" module="SMCstylus_ProductFeed"
+             parent="SMCstylus_ProductFeed::section" action="smcproductfeed/about/index" sortOrder="277"
+             resource="SMCstylus_ProductFeed::about"/>
+    </menu>
+</config>

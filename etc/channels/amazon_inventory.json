@@ -1,0 +1,85 @@
+{
+    "order": 41,
+    "label": "Amazon stock",
+    "description": "Stock and availability messages for Amazon. Check it at first real use.",
+    "mark": "A",
+    "tone": "a",
+    "format": "xml",
+    "filename": "amazon-inventory.xml",
+    "preview": [
+        "MessageID",
+        "SKU",
+        "Available",
+        "Quantity"
+    ],
+    "inputs": [],
+    "content": {
+        "header": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<AmazonEnvelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"amzn-envelope.xsd\">\n<Header><DocumentVersion>1.01</DocumentVersion><MerchantIdentifier>YOUR_MERCHANT_IDENTIFIER</MerchantIdentifier></Header>\n<MessageType>Inventory</MessageType>\n",
+        "footer": "</AmazonEnvelope>\n",
+        "item_tag": "Message"
+    },
+    "fields": [
+        {
+            "type": "field",
+            "tag": "MessageID",
+            "source": {
+                "kind": "attribute",
+                "code": "entity_id"
+            }
+        },
+        {
+            "type": "static",
+            "tag": "OperationType",
+            "source": {
+                "kind": "static",
+                "code": "Update"
+            }
+        },
+        {
+            "type": "group",
+            "tag": "Inventory",
+            "children": [
+                {
+                    "type": "field",
+                    "tag": "SKU",
+                    "source": {
+                        "kind": "attribute",
+                        "code": "sku"
+                    }
+                },
+                {
+                    "type": "field",
+                    "tag": "Available",
+                    "source": {
+                        "kind": "computed",
+                        "code": "stock_status"
+                    },
+                    "modifiers": [
+                        "replace:1^true",
+                        "replace:0^false"
+                    ]
+                },
+                {
+                    "type": "field",
+                    "tag": "Quantity",
+                    "source": {
+                        "kind": "computed",
+                        "code": "qty"
+                    },
+                    "modifiers": [
+                        "integer"
+                    ],
+                    "optional": true
+                },
+                {
+                    "type": "static",
+                    "tag": "FulfillmentLatency",
+                    "source": {
+                        "kind": "static",
+                        "code": "7"
+                    }
+                }
+            ]
+        }
+    ]
+}

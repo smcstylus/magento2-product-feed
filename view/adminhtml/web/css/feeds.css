@@ -1,0 +1,24 @@
+/* SMCstylus_ProductFeed - feeds list. Magento admin look; soft pills with text, no colour-only meaning. */
+.smcpf-name { font-weight: 600; }
+.smcpf-sub { color: #6b6b6b; font-size: 12.5px; }
+.smcpf-pill { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.smcpf-pill.smcpf-ok { background: #e6f3ea; color: #1f6b38; }
+.smcpf-pill.smcpf-warn { background: #fbf0dc; color: #8a5200; }
+.smcpf-pill.smcpf-err { background: #fbe5e3; color: #a3221b; }
+.smcpf-pill.smcpf-grey { background: #efefef; color: #4f4f4f; }
+.smcpf-chan { display: inline-flex; align-items: center; gap: 8px; }
+.smcpf-logo { width: 24px; height: 24px; border-radius: 6px; display: inline-grid; place-items: center; font-weight: 700; font-size: 12px; color: #fff; background: #6b6b6b; }
+.smcpf-logo.smcpf-g { background: #4285f4; }
+.smcpf-logo.smcpf-m { background: #0866ff; }
+.smcpf-logo.smcpf-a { background: #232f3e; }
+.smcpf-logo.smcpf-r { background: #00897b; }
+.smcpf-logo.smcpf-b { background: #00809d; }
+.smcpf-switch { display: inline-flex; border: 1px solid #d6d3ce; border-radius: 6px; overflow: hidden; font-size: 12.5px; }
+.smcpf-switch b { padding: 3px 9px; font-weight: 600; color: #6b6b6b; }
+.smcpf-switch b.on { background: #3d3d3d; color: #fff; }
+.smcpf-empty { background: #fff; border: 1px solid #e3e1dd; border-radius: 8px; padding: 28px 24px; margin: 0 0 20px; max-width: 560px; }
+.smcpf-empty p { margin: 0 0 12px; color: #4f4f4f; }
+.smcpf-empty .smcpf-empty-title { font-size: 18px; font-weight: 600; color: #303030; }
+.smcpf-empty .action-primary { transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1); }
+.smcpf-empty .action-primary:active { transform: scale(0.97); }
+@media (prefers-reduced-motion: reduce) { .smcpf-empty .action-primary { transition: none; } }

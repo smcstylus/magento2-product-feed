@@ -1,0 +1,636 @@
+SMCstylus Product Feed - Help,SMCstylus Product Feed - Aiuto
+SMCstylus Product Feed - About,SMCstylus Product Feed - Informazioni
+SMCstylus Modules,Moduli SMCstylus
+Product Feed,Product Feed
+View Feeds,Vedi i feed
+Generate Feeds,Genera i feed
+Create and Edit Feeds,Crea e modifica i feed
+"Publish Anyway, Delete and Regenerate Token","Pubblica comunque, elimina e rigenera il token"
+Configuration,Configurazione
+About Page,Pagina Informazioni
+Feeds,Feed
+New feed,Nuovo feed
+Categories Mapping,Mappatura delle categorie
+Calculated Fields,Campi calcolati
+Settings,Impostazioni
+Help,Aiuto
+About,Informazioni
+General,Generale
+Products per Batch,Prodotti per lotto
+How many products are read and written at a time.,Quanti prodotti vengono letti e scritti alla volta.
+Default Time Budget (seconds),Budget di tempo predefinito (secondi)
+A run that takes longer stops and goes on at the next cron run. Can be set for each feed.,Un'esecuzione più lunga si ferma e prosegue alla successiva esecuzione del cron. Impostabile per ogni feed.
+Safety,Sicurezza
+Default thresholds; each feed can use its own. A feed that breaks them is not published.,Soglie predefinite; ogni feed può avere le sue. Un feed che le supera non viene pubblicato.
+Feed Is Late After (days),Feed in ritardo dopo (giorni)
+A feed that is read but not refreshed for this long raises an alert.,Un feed letto ma non aggiornato per tanto tempo genera un avviso.
+Feed Counts as Read For (days),Feed considerato letto per (giorni)
+A feed downloaded in this window by an outside reader is in use.,Un feed scaricato in questo periodo da un lettore esterno è in uso.
+Feed Counts as Unused After (days),Feed inutilizzato dopo (giorni)
+Not downloaded for this long.,Non scaricato per tanto tempo.
+Product Count Drop (%),Calo del numero di prodotti (%)
+Do not publish when the number of products falls by more than this.,Non pubblicare se il numero di prodotti cala di più.
+Missing Required Fields (%),Campi obbligatori mancanti (%)
+Do not publish when more than this share of products miss a required field.,Non pubblicare se più di questa quota di prodotti non ha un campo obbligatorio.
+Alerts,Avvisi
+One email per problem when it starts and one when it is over.,Un'email per problema all'inizio e una alla fine.
+Enabled,Attivo
+Recipients,Destinatari
+Email addresses separated by commas. Alerts are sent only when at least one valid address is set.,Indirizzi email separati da virgole. Gli avvisi vengono inviati solo se è impostato almeno un indirizzo valido.
+Sender,Mittente
+Email Template,Modello email
+Retention,Conservazione
+Keep Download Log (days),Conserva il registro dei download (giorni)
+Keep Run History (days),Conserva la cronologia delle esecuzioni (giorni)
+1. Feeds,1. Feed
+2. New feed,2. Nuovo feed
+What it does,Cosa fa
+Product feeds for every channel,Feed prodotti per ogni canale
+"Builds the product files for Google, Facebook and other channels on a schedule, from the catalog of the store.","Crea a orari prestabiliti i file prodotti per Google, Facebook e altri canali, dal catalogo del negozio."
+Never publishes a broken file,Non pubblica mai un file difettoso
+"A new file replaces the published one only when it passes the safety checks, so a bad run never reaches the channel.","Un nuovo file sostituisce quello pubblicato solo se supera i controlli di sicurezza, quindi un'esecuzione errata non raggiunge mai il canale."
+Tells you when a feed has a problem,Ti avvisa quando un feed ha un problema
+"One email when a feed is late or blocked, and one when it is fine again.",Un'email quando un feed è in ritardo o bloccato e una quando è di nuovo a posto.
+"%1 in file, %2 left out","%1 nel file, %2 esclusi"
+"""%1"" is now Automatic.",«%1» è ora Automatico.
+"""%1"" is now Manual.",«%1» è ora Manuale.
+Actions,Azioni
+A feed is the product file a channel such as Google reads. Create the first one in three short steps.,Un feed è il file prodotti che legge un canale come Google. Crea il primo in tre brevi passaggi.
+All feeds,Tutti i feed
+All stores,Tutti i negozi
+Automatic,Automatico
+Behind,In ritardo
+Behind: %1 days,In ritardo: %1 giorni
+Channel,Canale
+"Created ""%1"". It is Manual and disabled until you enable it.",«%1» è stato creato. È Manuale e disattivato finché non lo attivi.
+Delete,Elimina
+"Deleted ""%1"" and its published file.",«%1» e il suo file pubblicato sono stati eliminati.
+Deleted %1 feed(s) and their published files.,%1 feed e i loro file pubblicati sono stati eliminati.
+Delete feed,Elimina il feed
+Delete feeds,Elimina i feed
+Delete the selected feeds and their published files? The channels will stop receiving them.,Eliminare i feed selezionati e i loro file pubblicati? I canali non li riceveranno più.
+Delete this feed and its published file? The channel will stop receiving it.,Eliminare questo feed e il suo file pubblicato? Il canale non lo riceverà più.
+Disabled,Disattivato
+Download,Scarica
+Duplicate,Duplica
+Edit,Modifica
+Error,Errore
+Feed,Feed
+Generate,Genera
+Generated,Generato
+Generate feeds,Genera i feed
+Manual,Manuale
+Mode,Modalità
+Never generated,Mai generato
+Nobody yet,Ancora nessuno
+No feeds yet,Ancora nessun feed
+Nothing selected.,Nulla di selezionato.
+Not read,Non letto
+Queued %1 feed(s): they run within a minute.,%1 feed in coda: partono entro un minuto.
+"Queued: ""%1"" runs within a minute.",In coda: «%1» parte entro un minuto.
+Queue the selected feeds? They run within a minute.,Mettere in coda i feed selezionati? Partono entro un minuto.
+Read by,Letto da
+Recent readers: %1,Lettori recenti: %1
+Show,Mostra
+State,Stato
+Switch to Automatic,Passa ad Automatico
+Switch to Automatic? It will generate on its schedule.,Passare ad Automatico? Verrà generato secondo la sua pianificazione.
+Switch to Manual,Passa a Manuale
+Switch to Manual? It will generate only when you ask.,Passare a Manuale? Verrà generato solo su tua richiesta.
+Up to date,Aggiornato
+Generate feed,Genera il feed
+Generate this feed now? It is queued and runs within a minute.,Generare questo feed ora? Viene messo in coda e parte entro un minuto.
+Duplicate feed,Duplica il feed
+Create a copy of this feed? The copy is Manual and disabled.,Creare una copia di questo feed? La copia è Manuale e disattivata.
+Used and new feeds,Feed in uso e nuovi
+Not read lately,Non letti di recente
+In use,In uso
+Yes,Sì
+No,No
+The preview could not be built. See the log for details.,Impossibile creare l'anteprima. Vedi il registro per i dettagli.
+Feed created - generating within a minute.,Feed creato - generazione entro un minuto.
+The feed could not be created. See the log for details.,Impossibile creare il feed. Vedi il registro per i dettagli.
+Ready,Pronto
+Missing: %1,Mancante: %1
+No product matches these choices. Go back and relax a filter.,Nessun prodotto corrisponde a queste scelte. Torna indietro e allenta un filtro.
+The preview could not be loaded. Go back and try again.,Impossibile caricare l'anteprima. Torna indietro e riprova.
+All of these products are complete.,Tutti questi prodotti sono completi.
+"%1 of these products have a problem. They are left out of the file, nothing breaks.","%1 di questi prodotti hanno un problema. Restano fuori dal file, non si rompe nulla."
+Creating...,Creazione...
+Store and products,Negozio e prodotti
+Preview and create,Anteprima e creazione
+Steps,Passaggi
+Where will this feed be used?,Dove verrà usato questo feed?
+"Which products, and a few details","Quali prodotti, e qualche dettaglio"
+Store view,Vista negozio
+Choose...,Scegli...
+Feed name,Nome del feed
+File name,Nome del file
+"Letters, digits, dot, dash and underscore. Filled in from the name.","Lettere, cifre, punto, trattino e trattino basso. Compilato dal nome."
+Which products go in,Quali prodotti entrano
+Only products visible in the store,Solo prodotti visibili nel negozio
+Only products in stock,Solo prodotti disponibili
+Leave out disabled products,Escludi i prodotti disattivati
+Leave out variants whose main product is disabled,Escludi le varianti il cui prodotto principale è disattivato
+Leave out these categories,Escludi queste categorie
+Type to find a category,Scrivi per trovare una categoria
+Hold Ctrl (Cmd on Mac) to pick more than one.,Tieni premuto Ctrl (Cmd su Mac) per sceglierne più di una.
+What %1 needs,Cosa richiede %1
+This file needs nothing more. Check the preview in the next step.,Questo file non richiede altro. Controlla l'anteprima nel passaggio successivo.
+None,Nessuno
+"The first products, as the channel will get them","I primi prodotti, come li riceverà il canale"
+Nothing is saved or written yet.,Non viene ancora salvato né scritto nulla.
+Back,Indietro
+Next,Avanti
+Save and generate,Salva e genera
+Cancel,Annulla
+Choose a channel.,Scegli un canale.
+Choose a store view.,Scegli una vista negozio.
+Enter a feed name (up to 255 characters).,Inserisci un nome del feed (al massimo 255 caratteri).
+File name already used by feed %1,Nome del file già usato dal feed %1
+%1 is required.,%1 è obbligatorio.
+%1 is not valid.,%1 non è valido.
+Google Shopping,Google Shopping
+"The fields Google asks for, checked on every product.","I campi richiesti da Google, controllati su ogni prodotto."
+Plain file,File semplice
+"CSV with the basics, for any other channel.","CSV con l'essenziale, per qualsiasi altro canale."
+Google product category id,ID categoria di prodotto Google
+The number of your products' category in Google's list. Leave empty to let Google guess.,Il numero della categoria dei tuoi prodotti nell'elenco di Google. Lascia vuoto per far decidere a Google.
+Open Google's category list,Apri l'elenco categorie di Google
+Shipping country,Paese di spedizione
+Shipping price,Prezzo di spedizione
+Leave empty to send no shipping cost.,Lascia vuoto per non inviare costi di spedizione.
+Brand comes from,Il marchio deriva da
+Barcode (GTIN) comes from,Il codice a barre (GTIN) deriva da
+Optional. Without it Google is told the products have no identifier.,"Facoltativo. Senza, a Google viene indicato che i prodotti non hanno un identificativo."
+Content,Contenuto
+Format,Formato
+Conditions,Condizioni
+Schedule,Pianificazione
+Analytics,Analytics
+FTP Settings,Impostazioni FTP
+Activity,Attività
+Custom,Personalizzato
+Product rules,Regole prodotto
+No example yet.,Ancora nessun esempio.
+Loading the example...,Caricamento dell'esempio...
+Testing...,Test in corso...
+The test could not be run. Try again.,Impossibile eseguire il test. Riprova.
+Remove this field?,Rimuovere questo campo?
+empty,vuoto
+required,obbligatorio
+"required, empty here","obbligatorio, vuoto qui"
+No match. Press Enter to use the text as an attribute code.,Nessun risultato. Premi Invio per usare il testo come codice attributo.
+You have unsaved changes.,Hai modifiche non salvate.
+New download link created. The old link no longer works; give the new one to the channel.,Nuovo link di download creato. Quello vecchio non funziona più; comunica quello nuovo al canale.
+The example could not be built. See the log for details.,Impossibile creare l'esempio. Vedi il log per i dettagli.
+"Saved ""%1"".","""%1"" salvato."
+The feed could not be saved. See the log for details.,Impossibile salvare il feed. Vedi il log per i dettagli.
+Not published (%1): %2,Non pubblicato (%1): %2
+"Published anyway: %1 products, %2 left out.","Pubblicato comunque: %1 prodotti, %2 esclusi."
+Host key cleared. The next SFTP upload pins the key the server presents.,Chiave host cancellata. Il prossimo upload SFTP fissa la chiave presentata dal server.
+Some values need your attention. Nothing was saved.,Alcuni valori richiedono la tua attenzione. Non è stato salvato nulla.
+Publishing anyway needs the confirmation.,La pubblicazione forzata richiede la conferma.
+"No product with the SKU ""%1"".","Nessun prodotto con lo SKU ""%1""."
+No product matches this feed yet.,Nessun prodotto corrisponde ancora a questo feed.
+"The product ""%1"" is not part of this feed (store view or conditions leave it out).","Il prodotto ""%1"" non fa parte di questo feed (lo store view o le condizioni lo escludono)."
+x,x
+"Choose CSV, TXT or XML.","Scegli CSV, TXT o XML."
+Unknown channel.,Canale sconosciuto.
+Unknown compression.,Compressione sconosciuta.
+"Use a number of seconds between 10 and 86400, or leave empty for the default.","Usa un numero di secondi tra 10 e 86400, oppure lascia vuoto per il valore predefinito."
+The field list could not be read. Reload the page and try again.,Impossibile leggere l'elenco dei campi. Ricarica la pagina e riprova.
+Add at least one field.,Aggiungi almeno un campo.
+"Choose comma, semicolon, pipe or tab.","Scegli virgola, punto e virgola, barra verticale o tabulazione."
+Choose a quote character or none.,Scegli un carattere di citazione o nessuno.
+Use an XML tag name such as item or entry.,"Usa un nome di tag XML, ad esempio item o entry."
+Header and footer together must make well-formed XML.,Intestazione e piè di pagina insieme devono formare un XML valido.
+"Use a 3-letter currency code, or leave empty for the store currency.","Usa un codice valuta di 3 lettere, oppure lascia vuoto per la valuta dello store."
+Use 0 to 4 decimals.,Usa da 0 a 4 decimali.
+"Use one character, or leave empty.","Usa un solo carattere, oppure lascia vuoto."
+Enter a PHP date format such as Y-m-d.,"Inserisci un formato data PHP, ad esempio Y-m-d."
+Choose with or without tax.,Scegli con o senza tasse.
+The rule contains a condition this module does not know.,La regola contiene una condizione sconosciuta a questo modulo.
+Automatic needs at least one day and one time.,La modalità Automatica richiede almeno un giorno e un orario.
+"Up to 100 characters, no line breaks.","Massimo 100 caratteri, senza a capo."
+"Choose none, FTP, FTPS or SFTP.","Scegli nessuno, FTP, FTPS o SFTP."
+"Enter the server name or IP address, without ftp:// or spaces.","Inserisci il nome del server o l'indirizzo IP, senza ftp:// né spazi."
+"Use a port between 1 and 65535, or leave empty for the default.","Usa una porta tra 1 e 65535, oppure lascia vuoto per il valore predefinito."
+"The remote folder cannot contain "".."".","La cartella remota non può contenere ""..""."
+"Use a whole number from 1 to 100, or leave empty for the default.","Usa un numero intero da 1 a 100, oppure lascia vuoto per il valore predefinito."
+Gallery image %1 (without the base image),Immagine %1 della galleria (senza l'immagine base)
+"Gallery image %1 (every gallery row, base image included)","Immagine %1 della galleria (ogni riga della galleria, immagine base inclusa)"
+Published,Pubblicato
+Monday,Lunedì
+Tuesday,Martedì
+Wednesday,Mercoledì
+Thursday,Giovedì
+Friday,Venerdì
+Saturday,Sabato
+Sunday,Domenica
+Only products visible in the catalog,Solo i prodotti visibili nel catalogo
+Leave out children of a disabled parent,Escludi i figli di un genitore disattivato
+products in the file,prodotti nel file
+left out,esclusi
+Back to feeds,Torna ai feed
+Save,Salva
+Nothing was saved. Fix the marked values (tabs with a red number) and save again; what you typed is still here.,Non è stato salvato nulla. Correggi i valori evidenziati (schede con un numero rosso) e salva di nuovo; quello che hai scritto è ancora qui.
+Feed settings,Impostazioni del feed
+%1 values need attention,%1 valori richiedono attenzione
+Name,Nome
+"Letters, digits, dot, dash and underscore. This is the name the channel downloads.","Lettere, cifre, punto, trattino e trattino basso. È il nome che il canale scarica."
+"Prices, URLs, texts and currency come from this store view.","Prezzi, URL, testi e valuta provengono da questo store view."
+The channel decides which fields are required in the safety checks.,Il canale decide quali campi sono obbligatori nei controlli di sicurezza.
+Compression,Compressione
+Time budget (seconds),Budget di tempo (secondi)
+Default from Settings,Predefinito dalle Impostazioni
+A run that takes longer fails and the public file stays as it was.,Un'esecuzione più lunga fallisce e il file pubblico resta com'era.
+Active (served to the channel),Attivo (servito al canale)
+Email when a run succeeds,Email quando un'esecuzione riesce
+Download link,Link di download
+Copy,Copia
+"Create a new link? The current link stops working at once, and the channel has to be given the new one.","Creare un nuovo link? Quello attuale smette subito di funzionare e il nuovo va comunicato al canale."
+Regenerate token,Rigenera il token
+The link appears after the first successful generation.,Il link compare dopo la prima generazione riuscita.
+Example product (SKU),Prodotto di esempio (SKU)
+First product of the feed,Primo prodotto del feed
+Field in feed,Campo nel feed
+Source,Origine
+Modifiers,Modificatori
+Example,Esempio
+Add field,Aggiungi campo
+"Any product attribute, a computed value, a calculated field or a fixed text. Drag the handle (or use the arrows) to reorder.","Qualsiasi attributo prodotto, un valore calcolato, un campo calcolato o un testo fisso. Trascina la maniglia (o usa le frecce) per riordinare."
+CSV / TXT options,Opzioni CSV / TXT
+Delimiter,Delimitatore
+Comma,Virgola
+Semicolon,Punto e virgola
+Pipe,Barra verticale
+Tab,Tabulazione
+Enclosure,Delimitatore di testo
+Double quote,Virgolette doppie
+Single quote,Apice singolo
+Space,Spazio
+Write the column names as the first row,Scrivi i nomi delle colonne nella prima riga
+Excel safe (stop cells from being read as formulas),Sicuro per Excel (le celle non vengono lette come formule)
+UTF-8 byte order mark,Byte order mark UTF-8 (BOM)
+XML options,Opzioni XML
+Item tag,Tag elemento
+Header (before the items),Intestazione (prima degli elementi)
+"Placeholders: {{store_url}}, {{store_name}}, {{date}}. Empty = the default RSS header.","Segnaposto: {{store_url}}, {{store_name}}, {{date}}. Vuoto = l'intestazione RSS predefinita."
+Footer (after the items),Piè di pagina (dopo gli elementi)
+Currency,Valuta
+Store currency,Valuta dello store
+Prices are converted to this currency when it differs from the store currency.,I prezzi vengono convertiti in questa valuta quando è diversa da quella dello store.
+Show the currency code after prices,Mostra il codice valuta dopo i prezzi
+Prices,Prezzi
+With tax,Con tasse
+Without tax,Senza tasse
+Decimals,Decimali
+Decimal point,Separatore decimale
+Thousands separator,Separatore delle migliaia
+Empty means none.,Vuoto significa nessuno.
+Date format,Formato data
+"A PHP date() format, for example Y-m-d or d.m.Y.","Un formato PHP date(), ad esempio Y-m-d o d.m.Y."
+Quick filters,Filtri rapidi
+Ctrl or Cmd click to pick several.,Ctrl o Cmd + clic per sceglierne più di uno.
+"Add conditions on any attribute, attribute set, type, category or stock. Leave empty to use every product that passes the quick filters.","Aggiungi condizioni su qualsiasi attributo, set di attributi, tipo, categoria o stock. Lascia vuoto per usare ogni prodotto che supera i filtri rapidi."
+Generation,Generazione
+Manual: only when you press Generate,Manuale: solo quando premi Genera
+Automatic: on the days and times below,Automatico: nei giorni e negli orari indicati sotto
+Days and times are in the time zone of the feed store view: %1.,Giorni e orari sono nel fuso orario dello store view del feed: %1.
+Days,Giorni
+Times,Orari
+Time,Orario
+Remove this time,Rimuovi questo orario
+Add time,Aggiungi orario
+These parameters are added to every product URL the feed writes (URL sources). Empty ones are left out.,Questi parametri vengono aggiunti a ogni URL prodotto scritto dal feed (origini URL). Quelli vuoti vengono omessi.
+Campaign source,Origine della campagna
+Campaign medium,Mezzo della campagna
+Campaign name,Nome della campagna
+Campaign term,Termine della campagna
+Campaign content,Contenuto della campagna
+Upload after each generation,Carica dopo ogni generazione
+No upload,Nessun caricamento
+Host,Host
+Port,Porta
+Remote folder,Cartella remota
+User,Utente
+Password,Password
+Saved. Leave empty to keep it.,Salvata. Lascia vuoto per mantenerla.
+Passive mode (FTP / FTPS),Modalità passiva (FTP / FTPS)
+"CA certificate file (FTPS, optional)","File certificato CA (FTPS, facoltativo)"
+Test connection,Verifica la connessione
+SFTP host key,Chiave host SFTP
+The first key the server showed is pinned. An upload to a server with another key is refused.,La prima chiave mostrata dal server viene fissata. Un upload verso un server con un'altra chiave viene rifiutato.
+Nothing pinned yet. The key the server presents on the first upload is pinned.,Nessuna chiave fissata. La chiave presentata dal server al primo upload verrà fissata.
+Clear the pinned host key? Only do this if the server was replaced on purpose.,Cancellare la chiave host fissata? Fallo solo se il server è stato sostituito di proposito.
+Clear host key,Cancella chiave host
+A new file replaces the public one only if it passes these checks. Empty uses the default from Settings. An empty or broken file is never published.,Un nuovo file sostituisce quello pubblico solo se supera questi controlli. Vuoto usa il valore predefinito dalle Impostazioni. Un file vuoto o rotto non viene mai pubblicato.
+Block when the product count falls by more than (%),Blocca quando il numero di prodotti cala di oltre (%)
+Block when required fields are missing in more than (% of products),Blocca quando mancano campi obbligatori in oltre (% dei prodotti)
+Generations,Generazioni
+Publish this feed although a safety check refused it? The public file is replaced with the new one.,Pubblicare questo feed anche se un controllo di sicurezza l'ha rifiutato? Il file pubblico viene sostituito con quello nuovo.
+Publish anyway,Pubblica comunque
+No generation yet. Use Generate in the feeds list.,Nessuna generazione finora. Usa Genera nell'elenco dei feed.
+When,Quando
+Result,Risultato
+Duration,Durata
+Products,Prodotti
+Left out,Esclusi
+Reason,Motivo
+Blocked,Bloccato
+Failed,Fallito
+Skipped,Saltato
+Running,In esecuzione
+Downloads,Download
+Nobody has downloaded this feed yet.,Nessuno ha ancora scaricato questo feed.
+Who,Chi
+Agent,Agente
+Answer,Risposta
+unknown,sconosciuto
+Field,Campo
+Fixed text,Testo fisso
+Group,Gruppo
+Repeated,Ripetuto
+Raw XML,XML grezzo
+Attribute,Attributo
+Computed,Calcolato
+Calculated,Campo calcolato
+Own value,Valore proprio
+From parent,Dal genitore
+Parent if empty,Genitore se vuoto
+Modifier,Modificatore
+Argument,Argomento
+arg,arg
+Remove modifier,Rimuovi modificatore
++ modifier,+ modificatore
+"%1 sub-field(s), open More to edit","%1 sottocampo/i, apri Altro per modificare"
+Source kind,Tipo di origine
+"Search attributes, computed values...","Cerca attributi, valori calcolate..."
+Value from parent,Valore dal genitore
+Parent product,Prodotto genitore
+Text before,Testo prima
+Text after,Testo dopo
+Wrap in CDATA,Racchiudi in CDATA
+Leave the tag out when empty,Ometti il tag se vuoto
+Repeat from,Ripeti da
+At most,Al massimo
+Gallery images,Immagini della galleria
+Comma separated list,Elenco separato da virgole
+Add sub-field,Aggiungi sottocampo
+"The gallery images of the product, from the first up to the maximum. No source needed.","Le immagini della galleria del prodotto, dalla prima fino al massimo. Nessuna origine necessaria."
+Tag or column name,Nome del tag o della colonna
+Drag to reorder,Trascina per riordinare
+Move up,Sposta su
+Move down,Sposta giù
+Remove field,Rimuovi campo
+More,Altro
+Copied,Copiato
+Field type,Tipo di campo
+"Enter the absolute path of a readable certificate file, without "".."".","Inserisci il percorso assoluto di un file di certificato leggibile, senza ""..""."
+"Changing the upload type, server, port, user or CA file needs the permission ""Publish Anyway, Delete and Regenerate Token"".","Modificare tipo di upload, server, porta, utente o file CA richiede il permesso ""Publish Anyway, Delete and Regenerate Token""."
+Enter the password for the new server.,Inserisci la password per il nuovo server.
+"The upload type, server, port, user and CA file can be changed only with the permission ""Publish Anyway, Delete and Regenerate Token"". The other values here are yours to edit.","Tipo di upload, server, porta, utente e file CA si possono modificare solo con il permesso ""Publish Anyway, Delete and Regenerate Token"". Gli altri valori qui sono modificabili da te."
+"Stored encrypted. Empty keeps the saved password, unless the type, server, port, user or CA file changes: then the password must be typed again.","Memorizzata cifrata. Vuoto mantiene la password salvata, a meno che cambino tipo, server, porta, utente o file CA: in tal caso la password va digitata di nuovo."
+"""%1"" is used in %2 feed(s); they will write an empty value. Delete it?","""%1"" è usato in %2 feed; scriveranno un valore vuoto. Eliminarlo?"
+"A calculated field gives a value that depends on rules, for example ""out_of_stock when the stock status is 0, otherwise in_stock"". Use it as the source of any field in any feed. The first rule that matches wins.","Un campo calcolato dà un valore che dipende da regole, ad esempio ""out_of_stock quando lo stato della giacenza è 0, altrimenti in_stock"". Usalo come sorgente di qualsiasi campo in qualsiasi feed. Vince la prima regola che corrisponde."
+"A calculated field with the code ""%1"" exists already.","Esiste già un campo calcolato con il codice ""%1""."
+"Add rule","Aggiungi regola"
+"A rule contains a condition this module does not know.","Una regola contiene una condizione che questo modulo non conosce."
+"Back to the list","Torna all'elenco"
+"Checked from top to bottom; the first rule whose conditions the product meets gives the value. A rule without conditions always matches.","Verificate dall'alto in basso; la prima regola le cui condizioni sono soddisfatte dal prodotto dà il valore. Una regola senza condizioni corrisponde sempre."
+"Choose what the default value is.","Scegli che cos'è il valore predefinito."
+"Code","Codice"
+"Computed value","Valore calcolato"
+"Create one here, or bring in the ones from Amasty with: bin/magento smcstylus:feed:import-amasty --calculated","Creane uno qui, oppure importa quelli di Amasty con: bin/magento smcstylus:feed:import-amasty --calculated"
+"default","predefinito"
+"Default value","Valore predefinito"
+"Default value type","Tipo del valore predefinito"
+"Delete ""%1""?","Eliminare ""%1""?"
+"Deleted ""%1"".","""%1"" è stato eliminato."
+"Empty","Vuoto"
+"Enter a name (up to 255 characters).","Inserisci un nome (fino a 255 caratteri)."
+"Enter the attribute or computed code of the default value.","Inserisci il codice dell'attributo o del valore calcolato del valore predefinito."
+"Feeds point at this code, so it cannot change.","I feed usano questo codice, quindi non può cambiare."
+"Letters, digits, ""_"", ""."" and ""-"". Choose it in a feed as source ""Calculated"".","Lettere, cifre, ""_"", ""."" e ""-"". Scegli come sorgente ""Calcolato"" in un feed."
+"New calculated field","Nuovo campo calcolato"
+"New Calculated Field","Nuovo campo calcolato"
+"No calculated fields yet","Ancora nessun campo calcolato"
+"Number change","Modifica numerica"
+"Otherwise","Altrimenti"
+"Product attribute","Attributo prodotto"
+"Remove","Rimuovi"
+"Remove this rule?","Rimuovere questa regola?"
+"Rule %1","Regola %1"
+"Rule %1: choose what the value is.","Regola %1: scegli che cos'è il valore."
+"Rule %1: enter the attribute or computed code.","Regola %1: inserisci il codice dell'attributo o del valore calcolato."
+"Rules","Regole"
+"Text with {placeholders}","Testo con {segnaposto}"
+"The code takes letters, digits, ""_"", ""."" and ""-"" (up to 64).","Il codice accetta lettere, cifre, ""_"", ""."" e ""-"" (fino a 64)."
+"Then","Allora"
+"This calculated field no longer exists.","Questo campo calcolato non esiste più."
+"Used in feeds","Usato nei feed"
+"Used when no rule matches. Product attribute: a code, or several joined by | (the first with a value). In a text, {sku} is an attribute and {computed:final_price} a computed value. The number change (+5, -2.5, +10%) applies to numeric attributes.","Usato quando nessuna regola corrisponde. Attributo prodotto: un codice, o più uniti da | (il primo con un valore). In un testo, {sku} è un attributo e {computed:final_price} un valore calcolato. La modifica numerica (+5, -2.5, +10%) si applica agli attributi numerici."
+"Value","Valore"
+"Value type","Tipo di valore"
+"View","Visualizza"
+Facebook and Instagram (Meta catalog),Facebook e Instagram (catalogo Meta)
+"CSV in the Meta catalog columns, checked on every product.","CSV con le colonne del catalogo Meta, controllato su ogni prodotto."
+Plain XML file,File XML semplice
+"XML with the basics, for any other channel.","XML con l'essenziale, per qualsiasi altro canale."
+Roomvo,Roomvo
+"The product id, title and link Roomvo reads, as the Magebees Roomvo feeds had them.","L'id, il titolo e il link del prodotto che Roomvo legge, come nei feed Roomvo di Magebees."
+Microsoft Merchant Center (Bing),Microsoft Merchant Center (Bing)
+Tab separated text file with the Bing Merchant Center columns. Check it at first real use.,"File di testo separato da tabulazioni, con le colonne di Bing Merchant Center. Da verificare al primo uso reale."
+Optional. Leave empty if your products have no barcode.,Facoltativo. Lascia vuoto se i prodotti non hanno un codice a barre.
+Barcode (EAN) comes from,Il codice a barre (EAN) viene da
+Optional. Amazon wants a standard product id for most categories.,Facoltativo. Amazon richiede un codice prodotto standard per la maggior parte delle categorie.
+Amazon products,Prodotti Amazon
+Product data messages for Amazon Seller Central. Check it at first real use.,Messaggi con i dati dei prodotti per Amazon Seller Central. Da verificare al primo uso reale.
+Amazon stock,Giacenze Amazon
+Stock and availability messages for Amazon. Check it at first real use.,Messaggi di giacenza e disponibilità per Amazon. Da verificare al primo uso reale.
+Amazon prices,Prezzi Amazon
+"Price and sale messages for Amazon, in the currency of the store. Check it at first real use.","Messaggi di prezzo e offerta per Amazon, nella valuta del negozio. Da verificare al primo uso reale."
+Amazon images,Immagini Amazon
+Main image messages for Amazon. Check it at first real use.,Messaggi con l'immagine principale per Amazon. Da verificare al primo uso reale.
+"This feed does not exist any more. Nothing was saved.","Questo feed non esiste più. Non è stato salvato nulla."
+"%1 categories saved.","%1 categorie salvate."
+"Nothing changed.","Nessuna modifica."
+"%1 categories do not belong to this store and were ignored.","%1 categorie non appartengono a questo store e sono state ignorate."
+"The mapping could not be saved. See the log for details.","Impossibile salvare la mappatura. Vedi il log per i dettagli."
+"Status","Stato"
+"Since","Da"
+"Resolved","Risolto"
+"Details","Dettagli"
+"Open the Feeds page","Apri la pagina dei feed"
+"Leave out products whose only categories are skipped in Categories Mapping","Escludi i prodotti le cui uniche categorie sono saltate in Mappatura categorie"
+"Google id %1","ID Google %1"
+"Own name","Nome personalizzato"
+"No match. Keep typing, or leave your own text as the name.","Nessun risultato. Continua a digitare, oppure lascia il tuo testo come nome."
+"%1 unsaved","%1 non salvate"
+"You have unsaved changes. Leave without saving?","Hai modifiche non salvate. Uscire senza salvare?"
+"The search could not be loaded.","Impossibile caricare la ricerca."
+"Store","Store"
+"Category list","Elenco categorie"
+"Downloading...","Download in corso..."
+"Update Google category lists","Aggiorna gli elenchi di categorie Google"
+"Download Google category lists","Scarica gli elenchi di categorie Google"
+"The Google category lists are not downloaded yet","Gli elenchi di categorie Google non sono ancora stati scaricati"
+"They come straight from Google and are kept on this server only. Download them once, then search them here.","Arrivano direttamente da Google e restano solo su questo server. Scaricali una volta, poi cercali qui."
+"Ask someone who can edit feeds to download them.","Chiedi a qualcuno che può modificare i feed di scaricarli."
+"This store has no categories","Questo store non ha categorie"
+"Only for this feed. A category left empty uses the ""All feeds"" value shown under it.","Solo per questo feed. Una categoria lasciata vuota usa il valore ""Tutti i feed"" mostrato sotto."
+"For every feed that has no mapping of its own. A subcategory without a value uses its parent's.","Per ogni feed senza mappatura propria. Una sottocategoria senza valore usa quella della categoria padre."
+"Store category","Categoria dello store"
+"Channel category","Categoria del canale"
+"Leave out","Escludi"
+"Channel category of %1","Categoria del canale per %1"
+"Search the list, or type your own name","Cerca nell'elenco o scrivi il tuo nome"
+"All feeds: %1","Tutti i feed: %1"
+"Leave out %1","Escludi %1"
+"Save mapping","Salva mappatura"
+"Unknown locale %1.","Lingua sconosciuta %1."
+"Google answered HTTP %1.","Google ha risposto HTTP %1."
+"%1 categories","%1 categorie"
+"Not updated, the old file is kept: %1","Non aggiornato, il vecchio file viene mantenuto: %1"
+"The answer is too big to be a Google taxonomy file.","La risposta è troppo grande per essere un file di tassonomia Google."
+"The answer is not a Google taxonomy file.","La risposta non è un file di tassonomia Google."
+"The file could not be written to var/smcstylus/product-feed/taxonomy.","Impossibile scrivere il file in var/smcstylus/product-feed/taxonomy."
+"[Product Feed] %1 published","[Product Feed] %1 pubblicato"
+"%1 was published with %2 products.","%1 è stato pubblicato con %2 prodotti."
+"Recovered: %1 (%2)","Ripristinato: %1 (%2)"
+"Feed alert: %1 (%2)","Avviso feed: %1 (%2)"
+"%1 is back to normal.","%1 è tornato alla normalità."
+"Open","Apri"
+"and %1 more","e altri %1"
+"[Product Feed] %1 recovered on %2","[Product Feed] %1 ripristinati su %2"
+"[Product Feed] %1 problems on %2","[Product Feed] %1 problemi su %2"
+"%1 problems are back to normal.","%1 problemi sono tornati alla normalità."
+"%1 new problems.","%1 nuovi problemi."
+"Generation failed","Generazione non riuscita"
+"Publishing refused","Pubblicazione rifiutata"
+"Feed is out of date","Il feed non è aggiornato"
+"Upload failed","Caricamento non riuscito"
+"The last run of %1 failed; the published file is still the old one.","L'ultima esecuzione di %1 è fallita; il file pubblicato è ancora quello vecchio."
+"The new file of %1 failed the safety checks and was not published.","Il nuovo file di %1 non ha superato i controlli di sicurezza e non è stato pubblicato."
+"%1 is read by others but has not been generated for days. Time to generate it.","%1 viene letto da altri ma non viene generato da giorni. È ora di generarlo."
+"%1 was published, but sending it to the FTP/SFTP target failed.","%1 è stato pubblicato, ma l'invio alla destinazione FTP/SFTP è fallito."
+"Conditions Combination","Combinazione di condizioni"
+"Product Attribute","Attributo prodotto"
+"Inventory","Inventario"
+"Salable Quantity","Quantità vendibile"
+"Quantity","Quantità"
+"Stock Status","Stato dello stock"
+"In Stock","Disponibile"
+"Out of Stock","Esaurito"
+"Attribute Set","Set di attributi"
+"Type","Tipo"
+"Invalid file name: %1","Nome file non valido: %1"
+"Feed %1 does not exist.","Il feed %1 non esiste."
+"skipped","saltati"
+"Price","Prezzo"
+"Final price","Prezzo finale"
+"Special price","Prezzo speciale"
+"Regular price","Prezzo di listino"
+"Minimum price","Prezzo minimo"
+"Maximum price","Prezzo massimo"
+"Tax percent","Percentuale di imposta"
+"Sale price (only when lower than regular)","Prezzo scontato (solo se inferiore al prezzo di listino)"
+"Stock status","Stato dello stock"
+"Salable quantity","Quantità vendibile"
+"URL (short)","URL (breve)"
+"URL (with category)","URL (con categoria)"
+"URL (child of a configurable, options preselected)","URL (figlio di un configurabile, opzioni preselezionate)"
+"Image (base, else the first of the gallery)","Immagine (base, altrimenti la prima della galleria)"
+"Image (base)","Immagine (base)"
+"Image (small)","Immagine (piccola)"
+"Image (thumbnail)","Immagine (miniatura)"
+"Category path","Percorso categoria"
+"Category (deepest)","Categoria (la più profonda)"
+"Category (mapped, Categories Mapping)","Categoria (mappata, Mappatura categorie)"
+"Item group id (parent SKU)","ID gruppo articoli (SKU del genitore)"
+"Sale price effective date","Data di validità del prezzo scontato"
+"Store code","Codice dello store"
+"Currency code","Codice valuta"
+"Marketing > Product Feed > Feeds lists every feed with its channel, format, state, the products in the last published file (and how many were left out), the last generation, who read it, a Manual / Automatic switch and the actions Generate, Edit, Duplicate, Download and Delete. The filter ""in use"" is on by default; clear it to see feeds nobody reads.","Marketing > Product Feed > Feeds elenca ogni feed con canale, formato, stato, i prodotti dell'ultimo file pubblicato (e quanti sono stati esclusi), l'ultima generazione, chi l'ha letto, un interruttore Manuale / Automatico e le azioni Genera, Modifica, Duplica, Scarica ed Elimina. Il filtro ""in uso"" è attivo per impostazione predefinita; toglilo per vedere anche i feed che nessuno legge."
+"Generate never runs inside the page. It queues the feed and the next cron minute builds it, so a large catalog cannot time out the admin. The same works for several feeds at once (mass action).","Genera non viene mai eseguito dentro la pagina. Il feed viene messo in coda e il prossimo minuto di cron lo costruisce, così un catalogo grande non può bloccare l'admin. Lo stesso vale per più feed alla volta (azione di massa)."
+"States and which one wins","Gli stati e quale prevale"
+"When more than one state fits, the first of this list is shown.","Quando più stati corrispondono, viene mostrato il primo di questo elenco."
+"Meaning","Significato"
+"The last generation failed or was refused. The published file is still the old one.","L'ultima generazione è fallita o è stata rifiutata. Il file pubblicato è ancora quello vecchio."
+"Somebody outside read the feed in the last 7 days, but the file is older than the limit (2 days) and older than that read.","Qualcuno dall'esterno ha letto il feed negli ultimi 7 giorni, ma il file è più vecchio del limite (2 giorni) e di quella lettura."
+"Nobody downloaded it in the last 30 days.","Nessuno l'ha scaricato negli ultimi 30 giorni."
+"No file has been published yet.","Nessun file è stato ancora pubblicato."
+"None of the above.","Nessuno dei precedenti."
+"The rule is the same for Manual and Automatic feeds. All limits are in the settings.","La regola è la stessa per i feed manuali e automatici. Tutti i limiti sono nelle impostazioni."
+"Three steps. 1) Choose the channel from the cards (Google, Meta, Amazon, Bing, Roomvo, plain CSV or XML, or an imported template). 2) Choose the store view, the feed and file name, which products go in (visible, in stock, leave out disabled products and variants of a disabled main product, leave out categories) and the few details the channel needs. 3) A preview of the first products exactly as the channel will get them, with the problems marked on each row.","Tre passaggi. 1) Scegli il canale dalle schede (Google, Meta, Amazon, Bing, Roomvo, CSV o XML semplice, oppure un modello importato). 2) Scegli lo store view, il nome del feed e del file, quali prodotti entrano (visibili, disponibili, senza i prodotti disattivati e senza le varianti di un prodotto principale disattivato, senza certe categorie) e i pochi dettagli di cui il canale ha bisogno. 3) Un'anteprima dei primi prodotti esattamente come li riceverà il canale, con i problemi segnati su ogni riga."
+"The preview writes nothing. Save creates the feed as Manual and queues its first generation. You can open it afterwards in the full editor at any time.","L'anteprima non scrive nulla. Il salvataggio crea il feed come Manuale e mette in coda la prima generazione. Dopo puoi aprirlo in qualsiasi momento nell'editor completo."
+"3. The feed editor","3. L'editor del feed"
+"A tab with a red number holds values that were refused; nothing is saved until they are fixed, and what you typed stays on the page.","Una scheda con un numero rosso contiene valori rifiutati; non viene salvato nulla finché non sono corretti, e quello che hai scritto resta nella pagina."
+"General: name, file name, active, store view, format (CSV, TXT, XML), compression, time budget and the optional email when a run succeeds. Prices, URLs, texts and currency come from the store view. Here are also the download link and the button to create a new one.","Generale: nome, nome del file, attivo, store view, formato (CSV, TXT, XML), compressione, budget di tempo e l'email facoltativa quando un'esecuzione riesce. Prezzi, URL, testi e valuta provengono dallo store view. Qui ci sono anche il link di download e il pulsante per crearne uno nuovo."
+"Content: the fields of the file. For each field choose the source (a product attribute, a computed value, a calculated field or a fixed text), the modifiers applied in order, ""from parent"" (never, always, or only when empty) and text before and after. XML adds nested groups (such as shipping), repeated fields (the gallery images) and the option to leave the tag out when empty. The example column shows a real product (type its SKU, or use the first product) and marks the fields the channel requires.","Contenuto: i campi del file. Per ogni campo scegli l'origine (un attributo prodotto, un valore calcolato, un campo calcolato o un testo fisso), i modificatori applicati in ordine, ""dal genitore"" (mai, sempre o solo se vuoto) e il testo prima e dopo. L'XML aggiunge gruppi annidati (ad esempio shipping), campi ripetuti (le immagini della galleria) e l'opzione di omettere il tag se vuoto. La colonna Esempio mostra un prodotto reale (digita il suo SKU o usa il primo prodotto) e segna i campi richiesti dal canale."
+"Format: price decimals, separators, currency and currency code, with or without tax, date format.","Formato: decimali del prezzo, separatori, valuta e codice valuta, con o senza tasse, formato data."
+"Conditions: quick filters and a rule builder on any attribute, attribute set, type, category, stock (salable quantity, quantity, stock status) and visibility. A feed can also skip products whose only categories are left out in Categories Mapping.","Conditions: filtri rapidi e un generatore di regole su qualsiasi attributo, set di attributi, tipo, categoria, stock (quantità vendibile, quantità, stato dello stock) e visibilità. Un feed può anche saltare i prodotti le cui uniche categorie sono escluse in Mappatura categorie."
+"Schedule: Manual (only when you press Generate) or Automatic (days and times).","Schedule: Manuale (solo quando premi Genera) o Automatico (giorni e orari)."
+"Analytics: campaign parameters added to every product URL the feed writes. Empty ones are left out.","Analytics: parametri di campagna aggiunti a ogni URL prodotto scritto dal feed. Quelli vuoti vengono omessi."
+"FTP Settings: where to send the file after each generation (see Sending the file to a server).","FTP Settings: dove inviare il file dopo ogni generazione (vedi Invio del file a un server)."
+"Safety: the limits of this feed (see Safety checks).","Safety: i limiti di questo feed (vedi Controlli di sicurezza)."
+"Activity: the last generations with result, duration, products, left out and the reason, and the last downloads with who read.","Activity: le ultime generazioni con risultato, durata, prodotti, esclusi e motivo, e gli ultimi download con chi ha letto."
+"4. Categories Mapping","4. Mappatura categorie"
+"Maps the store categories to the categories of a channel, with search in the Google category list, your own names, and ""Leave out"". Choose a feed to map for that feed only, or ""All feeds"" for every feed without a mapping of its own. A category without a value uses the ""All feeds"" value, and a subcategory without a value uses its parent.","Associa le categorie dello store a quelle di un canale, con ricerca nell'elenco di categorie Google, nomi personalizzati ed ""Escludi"". Scegli un feed per mappare solo per lui, oppure ""Tutti i feed"" per ogni feed senza mappatura propria. Una categoria senza valore usa il valore ""Tutti i feed"", e una sottocategoria senza valore usa quello della categoria padre."
+"The Google lists are not shipped. Download them once with the button (or smcstylus:feed:taxonomy-update); they come from Google and stay on this server. If Google does not offer a list for a language, type your own category name.","Gli elenchi Google non sono inclusi nel modulo. Scaricali una volta con il pulsante (o con smcstylus:feed:taxonomy-update); arrivano da Google e restano su questo server. Se Google non offre un elenco per una lingua, scrivi il nome di categoria che preferisci."
+"5. Calculated Fields","5. Campi calcolati"
+"A named field whose value depends on ordered rules: the first rule that matches wins, then a default applies. A value is a fixed text, a product attribute (optionally plus or minus a number or a percent), a computed value or a text with placeholders. The rule conditions are the same as in the feed Conditions tab. Use it in any feed with the source ""Calculated"".","Un campo con nome il cui valore dipende da regole ordinate: vince la prima regola che corrisponde, poi si applica un valore predefinito. Un valore è un testo fisso, un attributo prodotto (eventualmente più o meno un numero o una percentuale), un valore calcolato o un testo con segnaposto. Le condizioni delle regole sono le stesse della scheda Conditions del feed. Usalo in qualsiasi feed con l'origine ""Calculated""."
+"6. Download link and who reads","6. Link di download e chi legge"
+"Each feed has a public link of the form https://your-store/smcfeed/get/<token>/<file name>. The token is random per feed, so feeds cannot be listed. The link works only while the feed is active, and the answer is never cached by the page cache or Varnish. A wrong token or a feed that is switched off answers 404.","Ogni feed ha un link pubblico della forma https://il-tuo-store/smcfeed/get/<token>/<nome file>. Il token è casuale per ogni feed, quindi i feed non si possono enumerare. Il link funziona solo finché il feed è attivo e la risposta non viene mai messa in cache dalla cache delle pagine o da Varnish. Un token sbagliato o un feed disattivato risponde 404."
+"Every download is logged with the time, the user agent, the kind of reader (Google, Meta, Bing, Amazon, Roomvo, other robot, browser) and the answer code. No IP address is stored. The column ""Read by"" in the list and the Activity tab show it. Create a new link in the General tab when the old one has leaked: the old link stops at once and the channel must be given the new one.","Ogni download viene registrato con ora, user agent, tipo di lettore (Google, Meta, Bing, Amazon, Roomvo, altro robot, browser) e codice di risposta. Non viene memorizzato alcun indirizzo IP. La colonna ""Letto da"" nell'elenco e la scheda Activity lo mostrano. Crea un nuovo link nella scheda Generale quando quello vecchio è finito in mani sbagliate: il vecchio link smette subito di funzionare e il nuovo va comunicato al canale."
+"If the store redirects visitors by country, add /smcfeed/ to the excluded paths of that redirect, or the channel robot is sent to another address and the feed counts as not read.","Se lo store reindirizza i visitatori in base al paese, aggiungi /smcfeed/ ai percorsi esclusi di quel reindirizzamento; altrimenti il robot del canale viene mandato a un altro indirizzo e il feed risulta non letto."
+"7. Safety checks","7. Controlli di sicurezza"
+"A new file is written to a temporary place and replaces the public file only if it passes the checks. Otherwise the public file stays untouched, the run is marked Blocked or Failed and an alert is raised.","Un nuovo file viene scritto prima in un posto temporaneo e sostituisce quello pubblico solo se supera i controlli. Altrimenti il file pubblico resta intatto, l'esecuzione è segnata Bloccato o Fallito e viene inviato un avviso."
+"Check","Controllo"
+"Can ""Publish anyway"" override it?","""Pubblica comunque"" può scavalcarla?"
+"The file has 0 products","Il file ha 0 prodotti"
+"No, never.","No, mai."
+"The XML is not well-formed, or a CSV row has a different number of columns","L'XML non è ben formato, oppure una riga CSV ha un numero di colonne diverso"
+"The number of products fell by more than the limit (20% by default)","Il numero di prodotti è calato più del limite (20% per impostazione predefinita)"
+"Yes, after a confirmation.","Sì, dopo una conferma."
+"Too many products were left out for missing required fields (10% by default)","Troppi prodotti sono stati esclusi per campi obbligatori mancanti (10% per impostazione predefinita)"
+"The run took longer than the time budget, or failed","L'esecuzione ha superato il budget di tempo o è fallita"
+"Nothing to override: the old file stays; fix the cause and generate again.","Niente da scavalcare: il vecchio file resta; correggi la causa e genera di nuovo."
+"A single product with a missing required field is left out and counted, it does not block the feed. For Google, a product without GTIN or without MPN and brand is not left out: it gets identifier_exists = no. Publish anyway is in the Activity tab and needs a permission and a confirmation.","Un singolo prodotto con un campo obbligatorio mancante viene escluso e contato, non blocca il feed. Per Google, un prodotto senza GTIN o senza MPN e marca non viene escluso: riceve identifier_exists = no. ""Pubblica comunque"" si trova nella scheda Activity e richiede un permesso e una conferma."
+"8. Alerts","8. Avvisi"
+"One email when a problem starts and one when it is over; problems that start together come in one email. There is no default recipient: set Recipients in the settings, or nothing is sent.","Un'email quando inizia un problema e una quando finisce; i problemi che iniziano insieme arrivano in una sola email. Non c'è un destinatario predefinito: imposta Recipients nelle impostazioni, altrimenti non viene inviato nulla."
+"Alert","Avviso"
+"A run failed; the published file is still the old one.","Un'esecuzione è fallita; il file pubblicato è ancora quello vecchio."
+"The new file failed the safety checks.","Il nuovo file non ha superato i controlli di sicurezza."
+"The feed is Behind: read by others, not generated for days. Works for Manual feeds too: it is time to generate.","Il feed è in ritardo (Behind): letto da altri, non generato da giorni. Vale anche per i feed manuali: è ora di generarlo."
+"The file was published, but sending it to the FTP/SFTP server failed.","Il file è stato pubblicato, ma l'invio al server FTP/SFTP è fallito."
+"9. Schedules","9. Pianificazioni"
+"An Automatic feed runs on chosen days and times in the time zone of the feed store view, shown in the Schedule tab. Days are numbered 0 = Sunday to 6 = Saturday. Each scheduled moment runs once, with no bursts after a pause. A Manual feed never runs by itself. Everything is stored in UTC.","Un feed automatico viene eseguito nei giorni e negli orari scelti, nel fuso orario dello store view del feed, mostrato nella scheda Schedule. I giorni sono numerati da 0 = domenica a 6 = sabato. Ogni momento pianificato viene eseguito una sola volta, senza esecuzioni a raffica dopo una pausa. Un feed manuale non si esegue mai da solo. Tutto è memorizzato in UTC."
+"10. Sending the file to a server","10. Invio del file a un server"
+"After each successful publish the file can be sent by FTP, FTPS or SFTP. The password is stored encrypted. Use Test connection before relying on it.","Dopo ogni pubblicazione riuscita il file può essere inviato via FTP, FTPS o SFTP. La password è memorizzata cifrata. Usa Verifica la connessione prima di fare affidamento su di esso."
+"FTPS checks the server certificate. A certificate from a private authority needs the absolute path of its CA file.","FTPS verifica il certificato del server. Un certificato di un'autorità privata richiede il percorso assoluto del suo file CA."
+"SFTP trusts the first host key the server shows and pins it. A later upload to a server with another key is refused until someone clears the key on purpose (for example after the server was replaced).","SFTP si fida della prima chiave host mostrata dal server e la fissa. Un upload successivo verso un server con un'altra chiave viene rifiutato finché qualcuno non cancella la chiave di proposito (ad esempio dopo la sostituzione del server)."
+"A failed upload does not undo the publish; it raises the Upload failed alert.","Un upload fallito non annulla la pubblicazione; fa scattare l'avviso Upload failed."
+"11. Moving from Amasty Feed and Magebees","11. Passare da Amasty Feed e Magebees"
+"smcstylus:feed:import-amasty reads the Amasty Feed profiles, their category mapping and custom fields and creates the same feeds here, with the same Manual or Automatic mode. Run it with --dry-run first: the report lists what was imported as it was, what was adapted, what has no equivalent and what should be corrected (for example an availability value Google does not accept). The Amasty tables, files and settings are only read, never changed.","smcstylus:feed:import-amasty legge i profili di Amasty Feed, la loro mappatura delle categorie e i campi personalizzati e crea qui gli stessi feed, con la stessa modalità Manuale o Automatica. Eseguilo prima con --dry-run: il rapporto mostra cosa è stato importato così com'era, cosa è stato adattato, cosa non ha un equivalente e cosa andrebbe corretto (ad esempio un valore di disponibilità che Google non accetta). Le tabelle, i file e le impostazioni di Amasty vengono solo letti, mai modificati."
+"Before switching, a developer can compare the imported feeds with the Amasty files: an equivalence check script (in the private repository and in the deployment notes) compares both per product id and lists every difference. When the result is accepted, change the address in the channel yourself; switching off Amasty is a separate step.","Prima del passaggio, uno sviluppatore può confrontare i feed importati con i file Amasty: uno script di verifica dell'equivalenza (nel repository privato e nelle note di rilascio) li confronta per ID prodotto ed elenca ogni differenza. Quando il risultato è accettato, cambia tu stesso l'indirizzo nel canale; disattivare Amasty è un passaggio separato."
+"smcstylus:feed:import-magebees-templates imports the Magebees templates as ""Imported: name"" channel templates. Magebees feeds themselves are not imported.","smcstylus:feed:import-magebees-templates importa i modelli Magebees come modelli di canale ""Imported: nome"". I feed Magebees in sé non vengono importati."
+"12. Permissions","12. Permessi"
+"Permission","Permesso"
+"Allows","Consente"
+"See the list, open a feed, Categories Mapping, Calculated Fields, Help.","Vedere l'elenco, aprire un feed, Mappatura categorie, Campi calcolati, Guida."
+"Generate one or several feeds.","Generare uno o più feed."
+"New feed, edit, duplicate, switch Manual / Automatic, edit mappings and calculated fields, test the connection. The FTP password and the other delivery values can be edited, except the target below.","Nuovo feed, modifica, duplicazione, passaggio Manuale / Automatico, modifica di mappature e campi calcolati, test della connessione. La password FTP e gli altri valori di consegna sono modificabili, tranne la destinazione indicata sotto."
+"Publish anyway, delete feeds, create a new download link, clear the SFTP host key, and change where the file is sent (type, server, port, user, CA file).","Pubblicare comunque, eliminare feed, creare un nuovo link di download, cancellare la chiave host SFTP e cambiare la destinazione del file (tipo, server, porta, utente, file CA)."
+"The settings page.","La pagina delle impostazioni."
+"13. Settings and command line","13. Impostazioni e riga di comando"
+"Stores > Configuration > SMCstylus > Product Feed: products per batch (500), default time budget (600 s), the limits for Behind (2 days), read (7 days) and not read (30 days), the safety limits, alerts (enabled, recipients, sender, template) and how long the download log and run history are kept (90 days).","Stores > Configuration > SMCstylus > Product Feed: prodotti per lotto (500), budget di tempo predefinito (600 s), limiti per in ritardo (2 giorni), letto (7 giorni) e non letto (30 giorni), limiti di sicurezza, avvisi (attivati, destinatari, mittente, modello) e per quanto tempo si conservano il registro dei download e la cronologia delle esecuzioni (90 giorni)."
+"14. What it does not do","14. Cosa non fa"
+"It does not upload feeds to Google Merchant Center, Meta Commerce Manager or any other channel; the channel reads the download link.","Non carica feed su Google Merchant Center, Meta Commerce Manager o altri canali; il canale legge il link di download."
+"It does not run a generation inside the admin request, and it never publishes half a file.","Non esegue una generazione nella richiesta dell'admin e non pubblica mai metà di un file."
+"It does not keep the old Amasty link working, and it never changes Amasty or Magebees.","Non mantiene attivo il vecchio link Amasty e non modifica mai Amasty o Magebees."
+"It does not send alerts to anyone until Recipients is set, and it stores no visitor IP address.","Non invia avvisi a nessuno finché Recipients non è impostato e non memorizza alcun indirizzo IP dei visitatori."
+"It does not store files in the public media folder: feeds are served only through the token link.","Non memorizza file nella cartella media pubblica: i feed sono serviti solo tramite il link con token."
+"Downloading the lists from Google can take up to a few minutes.","Il download degli elenchi da Google può richiedere fino a qualche minuto."
+"The link is hidden: it carries the secret token and is shown only to users who can edit feeds.","Il link è nascosto: contiene il token segreto ed è mostrato solo agli utenti che possono modificare i feed."

@@ -1,0 +1,192 @@
+<?php
+/**
+ * SMCstylus_ProductFeed – New feed wizard.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-feed
+ */
+declare(strict_types=1);
+
+/** @var \SMCstylus\ProductFeed\Block\Adminhtml\Wizard\Form $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$channels = $block->channels();
+$stores = $block->stores();
+$attributes = $block->attributeOptions();
+$countries = $block->countryOptions();
+$old = $block->restored();
+$post = (array)($old['post'] ?? []);
+$has = $post !== [];
+$val = static fn(string $k) => $has ? (string)($post[$k] ?? '') : '';
+$inVal = static fn(string $k) => $has ? (string)($post['input'][$k] ?? '') : '';
+$config = [
+    'previewUrl' => $block->previewUrl(),
+    'channels' => array_map(static fn(array $c) => ['format' => $c['format'], 'filename' => $c['filename']], $channels),
+    'stores' => $stores,
+    'restore' => $has ? ['error' => $old['error'] ?? null] : null,
+    'text' => [
+        'ok' => (string)__('Ready'),
+        'missing' => (string)__('Missing: %1'),
+        'empty' => (string)__('No product matches these choices. Go back and relax a filter.'),
+        'failed' => (string)__('The preview could not be loaded. Go back and try again.'),
+        'summaryOk' => (string)__('All of these products are complete.'),
+        'summaryProblems' => (string)__('%1 of these products have a problem. They are left out of the file, nothing breaks.'),
+        'saving' => (string)__('Creating...'),
+    ],
+];
+$stepNames = [__('Channel'), __('Store and products'), __('Preview and create')];
+?>
+<div class="smcpf-wiz" data-mage-init="<?= $escaper->escapeHtmlAttr(json_encode(['SMCstylus_ProductFeed/js/wizard' => $config], JSON_UNESCAPED_SLASHES)) ?>">
+    <ol class="smcpf-steps" aria-label="<?= $escaper->escapeHtmlAttr(__('Steps')) ?>">
+        <?php foreach ($stepNames as $i => $name): ?>
+            <li class="smcpf-step<?= $i === 0 ? ' is-current' : '' ?>" data-step-label="<?= $i + 1 ?>"><?= $i + 1 ?>. <?= $escaper->escapeHtml($name) ?></li>
+        <?php endforeach; ?>
+    </ol>
+
+    <form id="smcpf-wizard-form" method="post" action="<?= $escaper->escapeUrl($block->saveUrl()) ?>" novalidate>
+        <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+
+        <section class="smcpf-panel" data-step="1">
+            <h2 class="smcpf-h"><?= $escaper->escapeHtml(__('Where will this feed be used?')) ?></h2>
+            <div class="smcpf-cards" role="radiogroup" aria-label="<?= $escaper->escapeHtmlAttr(__('Channel')) ?>">
+                <?php foreach ($channels as $code => $channel): ?>
+                    <label class="smcpf-card">
+                        <input type="radio" name="channel" value="<?= $escaper->escapeHtmlAttr($code) ?>"<?= $val('channel') === $code ? ' checked' : '' ?> required>
+                        <span class="smcpf-logo smcpf-<?= $escaper->escapeHtmlAttr($channel['tone']) ?>" aria-hidden="true"><?= $escaper->escapeHtml($channel['mark']) ?></span>
+                        <span class="smcpf-card-title"><?= $escaper->escapeHtml($channel['label']) ?></span>
+                        <span class="smcpf-card-text"><?= $escaper->escapeHtml($channel['description']) ?></span>
+                    </label>
+                <?php endforeach; ?>
+            </div>
+        </section>
+
+        <section class="smcpf-panel" data-step="2" hidden>
+            <h2 class="smcpf-h"><?= $escaper->escapeHtml(__('Which products, and a few details')) ?></h2>
+            <div class="smcpf-cols">
+                <div class="smcpf-col">
+                    <div class="admin__field">
+                        <label class="admin__field-label" for="smcpf-store"><span><?= $escaper->escapeHtml(__('Store view')) ?></span></label>
+                        <div class="admin__field-control">
+                            <select class="admin__control-select" id="smcpf-store" name="store_id" required>
+                                <option value=""><?= $escaper->escapeHtml(__('Choose...')) ?></option>
+                                <?php foreach ($stores as $s): ?>
+                                    <option value="<?= (int)$s['id'] ?>"<?= $val('store_id') === (string)$s['id'] ? ' selected' : '' ?>><?= $escaper->escapeHtml($s['label']) ?> (<?= $escaper->escapeHtml($s['currency']) ?>)</option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="admin__field">
+                        <label class="admin__field-label" for="smcpf-name"><span><?= $escaper->escapeHtml(__('Feed name')) ?></span></label>
+                        <div class="admin__field-control">
+                            <input class="admin__control-text" type="text" id="smcpf-name" name="name" value="<?= $escaper->escapeHtmlAttr($val('name')) ?>" maxlength="255" required autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="admin__field">
+                        <label class="admin__field-label" for="smcpf-filename"><span><?= $escaper->escapeHtml(__('File name')) ?></span></label>
+                        <div class="admin__field-control">
+                            <input class="admin__control-text" type="text" id="smcpf-filename" name="filename" value="<?= $escaper->escapeHtmlAttr($val('filename')) ?>" maxlength="200" required autocomplete="off"
+                                   pattern="[A-Za-z0-9][A-Za-z0-9._\-]{0,199}" aria-describedby="smcpf-filename-help">
+                            <div class="admin__field-note" id="smcpf-filename-help"><?= $escaper->escapeHtml(__('Letters, digits, dot, dash and underscore. Filled in from the name.')) ?></div>
+                        </div>
+                    </div>
+
+                    <fieldset class="smcpf-checks">
+                        <legend><?= $escaper->escapeHtml(__('Which products go in')) ?></legend>
+                        <?php foreach ([
+                            'visible' => __('Only products visible in the store'),
+                            'in_stock' => __('Only products in stock'),
+                            'enabled' => __('Leave out disabled products'),
+                            'exclude_disabled_parent' => __('Leave out variants whose main product is disabled'),
+                        ] as $key => $label): ?>
+                            <label class="smcpf-check">
+                                <input type="checkbox" name="quick[<?= $escaper->escapeHtmlAttr($key) ?>]" value="1"<?= !$has || !empty($post['quick'][$key]) ? ' checked' : '' ?>>
+                                <span><?= $escaper->escapeHtml($label) ?></span>
+                            </label>
+                        <?php endforeach; ?>
+                    </fieldset>
+
+                    <div class="admin__field">
+                        <label class="admin__field-label" for="smcpf-cat-filter"><span><?= $escaper->escapeHtml(__('Leave out these categories')) ?></span></label>
+                        <div class="admin__field-control">
+                            <input class="admin__control-text" type="search" id="smcpf-cat-filter" placeholder="<?= $escaper->escapeHtmlAttr(__('Type to find a category')) ?>" autocomplete="off">
+                            <select class="admin__control-multiselect smcpf-cats" id="smcpf-cats" name="exclude_categories[]" multiple size="7" aria-label="<?= $escaper->escapeHtmlAttr(__('Leave out these categories')) ?>">
+                                <?php foreach ($block->categoryOptions() as $id => $name): ?>
+                                    <option value="<?= (int)$id ?>"<?= in_array((string)$id, array_map('strval', (array)($post['exclude_categories'] ?? [])), true) ? ' selected' : '' ?>><?= $escaper->escapeHtml($name) ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                            <div class="admin__field-note"><?= $escaper->escapeHtml(__('Hold Ctrl (Cmd on Mac) to pick more than one.')) ?></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="smcpf-col">
+                    <?php foreach ($channels as $code => $channel): ?>
+                        <div class="smcpf-inputs" data-channel="<?= $escaper->escapeHtmlAttr($code) ?>" hidden>
+                            <?php if ($channel['inputs']): ?>
+                                <h3 class="smcpf-sub-h"><?= $escaper->escapeHtml(__('What %1 needs', $channel['label'])) ?></h3>
+                            <?php else: ?>
+                                <p class="smcpf-muted"><?= $escaper->escapeHtml(__('This file needs nothing more. Check the preview in the next step.')) ?></p>
+                            <?php endif; ?>
+                            <?php foreach ($channel['inputs'] as $in):
+                                $id = 'smcpf-in-' . $code . '-' . $in['code'];
+                                $name = 'input[' . $in['code'] . ']';
+                                $req = !empty($in['required']) ? ' required' : '';
+                                ?>
+                                <div class="admin__field">
+                                    <label class="admin__field-label" for="<?= $escaper->escapeHtmlAttr($id) ?>"><span><?= $escaper->escapeHtml($in['label']) ?></span></label>
+                                    <div class="admin__field-control">
+                                        <?php if ($in['type'] === 'taxonomy'): ?>
+                                            <input class="admin__control-text" type="text" inputmode="numeric" pattern="[0-9]{1,9}" id="<?= $escaper->escapeHtmlAttr($id) ?>" name="<?= $escaper->escapeHtmlAttr($name) ?>" value="<?= $escaper->escapeHtmlAttr($inVal($in['code'])) ?>" autocomplete="off" disabled>
+                                        <?php elseif ($in['type'] === 'country'): ?>
+                                            <select class="admin__control-select" id="<?= $escaper->escapeHtmlAttr($id) ?>" name="<?= $escaper->escapeHtmlAttr($name) ?>" data-country<?= $req ?> disabled>
+                                                <?php foreach ($countries as $iso => $label): ?>
+                                                    <option value="<?= $escaper->escapeHtmlAttr($iso) ?>"<?= $inVal($in['code']) === $iso ? ' selected' : '' ?>><?= $escaper->escapeHtml($label) ?></option>
+                                                <?php endforeach; ?>
+                                            </select>
+                                        <?php elseif ($in['type'] === 'price'): ?>
+                                            <div class="smcpf-money">
+                                                <input class="admin__control-text" type="number" min="0" step="0.01" id="<?= $escaper->escapeHtmlAttr($id) ?>" name="<?= $escaper->escapeHtmlAttr($name) ?>" value="<?= $escaper->escapeHtmlAttr($inVal($in['code'])) ?>" disabled>
+                                                <span class="smcpf-currency" data-currency></span>
+                                            </div>
+                                        <?php elseif ($in['type'] === 'attribute'): ?>
+                                            <?php $selected = $has ? $inVal($in['code']) : $block->defaultAttribute($in, $attributes); ?>
+                                            <select class="admin__control-select" id="<?= $escaper->escapeHtmlAttr($id) ?>" name="<?= $escaper->escapeHtmlAttr($name) ?>"<?= $req ?> disabled>
+                                                <option value=""><?= $escaper->escapeHtml(empty($in['required']) ? __('None') : __('Choose...')) ?></option>
+                                                <?php foreach ($attributes as $attrCode => $label): ?>
+                                                    <option value="<?= $escaper->escapeHtmlAttr($attrCode) ?>"<?= $attrCode === $selected ? ' selected' : '' ?>><?= $escaper->escapeHtml($label) ?></option>
+                                                <?php endforeach; ?>
+                                            </select>
+                                        <?php endif; ?>
+                                        <?php if (!empty($in['help']) || !empty($in['help_url'])): ?>
+                                            <div class="admin__field-note">
+                                                <?= $escaper->escapeHtml($in['help'] ?? '') ?>
+                                                <?php if (!empty($in['help_url'])): ?>
+                                                    <a href="<?= $escaper->escapeUrl($in['help_url']) ?>" target="_blank" rel="noopener noreferrer"><?= $escaper->escapeHtml($in['help_label'] ?? $in['help_url']) ?></a>
+                                                <?php endif; ?>
+                                            </div>
+                                        <?php endif; ?>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        </section>
+
+        <section class="smcpf-panel" data-step="3" hidden>
+            <h2 class="smcpf-h"><?= $escaper->escapeHtml(__('The first products, as the channel will get them')) ?></h2>
+            <p class="smcpf-muted"><?= $escaper->escapeHtml(__('Nothing is saved or written yet.')) ?></p>
+            <div class="smcpf-preview" data-preview aria-live="polite"></div>
+            <p class="smcpf-summary" data-summary></p>
+        </section>
+
+        <div class="smcpf-actions">
+            <button type="button" class="action-secondary" data-back hidden><?= $escaper->escapeHtml(__('Back')) ?></button>
+            <button type="button" class="action-primary" data-next><?= $escaper->escapeHtml(__('Next')) ?></button>
+            <button type="submit" class="action-primary" data-save hidden><?= $escaper->escapeHtml(__('Save and generate')) ?></button>
+            <a class="smcpf-cancel" href="<?= $escaper->escapeUrl($block->listUrl()) ?>"><?= $escaper->escapeHtml(__('Cancel')) ?></a>
+        </div>
+    </form>
+</div>

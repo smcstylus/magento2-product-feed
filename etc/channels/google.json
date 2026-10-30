@@ -1,0 +1,41 @@
+{
+    "order": 10,
+    "label": "Google Shopping",
+    "description": "The fields Google asks for, checked on every product.",
+    "mark": "G",
+    "tone": "g",
+    "format": "xml",
+    "filename": "google.xml",
+    "preview": ["g:id", "g:title", "g:price", "g:availability", "g:image_link"],
+    "inputs": [
+        {"code": "google_category", "type": "taxonomy", "label": "Google product category id",
+         "help": "The number of your products' category in Google's list. Leave empty to let Google guess.",
+         "help_url": "https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt", "help_label": "Open Google's category list"},
+        {"code": "shipping_country", "type": "country", "label": "Shipping country", "required": true},
+        {"code": "shipping_price", "type": "price", "label": "Shipping price", "help": "Leave empty to send no shipping cost."},
+        {"code": "brand_attr", "type": "attribute", "label": "Brand comes from", "required": true, "default": ["brand_logo", "manufacturer"]},
+        {"code": "gtin_attr", "type": "attribute", "label": "Barcode (GTIN) comes from", "help": "Optional. Without it Google is told the products have no identifier."}
+    ],
+    "fields": [
+        {"type": "field", "tag": "g:id", "source": {"kind": "attribute", "code": "sku"}},
+        {"type": "field", "tag": "g:title", "source": {"kind": "attribute", "code": "name"}, "modifiers": ["strip_tags", "length:150", "trim"]},
+        {"type": "field", "tag": "g:description", "source": {"kind": "attribute", "code": "meta_description|description"}, "modifiers": ["strip_tags", "length:5000", "trim"]},
+        {"type": "field", "tag": "g:link", "source": {"kind": "computed", "code": "url_short"}, "parent": "yes"},
+        {"type": "field", "tag": "g:image_link", "source": {"kind": "computed", "code": "image_main"}, "parent": "if_empty"},
+        {"type": "repeat", "tag": "g:additional_image_link", "source": {"kind": "computed", "code": "image_base"}, "repeat": {"from": "gallery", "max": 5}},
+        {"type": "field", "tag": "g:price", "source": {"kind": "computed", "code": "regular_price"}, "modifiers": ["price"]},
+        {"type": "field", "tag": "g:sale_price", "source": {"kind": "computed", "code": "sale_price_if_lower"}, "modifiers": ["price"], "optional": true},
+        {"type": "field", "tag": "g:availability", "source": {"kind": "computed", "code": "stock_status"}, "modifiers": ["replace:1^in_stock", "replace:0^out_of_stock"]},
+        {"type": "static", "tag": "g:condition", "source": {"kind": "static", "code": "new"}},
+        {"type": "field", "tag": "g:brand", "source": {"kind": "attribute", "code": "{brand_attr}"}, "optional": true},
+        {"type": "field", "tag": "g:gtin", "source": {"kind": "attribute", "code": "{gtin_attr}"}, "optional": true, "needs": "gtin_attr"},
+        {"type": "field", "tag": "g:mpn", "source": {"kind": "attribute", "code": "sku"}, "optional": true},
+        {"type": "static", "tag": "g:google_product_category", "source": {"kind": "static", "code": "{google_category}"}, "optional": true, "needs": "google_category"},
+        {"type": "field", "tag": "g:product_type", "source": {"kind": "computed", "code": "category_path"}, "optional": true},
+        {"type": "field", "tag": "g:item_group_id", "source": {"kind": "computed", "code": "item_group_id"}, "optional": true},
+        {"type": "group", "tag": "g:shipping", "needs": "shipping_price", "children": [
+            {"type": "static", "tag": "g:country", "source": {"kind": "static", "code": "{shipping_country}"}},
+            {"type": "static", "tag": "g:price", "source": {"kind": "static", "code": "{shipping_price}"}}
+        ]}
+    ]
+}

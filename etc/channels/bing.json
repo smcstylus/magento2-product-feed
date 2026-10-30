@@ -1,0 +1,32 @@
+{
+    "order": 30,
+    "label": "Microsoft Merchant Center (Bing)",
+    "description": "Tab separated text file with the Bing Merchant Center columns. Check it at first real use.",
+    "mark": "B",
+    "tone": "b",
+    "format": "txt",
+    "filename": "bing.txt",
+    "preview": ["Id", "Title", "Price", "Availability", "ImageLink"],
+    "inputs": [
+        {"code": "brand_attr", "type": "attribute", "label": "Brand comes from", "required": true, "default": ["brand_logo", "manufacturer"]},
+        {"code": "gtin_attr", "type": "attribute", "label": "Barcode (GTIN) comes from", "help": "Optional. Leave empty if your products have no barcode."}
+    ],
+    "content": {"delimiter": "tab", "enclosure": "none", "header": true},
+    "fields": [
+        {"type": "field", "tag": "Id", "source": {"kind": "attribute", "code": "sku"}},
+        {"type": "field", "tag": "Title", "source": {"kind": "attribute", "code": "name"}, "modifiers": ["strip_tags", "length:150", "trim"]},
+        {"type": "field", "tag": "Link", "source": {"kind": "computed", "code": "url_short"}, "parent": "yes"},
+        {"type": "field", "tag": "Price", "source": {"kind": "computed", "code": "regular_price"}, "modifiers": ["price"]},
+        {"type": "field", "tag": "SalePrice", "source": {"kind": "computed", "code": "sale_price_if_lower"}, "modifiers": ["price"], "optional": true},
+        {"type": "field", "tag": "Description", "source": {"kind": "attribute", "code": "description|meta_description|short_description"}, "modifiers": ["strip_tags", "length:5000", "trim"]},
+        {"type": "field", "tag": "ImageLink", "source": {"kind": "computed", "code": "image_main"}, "parent": "if_empty"},
+        {"type": "repeat", "tag": "AdditionalImageLink", "source": {"kind": "computed", "code": "image_base"}, "repeat": {"from": "gallery", "max": 10}},
+        {"type": "field", "tag": "Availability", "source": {"kind": "computed", "code": "stock_status"}, "modifiers": ["replace:1^In Stock", "replace:0^Out of Stock"]},
+        {"type": "static", "tag": "Condition", "source": {"kind": "static", "code": "New"}},
+        {"type": "field", "tag": "Brand", "source": {"kind": "attribute", "code": "{brand_attr}"}, "optional": true},
+        {"type": "field", "tag": "MPN", "source": {"kind": "attribute", "code": "sku"}, "optional": true},
+        {"type": "field", "tag": "GTIN", "source": {"kind": "attribute", "code": "{gtin_attr}"}, "optional": true, "needs": "gtin_attr"},
+        {"type": "field", "tag": "ProductType", "source": {"kind": "computed", "code": "category_path"}, "optional": true},
+        {"type": "field", "tag": "ItemGroupId", "source": {"kind": "computed", "code": "item_group_id"}, "optional": true}
+    ]
+}

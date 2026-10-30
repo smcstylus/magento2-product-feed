@@ -1,0 +1,636 @@
+SMCstylus Product Feed - Help,SMCstylus Product Feed - Ajutor
+SMCstylus Product Feed - About,SMCstylus Product Feed - Despre
+SMCstylus Modules,Module SMCstylus
+Product Feed,Product Feed
+View Feeds,Vezi feed-urile
+Generate Feeds,Generează feed-uri
+Create and Edit Feeds,Creează și editează feed-uri
+"Publish Anyway, Delete and Regenerate Token","Publică oricum, șterge și regenerează tokenul"
+Configuration,Configurare
+About Page,Pagina Despre
+Feeds,Feed-uri
+New feed,Feed nou
+Categories Mapping,Maparea categoriilor
+Calculated Fields,Câmpuri calculate
+Settings,Setări
+Help,Ajutor
+About,Despre
+General,General
+Products per Batch,Produse per lot
+How many products are read and written at a time.,Câte produse se citesc și se scriu odată.
+Default Time Budget (seconds),Buget de timp implicit (secunde)
+A run that takes longer stops and goes on at the next cron run. Can be set for each feed.,O rulare care durează mai mult se oprește și continuă la următoarea rulare cron. Se poate seta pentru fiecare feed.
+Safety,Siguranță
+Default thresholds; each feed can use its own. A feed that breaks them is not published.,Praguri implicite; fiecare feed le poate avea pe ale lui. Un feed care le depășește nu se publică.
+Feed Is Late After (days),Feed-ul e în urmă după (zile)
+A feed that is read but not refreshed for this long raises an alert.,"Un feed citit, dar nereîmprospătat atât timp, declanșează o alertă."
+Feed Counts as Read For (days),Feed-ul contează ca citit pentru (zile)
+A feed downloaded in this window by an outside reader is in use.,Un feed descărcat în această perioadă de un cititor extern e folosit.
+Feed Counts as Unused After (days),Feed-ul e nefolosit după (zile)
+Not downloaded for this long.,Nedescărcat atât timp.
+Product Count Drop (%),Scăderea numărului de produse (%)
+Do not publish when the number of products falls by more than this.,Nu se publică dacă numărul de produse scade cu mai mult de atât.
+Missing Required Fields (%),Câmpuri obligatorii lipsă (%)
+Do not publish when more than this share of products miss a required field.,Nu se publică dacă mai mult de atâta din produse nu au un câmp obligatoriu.
+Alerts,Alerte
+One email per problem when it starts and one when it is over.,Un email per problemă când începe și unul când s-a terminat.
+Enabled,Activat
+Recipients,Destinatari
+Email addresses separated by commas. Alerts are sent only when at least one valid address is set.,Adrese de email separate prin virgulă. Alertele se trimit doar dacă este setată cel puțin o adresă validă.
+Sender,Expeditor
+Email Template,Șablon email
+Retention,Păstrare
+Keep Download Log (days),Păstrează jurnalul descărcărilor (zile)
+Keep Run History (days),Păstrează istoricul rulărilor (zile)
+1. Feeds,1. Feed-uri
+2. New feed,2. Feed nou
+What it does,Ce face
+Product feeds for every channel,Feed de produse pentru fiecare canal
+"Builds the product files for Google, Facebook and other channels on a schedule, from the catalog of the store.","Construiește după program fișierele de produse pentru Google, Facebook și alte canale, din catalogul magazinului."
+Never publishes a broken file,Nu publică niciodată un fișier stricat
+"A new file replaces the published one only when it passes the safety checks, so a bad run never reaches the channel.","Un fișier nou îl înlocuiește pe cel publicat doar dacă trece verificările de siguranță, deci o rulare proastă nu ajunge niciodată la canal."
+Tells you when a feed has a problem,Te anunță când un feed are o problemă
+"One email when a feed is late or blocked, and one when it is fine again.",Un email când un feed e în urmă sau blocat și unul când e din nou în regulă.
+"%1 in file, %2 left out","%1 în fișier, %2 lăsate deoparte"
+"""%1"" is now Automatic.",„%1” este acum Automat.
+"""%1"" is now Manual.",„%1” este acum Manual.
+Actions,Acțiuni
+A feed is the product file a channel such as Google reads. Create the first one in three short steps.,Un feed este fișierul de produse pe care îl citește un canal precum Google. Creează-l pe primul în trei pași scurți.
+All feeds,Toate feed-urile
+All stores,Toate magazinele
+Automatic,Automat
+Behind,În urmă
+Behind: %1 days,În urmă: %1 zile
+Channel,Canal
+"Created ""%1"". It is Manual and disabled until you enable it.",„%1” a fost creat. Este Manual și dezactivat până îl activezi.
+Delete,Șterge
+"Deleted ""%1"" and its published file.",„%1” și fișierul lui publicat au fost șterse.
+Deleted %1 feed(s) and their published files.,%1 feed-uri și fișierele lor publicate au fost șterse.
+Delete feed,Șterge feed-ul
+Delete feeds,Șterge feed-urile
+Delete the selected feeds and their published files? The channels will stop receiving them.,Ștergi feed-urile selectate și fișierele lor publicate? Canalele nu le vor mai primi.
+Delete this feed and its published file? The channel will stop receiving it.,Ștergi acest feed și fișierul lui publicat? Canalul nu îl va mai primi.
+Disabled,Dezactivat
+Download,Descarcă
+Duplicate,Duplică
+Edit,Editează
+Error,Eroare
+Feed,Feed
+Generate,Generează
+Generated,Generat
+Generate feeds,Generează feed-urile
+Manual,Manual
+Mode,Mod
+Never generated,Negenerat încă
+Nobody yet,Nimeni încă
+No feeds yet,Niciun feed încă
+Nothing selected.,Nimic selectat.
+Not read,Necitit
+Queued %1 feed(s): they run within a minute.,%1 feed-uri puse în coadă: rulează în cel mult un minut.
+"Queued: ""%1"" runs within a minute.",Pus în coadă: „%1” rulează în cel mult un minut.
+Queue the selected feeds? They run within a minute.,Pui în coadă feed-urile selectate? Rulează în cel mult un minut.
+Read by,Citit de
+Recent readers: %1,Cititori recenți: %1
+Show,Arată
+State,Stare
+Switch to Automatic,Treci pe Automat
+Switch to Automatic? It will generate on its schedule.,Treci pe Automat? Se va genera după programul lui.
+Switch to Manual,Treci pe Manual
+Switch to Manual? It will generate only when you ask.,Treci pe Manual? Se va genera doar când ceri tu.
+Up to date,La zi
+Generate feed,Generează feed-ul
+Generate this feed now? It is queued and runs within a minute.,Generezi acest feed acum? Intră în coadă și rulează în cel mult un minut.
+Duplicate feed,Duplică feed-ul
+Create a copy of this feed? The copy is Manual and disabled.,Creezi o copie a acestui feed? Copia este Manual și dezactivată.
+Used and new feeds,Feed-uri folosite și noi
+Not read lately,Necitite recent
+In use,Folosit
+Yes,Da
+No,Nu
+The preview could not be built. See the log for details.,Previzualizarea nu a putut fi construită. Vezi detalii în jurnal.
+Feed created - generating within a minute.,Feed creat - se generează în cel mult un minut.
+The feed could not be created. See the log for details.,Feed-ul nu a putut fi creat. Vezi detalii în jurnal.
+Ready,Gata
+Missing: %1,Lipsește: %1
+No product matches these choices. Go back and relax a filter.,Niciun produs nu corespunde alegerilor. Revino și relaxează un filtru.
+The preview could not be loaded. Go back and try again.,Previzualizarea nu s-a putut încărca. Revino și încearcă din nou.
+All of these products are complete.,Toate aceste produse sunt complete.
+"%1 of these products have a problem. They are left out of the file, nothing breaks.","%1 dintre aceste produse au o problemă. Sunt lăsate în afara fișierului, nu se strică nimic."
+Creating...,Se creează...
+Store and products,Magazin și produse
+Preview and create,Previzualizare și creare
+Steps,Pași
+Where will this feed be used?,Unde va fi folosit acest feed?
+"Which products, and a few details","Ce produse intră, plus câteva detalii"
+Store view,Magazin (store view)
+Choose...,Alege...
+Feed name,Nume feed
+File name,Nume fișier
+"Letters, digits, dot, dash and underscore. Filled in from the name.","Litere, cifre, punct, cratimă și liniuță de subliniere. Se completează din nume."
+Which products go in,Ce produse intră
+Only products visible in the store,Doar produse vizibile în magazin
+Only products in stock,Doar produse în stoc
+Leave out disabled products,Fără produsele dezactivate
+Leave out variants whose main product is disabled,Fără variantele al căror produs principal e dezactivat
+Leave out these categories,Fără aceste categorii
+Type to find a category,Scrie pentru a găsi o categorie
+Hold Ctrl (Cmd on Mac) to pick more than one.,Ține apăsat Ctrl (Cmd pe Mac) pentru a alege mai multe.
+What %1 needs,Ce cere %1
+This file needs nothing more. Check the preview in the next step.,Acest fișier nu cere nimic în plus. Verifică previzualizarea la pasul următor.
+None,Niciunul
+"The first products, as the channel will get them","Primele produse, așa cum le primește canalul"
+Nothing is saved or written yet.,Încă nu se salvează și nu se scrie nimic.
+Back,Înapoi
+Next,Înainte
+Save and generate,Salvează și generează
+Cancel,Anulează
+Choose a channel.,Alege un canal.
+Choose a store view.,Alege un magazin (store view).
+Enter a feed name (up to 255 characters).,Introdu un nume de feed (cel mult 255 de caractere).
+File name already used by feed %1,Numele fișierului e deja folosit de feed-ul %1
+%1 is required.,%1 este obligatoriu.
+%1 is not valid.,%1 nu este valid.
+Google Shopping,Google Shopping
+"The fields Google asks for, checked on every product.","Câmpurile cerute de Google, verificate pe fiecare produs."
+Plain file,Fișier simplu
+"CSV with the basics, for any other channel.","CSV cu elementele de bază, pentru orice alt canal."
+Google product category id,ID categorie de produs Google
+The number of your products' category in Google's list. Leave empty to let Google guess.,Numărul categoriei produselor tale din lista Google. Lasă gol ca Google să aleagă singur.
+Open Google's category list,Deschide lista de categorii Google
+Shipping country,Țara de livrare
+Shipping price,Preț de livrare
+Leave empty to send no shipping cost.,Lasă gol ca să nu trimiți niciun cost de livrare.
+Brand comes from,Brandul vine din
+Barcode (GTIN) comes from,Codul de bare (GTIN) vine din
+Optional. Without it Google is told the products have no identifier.,"Opțional. Fără el, Google primește informația că produsele nu au identificator."
+Content,Conținut
+Format,Format
+Conditions,Condiții
+Schedule,Programare
+Analytics,Analytics
+FTP Settings,Setări FTP
+Activity,Activitate
+Custom,Personalizat
+Product rules,Reguli pentru produse
+No example yet.,Încă nu există exemplu.
+Loading the example...,Se încarcă exemplul...
+Testing...,Se testează...
+The test could not be run. Try again.,Testul nu a putut rula. Încearcă din nou.
+Remove this field?,Ștergi acest câmp?
+empty,gol
+required,obligatoriu
+"required, empty here","obligatoriu, gol aici"
+No match. Press Enter to use the text as an attribute code.,Nicio potrivire. Apasă Enter ca să folosești textul drept cod de atribut.
+You have unsaved changes.,Ai modificări nesalvate.
+New download link created. The old link no longer works; give the new one to the channel.,Link de descărcare nou creat. Cel vechi nu mai funcționează; dă-l pe cel nou canalului.
+The example could not be built. See the log for details.,Exemplul nu a putut fi construit. Vezi jurnalul pentru detalii.
+"Saved ""%1"".","""%1"" a fost salvat."
+The feed could not be saved. See the log for details.,Feed-ul nu a putut fi salvat. Vezi jurnalul pentru detalii.
+Not published (%1): %2,Nepublicat (%1): %2
+"Published anyway: %1 products, %2 left out.","Publicat oricum: %1 produse, %2 lăsate deoparte."
+Host key cleared. The next SFTP upload pins the key the server presents.,Cheia serverului a fost ștearsă. Următorul upload SFTP fixează cheia pe care o prezintă serverul.
+Some values need your attention. Nothing was saved.,Unele valori cer atenția ta. Nu s-a salvat nimic.
+Publishing anyway needs the confirmation.,Publicarea forțată cere confirmarea.
+"No product with the SKU ""%1"".","Niciun produs cu SKU-ul ""%1""."
+No product matches this feed yet.,Încă nu se potrivește niciun produs cu acest feed.
+"The product ""%1"" is not part of this feed (store view or conditions leave it out).","Produsul ""%1"" nu face parte din acest feed (magazinul sau condițiile îl exclud)."
+x,x
+"Choose CSV, TXT or XML.","Alege CSV, TXT sau XML."
+Unknown channel.,Canal necunoscut.
+Unknown compression.,Compresie necunoscută.
+"Use a number of seconds between 10 and 86400, or leave empty for the default.","Folosește un număr de secunde între 10 și 86400 sau lasă gol pentru valoarea implicită."
+The field list could not be read. Reload the page and try again.,Lista de câmpuri nu a putut fi citită. Reîncarcă pagina și încearcă din nou.
+Add at least one field.,Adaugă cel puțin un câmp.
+"Choose comma, semicolon, pipe or tab.","Alege virgulă, punct și virgulă, bară verticală sau tab."
+Choose a quote character or none.,Alege un caracter de citare sau niciunul.
+Use an XML tag name such as item or entry.,"Folosește un nume de tag XML, de exemplu item sau entry."
+Header and footer together must make well-formed XML.,Antetul și subsolul împreună trebuie să formeze un XML valid.
+"Use a 3-letter currency code, or leave empty for the store currency.","Folosește un cod de monedă din 3 litere sau lasă gol pentru moneda magazinului."
+Use 0 to 4 decimals.,Folosește între 0 și 4 zecimale.
+"Use one character, or leave empty.","Folosește un singur caracter sau lasă gol."
+Enter a PHP date format such as Y-m-d.,"Introdu un format de dată PHP, de exemplu Y-m-d."
+Choose with or without tax.,Alege cu sau fără TVA.
+The rule contains a condition this module does not know.,Regula conține o condiție necunoscută acestui modul.
+Automatic needs at least one day and one time.,Modul Automat cere cel puțin o zi și o oră.
+"Up to 100 characters, no line breaks.","Maximum 100 de caractere, fără rânduri noi."
+"Choose none, FTP, FTPS or SFTP.","Alege niciunul, FTP, FTPS sau SFTP."
+"Enter the server name or IP address, without ftp:// or spaces.","Introdu numele serverului sau adresa IP, fără ftp:// și fără spații."
+"Use a port between 1 and 65535, or leave empty for the default.","Folosește un port între 1 și 65535 sau lasă gol pentru valoarea implicită."
+"The remote folder cannot contain "".."".","Directorul de pe server nu poate conține ""..""."
+"Use a whole number from 1 to 100, or leave empty for the default.","Folosește un număr întreg între 1 și 100 sau lasă gol pentru valoarea implicită."
+Gallery image %1 (without the base image),Imaginea %1 din galerie (fără imaginea de bază)
+"Gallery image %1 (every gallery row, base image included)","Imaginea %1 din galerie (toate rândurile galeriei, cu imaginea de bază)"
+Published,Publicat
+Monday,Luni
+Tuesday,Marți
+Wednesday,Miercuri
+Thursday,Joi
+Friday,Vineri
+Saturday,Sâmbătă
+Sunday,Duminică
+Only products visible in the catalog,Doar produsele vizibile în catalog
+Leave out children of a disabled parent,Exclude variantele unui produs principal dezactivat
+products in the file,produse în fișier
+left out,lăsate deoparte
+Back to feeds,Înapoi la feed-uri
+Save,Salvează
+Nothing was saved. Fix the marked values (tabs with a red number) and save again; what you typed is still here.,Nu s-a salvat nimic. Corectează valorile marcate (filele cu număr roșu) și salvează din nou; ce ai scris este încă aici.
+Feed settings,Setările feed-ului
+%1 values need attention,%1 valori cer atenție
+Name,Nume
+"Letters, digits, dot, dash and underscore. This is the name the channel downloads.","Litere, cifre, punct, cratimă și underscore. Este numele pe care îl descarcă canalul."
+"Prices, URLs, texts and currency come from this store view.","Prețurile, URL-urile, textele și moneda vin din acest magazin."
+The channel decides which fields are required in the safety checks.,Canalul decide ce câmpuri sunt obligatorii în verificările de siguranță.
+Compression,Compresie
+Time budget (seconds),Buget de timp (secunde)
+Default from Settings,Implicit din Setări
+A run that takes longer fails and the public file stays as it was.,"O rulare care durează mai mult eșuează, iar fișierul public rămâne neschimbat."
+Active (served to the channel),Activ (servit canalului)
+Email when a run succeeds,Email când o rulare reușește
+Download link,Link de descărcare
+Copy,Copiază
+"Create a new link? The current link stops working at once, and the channel has to be given the new one.","Creezi un link nou? Cel actual încetează să funcționeze imediat, iar canalului trebuie să i-l dai pe cel nou."
+Regenerate token,Regenerează tokenul
+The link appears after the first successful generation.,Linkul apare după prima generare reușită.
+Example product (SKU),Produs exemplu (SKU)
+First product of the feed,Primul produs din feed
+Field in feed,Câmp în feed
+Source,Sursă
+Modifiers,Modificatori
+Example,Exemplu
+Add field,Adaugă câmp
+"Any product attribute, a computed value, a calculated field or a fixed text. Drag the handle (or use the arrows) to reorder.","Orice atribut de produs, o valoare calculată, un câmp calculat sau un text fix. Trage de mâner (sau folosește săgețile) pentru a reordona."
+CSV / TXT options,Opțiuni CSV / TXT
+Delimiter,Separator
+Comma,Virgulă
+Semicolon,Punct și virgulă
+Pipe,Bară verticală
+Tab,Tab
+Enclosure,Caracter de citare
+Double quote,Ghilimele duble
+Single quote,Apostrof
+Space,Spațiu
+Write the column names as the first row,Scrie numele coloanelor în primul rând
+Excel safe (stop cells from being read as formulas),Sigur pentru Excel (celulele nu mai sunt citite ca formule)
+UTF-8 byte order mark,Marcaj de ordine a octeților UTF-8 (BOM)
+XML options,Opțiuni XML
+Item tag,Tag articol
+Header (before the items),Antet (înaintea produselor)
+"Placeholders: {{store_url}}, {{store_name}}, {{date}}. Empty = the default RSS header.","Substituenți: {{store_url}}, {{store_name}}, {{date}}. Gol = antetul RSS implicit."
+Footer (after the items),Subsol (după produse)
+Currency,Monedă
+Store currency,Moneda magazinului
+Prices are converted to this currency when it differs from the store currency.,Prețurile sunt convertite în această monedă când diferă de moneda magazinului.
+Show the currency code after prices,Afișează codul monedei după preț
+Prices,Prețuri
+With tax,Cu TVA
+Without tax,Fără TVA
+Decimals,Zecimale
+Decimal point,Separator zecimal
+Thousands separator,Separator de mii
+Empty means none.,Gol înseamnă niciunul.
+Date format,Format dată
+"A PHP date() format, for example Y-m-d or d.m.Y.","Un format PHP date(), de exemplu Y-m-d sau d.m.Y."
+Quick filters,Filtre rapide
+Ctrl or Cmd click to pick several.,Ctrl sau Cmd + clic pentru a alege mai multe.
+"Add conditions on any attribute, attribute set, type, category or stock. Leave empty to use every product that passes the quick filters.","Adaugă condiții pe orice atribut, set de atribute, tip, categorie sau stoc. Lasă gol pentru a folosi toate produsele care trec de filtrele rapide."
+Generation,Generare
+Manual: only when you press Generate,Manual: doar când apeși Generează
+Automatic: on the days and times below,Automat: în zilele și la orele de mai jos
+Days and times are in the time zone of the feed store view: %1.,Zilele și orele sunt în fusul orar al magazinului feed-ului: %1.
+Days,Zile
+Times,Ore
+Time,Oră
+Remove this time,Șterge această oră
+Add time,Adaugă oră
+These parameters are added to every product URL the feed writes (URL sources). Empty ones are left out.,Acești parametri se adaugă la fiecare URL de produs scris de feed (surse URL). Cei goi sunt omiși.
+Campaign source,Sursa campaniei
+Campaign medium,Mediul campaniei
+Campaign name,Numele campaniei
+Campaign term,Termenul campaniei
+Campaign content,Conținutul campaniei
+Upload after each generation,Încarcă după fiecare generare
+No upload,Fără încărcare
+Host,Server
+Port,Port
+Remote folder,Director pe server
+User,Utilizator
+Password,Parolă
+Saved. Leave empty to keep it.,Salvată. Lasă gol pentru a o păstra.
+Passive mode (FTP / FTPS),Mod pasiv (FTP / FTPS)
+"CA certificate file (FTPS, optional)","Fișier certificat CA (FTPS, opțional)"
+Test connection,Testează conexiunea
+SFTP host key,Cheia serverului SFTP
+The first key the server showed is pinned. An upload to a server with another key is refused.,Prima cheie arătată de server este fixată. Un upload către un server cu altă cheie este refuzat.
+Nothing pinned yet. The key the server presents on the first upload is pinned.,Nu este fixată nicio cheie. Cheia prezentată de server la primul upload va fi fixată.
+Clear the pinned host key? Only do this if the server was replaced on purpose.,Ștergi cheia fixată a serverului? Fă asta doar dacă serverul a fost înlocuit intenționat.
+Clear host key,Șterge cheia serverului
+A new file replaces the public one only if it passes these checks. Empty uses the default from Settings. An empty or broken file is never published.,Un fișier nou îl înlocuiește pe cel public doar dacă trece aceste verificări. Gol folosește valoarea implicită din Setări. Un fișier gol sau stricat nu se publică niciodată.
+Block when the product count falls by more than (%),Blochează când numărul de produse scade cu mai mult de (%)
+Block when required fields are missing in more than (% of products),Blochează când lipsesc câmpuri obligatorii la mai mult de (% din produse)
+Generations,Generări
+Publish this feed although a safety check refused it? The public file is replaced with the new one.,Publici acest feed deși o verificare de siguranță l-a refuzat? Fișierul public este înlocuit cu cel nou.
+Publish anyway,Publică oricum
+No generation yet. Use Generate in the feeds list.,Nicio generare încă. Folosește Generează din lista de feed-uri.
+When,Când
+Result,Rezultat
+Duration,Durată
+Products,Produse
+Left out,Lăsate deoparte
+Reason,Motiv
+Blocked,Blocat
+Failed,Eșuat
+Skipped,Sărit
+Running,În curs
+Downloads,Descărcări
+Nobody has downloaded this feed yet.,Nimeni nu a descărcat încă acest feed.
+Who,Cine
+Agent,Agent
+Answer,Răspuns
+unknown,necunoscut
+Field,Câmp
+Fixed text,Text fix
+Group,Grup
+Repeated,Repetat
+Raw XML,XML brut
+Attribute,Atribut
+Computed,Calculat
+Calculated,Câmp calculat
+Own value,Valoare proprie
+From parent,De la produsul principal
+Parent if empty,Principal dacă e gol
+Modifier,Modificator
+Argument,Argument
+arg,arg
+Remove modifier,Șterge modificatorul
++ modifier,+ modificator
+"%1 sub-field(s), open More to edit","%1 subcâmp(uri), deschide Mai multe pentru editare"
+Source kind,Tip sursă
+"Search attributes, computed values...","Caută atribute, valori calculate..."
+Value from parent,Valoare de la produsul principal
+Parent product,Produs principal
+Text before,Text înainte
+Text after,Text după
+Wrap in CDATA,Încadrează în CDATA
+Leave the tag out when empty,Omite tagul când e gol
+Repeat from,Repetă de la
+At most,Cel mult
+Gallery images,Imagini din galerie
+Comma separated list,Listă separată prin virgulă
+Add sub-field,Adaugă subcâmp
+"The gallery images of the product, from the first up to the maximum. No source needed.","Imaginile din galeria produsului, de la prima până la maxim. Nu are nevoie de sursă."
+Tag or column name,Numele tagului sau al coloanei
+Drag to reorder,Trage pentru a reordona
+Move up,Mută în sus
+Move down,Mută în jos
+Remove field,Șterge câmpul
+More,Mai multe
+Copied,Copiat
+Field type,Tip câmp
+"Enter the absolute path of a readable certificate file, without "".."".","Introdu calea absolută a unui fișier de certificat care poate fi citit, fără ""..""."
+"Changing the upload type, server, port, user or CA file needs the permission ""Publish Anyway, Delete and Regenerate Token"".","Schimbarea tipului de upload, a serverului, a portului, a utilizatorului sau a fișierului CA cere permisiunea ""Publish Anyway, Delete and Regenerate Token""."
+Enter the password for the new server.,Introdu parola pentru noul server.
+"The upload type, server, port, user and CA file can be changed only with the permission ""Publish Anyway, Delete and Regenerate Token"". The other values here are yours to edit.","Tipul de upload, serverul, portul, utilizatorul și fișierul CA pot fi schimbate doar cu permisiunea ""Publish Anyway, Delete and Regenerate Token"". Celelalte valori de aici le poți edita."
+"Stored encrypted. Empty keeps the saved password, unless the type, server, port, user or CA file changes: then the password must be typed again.","Stocată criptat. Gol păstrează parola salvată, în afară de cazul în care se schimbă tipul, serverul, portul, utilizatorul sau fișierul CA: atunci parola trebuie introdusă din nou."
+"""%1"" is used in %2 feed(s); they will write an empty value. Delete it?","""%1"" este folosit în %2 feed-uri; acestea vor scrie o valoare goală. Îl ștergi?"
+"A calculated field gives a value that depends on rules, for example ""out_of_stock when the stock status is 0, otherwise in_stock"". Use it as the source of any field in any feed. The first rule that matches wins.","Un câmp calculat dă o valoare care depinde de reguli, de exemplu ""out_of_stock când statusul stocului este 0, altfel in_stock"". Folosește-l ca sursă pentru orice câmp din orice feed. Prima regulă care se potrivește câștigă."
+"A calculated field with the code ""%1"" exists already.","Există deja un câmp calculat cu codul ""%1""."
+"Add rule","Adaugă regulă"
+"A rule contains a condition this module does not know.","O regulă conține o condiție pe care modulul nu o cunoaște."
+"Back to the list","Înapoi la listă"
+"Checked from top to bottom; the first rule whose conditions the product meets gives the value. A rule without conditions always matches.","Se verifică de sus în jos; prima regulă ale cărei condiții le îndeplinește produsul dă valoarea. O regulă fără condiții se potrivește întotdeauna."
+"Choose what the default value is.","Alege ce este valoarea implicită."
+"Code","Cod"
+"Computed value","Valoare calculată"
+"Create one here, or bring in the ones from Amasty with: bin/magento smcstylus:feed:import-amasty --calculated","Creează unul aici sau adu-le pe cele din Amasty cu: bin/magento smcstylus:feed:import-amasty --calculated"
+"default","implicit"
+"Default value","Valoare implicită"
+"Default value type","Tipul valorii implicite"
+"Delete ""%1""?","Ștergi ""%1""?"
+"Deleted ""%1"".","""%1"" a fost șters."
+"Empty","Gol"
+"Enter a name (up to 255 characters).","Introdu un nume (până la 255 de caractere)."
+"Enter the attribute or computed code of the default value.","Introdu codul atributului sau al valorii calculate pentru valoarea implicită."
+"Feeds point at this code, so it cannot change.","Feed-urile folosesc acest cod, deci nu poate fi schimbat."
+"Letters, digits, ""_"", ""."" and ""-"". Choose it in a feed as source ""Calculated"".","Litere, cifre, ""_"", ""."" și ""-"". Îl alegi într-un feed ca sursă ""Calculat""."
+"New calculated field","Câmp calculat nou"
+"New Calculated Field","Câmp calculat nou"
+"No calculated fields yet","Încă nu există câmpuri calculate"
+"Number change","Modificare numerică"
+"Otherwise","Altfel"
+"Product attribute","Atribut de produs"
+"Remove","Elimină"
+"Remove this rule?","Elimini această regulă?"
+"Rule %1","Regula %1"
+"Rule %1: choose what the value is.","Regula %1: alege ce este valoarea."
+"Rule %1: enter the attribute or computed code.","Regula %1: introdu codul atributului sau al valorii calculate."
+"Rules","Reguli"
+"Text with {placeholders}","Text cu {substituenți}"
+"The code takes letters, digits, ""_"", ""."" and ""-"" (up to 64).","Codul acceptă litere, cifre, ""_"", ""."" și ""-"" (până la 64)."
+"Then","Atunci"
+"This calculated field no longer exists.","Acest câmp calculat nu mai există."
+"Used in feeds","Folosit în feed-uri"
+"Used when no rule matches. Product attribute: a code, or several joined by | (the first with a value). In a text, {sku} is an attribute and {computed:final_price} a computed value. The number change (+5, -2.5, +10%) applies to numeric attributes.","Folosit când nicio regulă nu se potrivește. Atribut de produs: un cod sau mai multe unite cu | (primul cu valoare). Într-un text, {sku} este un atribut, iar {computed:final_price} o valoare calculată. Modificarea numerică (+5, -2.5, +10%) se aplică atributelor numerice."
+"Value","Valoare"
+"Value type","Tipul valorii"
+"View","Vezi"
+Facebook and Instagram (Meta catalog),Facebook și Instagram (catalog Meta)
+"CSV in the Meta catalog columns, checked on every product.","CSV cu coloanele catalogului Meta, verificat la fiecare produs."
+Plain XML file,Fișier XML simplu
+"XML with the basics, for any other channel.","XML cu elementele de bază, pentru orice alt canal."
+Roomvo,Roomvo
+"The product id, title and link Roomvo reads, as the Magebees Roomvo feeds had them.","Id-ul, titlul și linkul produsului pe care le citește Roomvo, ca în feed-urile Roomvo din Magebees."
+Microsoft Merchant Center (Bing),Microsoft Merchant Center (Bing)
+Tab separated text file with the Bing Merchant Center columns. Check it at first real use.,"Fișier text separat prin tab, cu coloanele Bing Merchant Center. Verifică-l la prima folosire reală."
+Optional. Leave empty if your products have no barcode.,Opțional. Lasă gol dacă produsele nu au cod de bare.
+Barcode (EAN) comes from,Codul de bare (EAN) vine din
+Optional. Amazon wants a standard product id for most categories.,Opțional. Amazon cere un cod standard de produs pentru majoritatea categoriilor.
+Amazon products,Produse Amazon
+Product data messages for Amazon Seller Central. Check it at first real use.,Mesaje cu datele produselor pentru Amazon Seller Central. Verifică-le la prima folosire reală.
+Amazon stock,Stoc Amazon
+Stock and availability messages for Amazon. Check it at first real use.,Mesaje cu stocul și disponibilitatea pentru Amazon. Verifică-le la prima folosire reală.
+Amazon prices,Prețuri Amazon
+"Price and sale messages for Amazon, in the currency of the store. Check it at first real use.","Mesaje cu prețul și reducerea pentru Amazon, în moneda magazinului. Verifică-le la prima folosire reală."
+Amazon images,Imagini Amazon
+Main image messages for Amazon. Check it at first real use.,Mesaje cu imaginea principală pentru Amazon. Verifică-le la prima folosire reală.
+"This feed does not exist any more. Nothing was saved.","Acest feed nu mai există. Nu s-a salvat nimic."
+"%1 categories saved.","%1 categorii salvate."
+"Nothing changed.","Nu s-a schimbat nimic."
+"%1 categories do not belong to this store and were ignored.","%1 categorii nu aparțin acestui magazin și au fost ignorate."
+"The mapping could not be saved. See the log for details.","Maparea nu a putut fi salvată. Vezi jurnalul pentru detalii."
+"Status","Stare"
+"Since","Din"
+"Resolved","Rezolvat"
+"Details","Detalii"
+"Open the Feeds page","Deschide pagina Feed-uri"
+"Leave out products whose only categories are skipped in Categories Mapping","Exclude produsele ale căror singure categorii sunt omise în Mapare categorii"
+"Google id %1","ID Google %1"
+"Own name","Nume propriu"
+"No match. Keep typing, or leave your own text as the name.","Nicio potrivire. Continuă să scrii sau lasă textul tău drept nume."
+"%1 unsaved","%1 nesalvate"
+"You have unsaved changes. Leave without saving?","Ai modificări nesalvate. Pleci fără să salvezi?"
+"The search could not be loaded.","Căutarea nu a putut fi încărcată."
+"Store","Magazin"
+"Category list","Lista de categorii"
+"Downloading...","Se descarcă..."
+"Update Google category lists","Actualizează listele de categorii Google"
+"Download Google category lists","Descarcă listele de categorii Google"
+"The Google category lists are not downloaded yet","Listele de categorii Google nu sunt încă descărcate"
+"They come straight from Google and are kept on this server only. Download them once, then search them here.","Vin direct de la Google și sunt păstrate doar pe acest server. Descarcă-le o dată, apoi caută în ele aici."
+"Ask someone who can edit feeds to download them.","Roagă pe cineva care poate edita feed-uri să le descarce."
+"This store has no categories","Acest magazin nu are categorii"
+"Only for this feed. A category left empty uses the ""All feeds"" value shown under it.","Doar pentru acest feed. O categorie lăsată goală folosește valoarea ""Toate feed-urile"" afișată sub ea."
+"For every feed that has no mapping of its own. A subcategory without a value uses its parent's.","Pentru fiecare feed care nu are mapare proprie. O subcategorie fără valoare o folosește pe cea a categoriei părinte."
+"Store category","Categorie din magazin"
+"Channel category","Categorie din canal"
+"Leave out","Omite"
+"Channel category of %1","Categoria din canal pentru %1"
+"Search the list, or type your own name","Caută în listă sau scrie propriul nume"
+"All feeds: %1","Toate feed-urile: %1"
+"Leave out %1","Omite %1"
+"Save mapping","Salvează maparea"
+"Unknown locale %1.","Limbă necunoscută %1."
+"Google answered HTTP %1.","Google a răspuns cu HTTP %1."
+"%1 categories","%1 categorii"
+"Not updated, the old file is kept: %1","Neactualizat, fișierul vechi este păstrat: %1"
+"The answer is too big to be a Google taxonomy file.","Răspunsul este prea mare pentru a fi un fișier de taxonomie Google."
+"The answer is not a Google taxonomy file.","Răspunsul nu este un fișier de taxonomie Google."
+"The file could not be written to var/smcstylus/product-feed/taxonomy.","Fișierul nu a putut fi scris în var/smcstylus/product-feed/taxonomy."
+"[Product Feed] %1 published","[Product Feed] %1 publicat"
+"%1 was published with %2 products.","%1 a fost publicat cu %2 produse."
+"Recovered: %1 (%2)","Rezolvat: %1 (%2)"
+"Feed alert: %1 (%2)","Alertă feed: %1 (%2)"
+"%1 is back to normal.","%1 a revenit la normal."
+"Open","Deschide"
+"and %1 more","și încă %1"
+"[Product Feed] %1 recovered on %2","[Product Feed] %1 rezolvate pe %2"
+"[Product Feed] %1 problems on %2","[Product Feed] %1 probleme pe %2"
+"%1 problems are back to normal.","%1 probleme au revenit la normal."
+"%1 new problems.","%1 probleme noi."
+"Generation failed","Generarea a eșuat"
+"Publishing refused","Publicare refuzată"
+"Feed is out of date","Feed-ul este depășit"
+"Upload failed","Încărcarea a eșuat"
+"The last run of %1 failed; the published file is still the old one.","Ultima rulare a %1 a eșuat; fișierul publicat este încă cel vechi."
+"The new file of %1 failed the safety checks and was not published.","Fișierul nou al %1 nu a trecut verificările de siguranță și nu a fost publicat."
+"%1 is read by others but has not been generated for days. Time to generate it.","%1 este citit de alții, dar nu a fost generat de zile întregi. E momentul să-l generezi."
+"%1 was published, but sending it to the FTP/SFTP target failed.","%1 a fost publicat, dar trimiterea către ținta FTP/SFTP a eșuat."
+"Conditions Combination","Combinație de condiții"
+"Product Attribute","Atribut de produs"
+"Inventory","Stoc"
+"Salable Quantity","Cantitate disponibilă pentru vânzare"
+"Quantity","Cantitate"
+"Stock Status","Stare stoc"
+"In Stock","În stoc"
+"Out of Stock","Stoc epuizat"
+"Attribute Set","Set de atribute"
+"Type","Tip"
+"Invalid file name: %1","Nume de fișier invalid: %1"
+"Feed %1 does not exist.","Feed-ul %1 nu există."
+"skipped","sărite"
+"Price","Preț"
+"Final price","Preț final"
+"Special price","Preț special"
+"Regular price","Preț obișnuit"
+"Minimum price","Preț minim"
+"Maximum price","Preț maxim"
+"Tax percent","Procent TVA"
+"Sale price (only when lower than regular)","Preț redus (doar când e mai mic decât cel obișnuit)"
+"Stock status","Stare stoc"
+"Salable quantity","Cantitate disponibilă pentru vânzare"
+"URL (short)","URL (scurt)"
+"URL (with category)","URL (cu categorie)"
+"URL (child of a configurable, options preselected)","URL (variantă a unui produs configurabil, opțiuni preselectate)"
+"Image (base, else the first of the gallery)","Imagine (de bază, altfel prima din galerie)"
+"Image (base)","Imagine (de bază)"
+"Image (small)","Imagine (mică)"
+"Image (thumbnail)","Imagine (miniatură)"
+"Category path","Calea categoriei"
+"Category (deepest)","Categorie (cea mai adâncă)"
+"Category (mapped, Categories Mapping)","Categorie (mapată, Mapare categorii)"
+"Item group id (parent SKU)","ID grup de articole (SKU-ul produsului principal)"
+"Sale price effective date","Data de valabilitate a prețului redus"
+"Store code","Codul magazinului"
+"Currency code","Codul monedei"
+"Marketing > Product Feed > Feeds lists every feed with its channel, format, state, the products in the last published file (and how many were left out), the last generation, who read it, a Manual / Automatic switch and the actions Generate, Edit, Duplicate, Download and Delete. The filter ""in use"" is on by default; clear it to see feeds nobody reads.","Marketing > Product Feed > Feeds listează fiecare feed cu canalul, formatul, starea, produsele din ultimul fișier publicat (și câte au fost lăsate deoparte), ultima generare, cine l-a citit, un comutator Manual / Automat și acțiunile Generează, Editează, Duplică, Descarcă și Șterge. Filtrul „folosite” este activ implicit; șterge-l ca să vezi și feed-urile pe care nu le citește nimeni."
+"Generate never runs inside the page. It queues the feed and the next cron minute builds it, so a large catalog cannot time out the admin. The same works for several feeds at once (mass action).","Generează nu rulează niciodată în interiorul paginii. Pune feed-ul la coadă, iar următorul minut de cron îl construiește, astfel încât un catalog mare nu poate bloca adminul. Același lucru merge pentru mai multe feed-uri deodată (acțiune în masă)."
+"States and which one wins","Stările și care o înlocuiește pe care"
+"When more than one state fits, the first of this list is shown.","Când se potrivesc mai multe stări, se afișează prima din această listă."
+"Meaning","Semnificație"
+"The last generation failed or was refused. The published file is still the old one.","Ultima generare a eșuat sau a fost refuzată. Fișierul publicat este încă cel vechi."
+"Somebody outside read the feed in the last 7 days, but the file is older than the limit (2 days) and older than that read.","Cineva din exterior a citit feed-ul în ultimele 7 zile, dar fișierul e mai vechi decât limita (2 zile) și mai vechi decât acea citire."
+"Nobody downloaded it in the last 30 days.","Nimeni nu l-a descărcat în ultimele 30 de zile."
+"No file has been published yet.","Încă nu a fost publicat niciun fișier."
+"None of the above.","Niciuna dintre cele de mai sus."
+"The rule is the same for Manual and Automatic feeds. All limits are in the settings.","Regula este aceeași pentru feed-urile Manuale și Automate. Toate limitele sunt în setări."
+"Three steps. 1) Choose the channel from the cards (Google, Meta, Amazon, Bing, Roomvo, plain CSV or XML, or an imported template). 2) Choose the store view, the feed and file name, which products go in (visible, in stock, leave out disabled products and variants of a disabled main product, leave out categories) and the few details the channel needs. 3) A preview of the first products exactly as the channel will get them, with the problems marked on each row.","Trei pași. 1) Alege canalul din carduri (Google, Meta, Amazon, Bing, Roomvo, CSV sau XML simplu ori un șablon importat). 2) Alege magazinul, numele feed-ului și al fișierului, ce produse intră (vizibile, în stoc, fără produsele dezactivate și fără variantele unui produs principal dezactivat, fără anumite categorii) și puținele detalii de care are nevoie canalul. 3) O previzualizare a primelor produse exact cum le va primi canalul, cu problemele marcate pe fiecare rând."
+"The preview writes nothing. Save creates the feed as Manual and queues its first generation. You can open it afterwards in the full editor at any time.","Previzualizarea nu scrie nimic. Salvarea creează feed-ul ca Manual și îi pune la coadă prima generare. Îl poți deschide oricând după aceea în editorul complet."
+"3. The feed editor","3. Editorul de feed"
+"A tab with a red number holds values that were refused; nothing is saved until they are fixed, and what you typed stays on the page.","O filă cu un număr roșu conține valori refuzate; nu se salvează nimic până nu sunt corectate, iar ce ai scris rămâne pe pagină."
+"General: name, file name, active, store view, format (CSV, TXT, XML), compression, time budget and the optional email when a run succeeds. Prices, URLs, texts and currency come from the store view. Here are also the download link and the button to create a new one.","General: nume, nume de fișier, activ, magazin, format (CSV, TXT, XML), compresie, buget de timp și emailul opțional când o rulare reușește. Prețurile, URL-urile, textele și moneda vin din magazin. Tot aici sunt linkul de descărcare și butonul pentru unul nou."
+"Content: the fields of the file. For each field choose the source (a product attribute, a computed value, a calculated field or a fixed text), the modifiers applied in order, ""from parent"" (never, always, or only when empty) and text before and after. XML adds nested groups (such as shipping), repeated fields (the gallery images) and the option to leave the tag out when empty. The example column shows a real product (type its SKU, or use the first product) and marks the fields the channel requires.","Content: câmpurile fișierului. Pentru fiecare câmp alegi sursa (un atribut de produs, o valoare calculată, un câmp calculat sau un text fix), modificatorii aplicați în ordine, „de la produsul principal” (niciodată, mereu sau doar când e gol) și textul dinainte și de după. XML adaugă grupuri imbricate (de exemplu shipping), câmpuri repetate (imaginile din galerie) și opțiunea de a omite tagul când e gol. Coloana Exemplu arată un produs real (scrie SKU-ul lui sau folosește primul produs) și marchează câmpurile cerute de canal."
+"Format: price decimals, separators, currency and currency code, with or without tax, date format.","Format: zecimalele prețului, separatori, moneda și codul monedei, cu sau fără TVA, formatul datei."
+"Conditions: quick filters and a rule builder on any attribute, attribute set, type, category, stock (salable quantity, quantity, stock status) and visibility. A feed can also skip products whose only categories are left out in Categories Mapping.","Conditions: filtre rapide și un constructor de reguli pe orice atribut, set de atribute, tip, categorie, stoc (cantitate vandabilă, cantitate, stare stoc) și vizibilitate. Un feed poate omite și produsele ale căror singure categorii sunt excluse în Mapare categorii."
+"Schedule: Manual (only when you press Generate) or Automatic (days and times).","Schedule: Manual (doar când apeși Generează) sau Automat (zile și ore)."
+"Analytics: campaign parameters added to every product URL the feed writes. Empty ones are left out.","Analytics: parametri de campanie adăugați la fiecare URL de produs scris de feed. Cei goi sunt omiși."
+"FTP Settings: where to send the file after each generation (see Sending the file to a server).","FTP Settings: unde se trimite fișierul după fiecare generare (vezi Trimiterea fișierului pe un server)."
+"Safety: the limits of this feed (see Safety checks).","Safety: limitele acestui feed (vezi Verificări de siguranță)."
+"Activity: the last generations with result, duration, products, left out and the reason, and the last downloads with who read.","Activity: ultimele generări cu rezultat, durată, produse, produse lăsate deoparte și motiv, plus ultimele descărcări cu cine a citit."
+"4. Categories Mapping","4. Mapare categorii"
+"Maps the store categories to the categories of a channel, with search in the Google category list, your own names, and ""Leave out"". Choose a feed to map for that feed only, or ""All feeds"" for every feed without a mapping of its own. A category without a value uses the ""All feeds"" value, and a subcategory without a value uses its parent.","Mapează categoriile magazinului pe categoriile unui canal, cu căutare în lista de categorii Google, nume proprii și „Omite”. Alege un feed pentru a mapa doar pentru el sau „Toate feed-urile” pentru fiecare feed fără mapare proprie. O categorie fără valoare folosește valoarea „Toate feed-urile”, iar o subcategorie fără valoare o folosește pe cea a categoriei părinte."
+"The Google lists are not shipped. Download them once with the button (or smcstylus:feed:taxonomy-update); they come from Google and stay on this server. If Google does not offer a list for a language, type your own category name.","Listele Google nu sunt livrate cu modulul. Descarcă-le o dată cu butonul (sau cu smcstylus:feed:taxonomy-update); vin de la Google și rămân pe acest server. Dacă Google nu oferă o listă pentru o limbă, scrie propriul nume de categorie."
+"5. Calculated Fields","5. Câmpuri calculate"
+"A named field whose value depends on ordered rules: the first rule that matches wins, then a default applies. A value is a fixed text, a product attribute (optionally plus or minus a number or a percent), a computed value or a text with placeholders. The rule conditions are the same as in the feed Conditions tab. Use it in any feed with the source ""Calculated"".","Un câmp cu nume a cărui valoare depinde de reguli ordonate: prima regulă care se potrivește câștigă, apoi se aplică o valoare implicită. O valoare este un text fix, un atribut de produs (opțional plus sau minus un număr sau un procent), o valoare calculată sau un text cu substituenți. Condițiile regulilor sunt aceleași ca în fila Conditions a feed-ului. Folosește-l în orice feed cu sursa „Calculated”."
+"6. Download link and who reads","6. Link de descărcare și cine citește"
+"Each feed has a public link of the form https://your-store/smcfeed/get/<token>/<file name>. The token is random per feed, so feeds cannot be listed. The link works only while the feed is active, and the answer is never cached by the page cache or Varnish. A wrong token or a feed that is switched off answers 404.","Fiecare feed are un link public de forma https://magazinul-tau/smcfeed/get/<token>/<nume fișier>. Tokenul este aleator pentru fiecare feed, deci feed-urile nu pot fi enumerate. Linkul funcționează doar cât timp feed-ul este activ, iar răspunsul nu este niciodată păstrat în cache de page cache sau Varnish. Un token greșit sau un feed oprit răspunde cu 404."
+"Every download is logged with the time, the user agent, the kind of reader (Google, Meta, Bing, Amazon, Roomvo, other robot, browser) and the answer code. No IP address is stored. The column ""Read by"" in the list and the Activity tab show it. Create a new link in the General tab when the old one has leaked: the old link stops at once and the channel must be given the new one.","Fiecare descărcare este înregistrată cu ora, user agent-ul, tipul de cititor (Google, Meta, Bing, Amazon, Roomvo, alt robot, browser) și codul de răspuns. Nu se stochează nicio adresă IP. Coloana „Citit de” din listă și fila Activity le arată. Creează un link nou în fila General când cel vechi a ajuns pe mâini greșite: linkul vechi încetează imediat, iar canalului trebuie să i-l dai pe cel nou."
+"If the store redirects visitors by country, add /smcfeed/ to the excluded paths of that redirect, or the channel robot is sent to another address and the feed counts as not read.","Dacă magazinul redirecționează vizitatorii după țară, adaugă /smcfeed/ la căile excluse ale acelei redirecționări; altfel robotul canalului este trimis la altă adresă, iar feed-ul apare ca necitit."
+"7. Safety checks","7. Verificări de siguranță"
+"A new file is written to a temporary place and replaces the public file only if it passes the checks. Otherwise the public file stays untouched, the run is marked Blocked or Failed and an alert is raised.","Un fișier nou este scris întâi într-un loc temporar și îl înlocuiește pe cel public doar dacă trece verificările. Altfel fișierul public rămâne neatins, rularea este marcată Blocat sau Eșuat și se trimite o alertă."
+"Check","Verificare"
+"Can ""Publish anyway"" override it?","Poate „Publică oricum” să o treacă peste?"
+"The file has 0 products","Fișierul are 0 produse"
+"No, never.","Nu, niciodată."
+"The XML is not well-formed, or a CSV row has a different number of columns","XML-ul nu este valid sau un rând CSV are alt număr de coloane"
+"The number of products fell by more than the limit (20% by default)","Numărul de produse a scăzut cu mai mult decât limita (20% implicit)"
+"Yes, after a confirmation.","Da, după o confirmare."
+"Too many products were left out for missing required fields (10% by default)","Prea multe produse au fost lăsate deoparte din cauza câmpurilor obligatorii lipsă (10% implicit)"
+"The run took longer than the time budget, or failed","Rularea a depășit bugetul de timp sau a eșuat"
+"Nothing to override: the old file stays; fix the cause and generate again.","Nimic de trecut peste: fișierul vechi rămâne; repară cauza și generează din nou."
+"A single product with a missing required field is left out and counted, it does not block the feed. For Google, a product without GTIN or without MPN and brand is not left out: it gets identifier_exists = no. Publish anyway is in the Activity tab and needs a permission and a confirmation.","Un singur produs cu un câmp obligatoriu lipsă este lăsat deoparte și numărat, nu blochează feed-ul. Pentru Google, un produs fără GTIN sau fără MPN și brand nu este lăsat deoparte: primește identifier_exists = no. „Publică oricum” este în fila Activity și cere o permisiune și o confirmare."
+"8. Alerts","8. Alerte"
+"One email when a problem starts and one when it is over; problems that start together come in one email. There is no default recipient: set Recipients in the settings, or nothing is sent.","Un email când începe o problemă și unul când s-a terminat; problemele care încep împreună vin într-un singur email. Nu există destinatar implicit: setează Recipients în setări, altfel nu se trimite nimic."
+"Alert","Alertă"
+"A run failed; the published file is still the old one.","O rulare a eșuat; fișierul publicat este încă cel vechi."
+"The new file failed the safety checks.","Fișierul nou nu a trecut verificările de siguranță."
+"The feed is Behind: read by others, not generated for days. Works for Manual feeds too: it is time to generate.","Feed-ul este în urmă (Behind): citit de alții, negenerat de zile. Merge și pentru feed-urile Manuale: e momentul să-l generezi."
+"The file was published, but sending it to the FTP/SFTP server failed.","Fișierul a fost publicat, dar trimiterea lui către serverul FTP/SFTP a eșuat."
+"9. Schedules","9. Programări"
+"An Automatic feed runs on chosen days and times in the time zone of the feed store view, shown in the Schedule tab. Days are numbered 0 = Sunday to 6 = Saturday. Each scheduled moment runs once, with no bursts after a pause. A Manual feed never runs by itself. Everything is stored in UTC.","Un feed Automat rulează în zilele și orele alese, în fusul orar al magazinului feed-ului, afișat în fila Schedule. Zilele sunt numerotate 0 = duminică până la 6 = sâmbătă. Fiecare moment programat rulează o singură dată, fără rulări în rafală după o pauză. Un feed Manual nu rulează niciodată singur. Totul se stochează în UTC."
+"10. Sending the file to a server","10. Trimiterea fișierului pe un server"
+"After each successful publish the file can be sent by FTP, FTPS or SFTP. The password is stored encrypted. Use Test connection before relying on it.","După fiecare publicare reușită, fișierul poate fi trimis prin FTP, FTPS sau SFTP. Parola este stocată criptat. Folosește Testează conexiunea înainte să te bazezi pe ea."
+"FTPS checks the server certificate. A certificate from a private authority needs the absolute path of its CA file.","FTPS verifică certificatul serverului. Un certificat de la o autoritate privată cere calea absolută a fișierului său CA."
+"SFTP trusts the first host key the server shows and pins it. A later upload to a server with another key is refused until someone clears the key on purpose (for example after the server was replaced).","SFTP are încredere în prima cheie arătată de server și o fixează. Un upload ulterior către un server cu altă cheie este refuzat până când cineva șterge cheia intenționat (de exemplu după ce serverul a fost înlocuit)."
+"A failed upload does not undo the publish; it raises the Upload failed alert.","Un upload eșuat nu anulează publicarea; declanșează alerta Upload failed."
+"11. Moving from Amasty Feed and Magebees","11. Mutarea de la Amasty Feed și Magebees"
+"smcstylus:feed:import-amasty reads the Amasty Feed profiles, their category mapping and custom fields and creates the same feeds here, with the same Manual or Automatic mode. Run it with --dry-run first: the report lists what was imported as it was, what was adapted, what has no equivalent and what should be corrected (for example an availability value Google does not accept). The Amasty tables, files and settings are only read, never changed.","smcstylus:feed:import-amasty citește profilurile Amasty Feed, maparea categoriilor și câmpurile personalizate și creează aici aceleași feed-uri, cu același mod Manual sau Automat. Rulează-l mai întâi cu --dry-run: raportul arată ce a fost importat ca atare, ce a fost adaptat, ce nu are echivalent și ce ar trebui corectat (de exemplu o valoare de disponibilitate pe care Google nu o acceptă). Tabelele, fișierele și setările Amasty sunt doar citite, niciodată modificate."
+"Before switching, a developer can compare the imported feeds with the Amasty files: an equivalence check script (in the private repository and in the deployment notes) compares both per product id and lists every difference. When the result is accepted, change the address in the channel yourself; switching off Amasty is a separate step.","Înainte de comutare, un dezvoltator poate compara fluxurile importate cu fișierele Amasty: un script de verificare a echivalenței (în depozitul privat și în notele de livrare) le compară pe fiecare id de produs și listează orice diferență. Când rezultatul este acceptat, schimbă singur adresa în canal; oprirea Amasty este un pas separat."
+"smcstylus:feed:import-magebees-templates imports the Magebees templates as ""Imported: name"" channel templates. Magebees feeds themselves are not imported.","smcstylus:feed:import-magebees-templates importă șabloanele Magebees ca șabloane de canal „Imported: nume”. Feed-urile Magebees în sine nu se importă."
+"12. Permissions","12. Permisiuni"
+"Permission","Permisiune"
+"Allows","Permite"
+"See the list, open a feed, Categories Mapping, Calculated Fields, Help.","Vezi lista, deschizi un feed, Mapare categorii, Câmpuri calculate, Ajutor."
+"Generate one or several feeds.","Generezi unul sau mai multe feed-uri."
+"New feed, edit, duplicate, switch Manual / Automatic, edit mappings and calculated fields, test the connection. The FTP password and the other delivery values can be edited, except the target below.","Feed nou, editare, duplicare, comutare Manual / Automat, editarea mapărilor și a câmpurilor calculate, testarea conexiunii. Parola FTP și celelalte valori de livrare pot fi editate, cu excepția țintei de mai jos."
+"Publish anyway, delete feeds, create a new download link, clear the SFTP host key, and change where the file is sent (type, server, port, user, CA file).","Publică oricum, șterge feed-uri, creează un link de descărcare nou, șterge cheia serverului SFTP și schimbă unde este trimis fișierul (tip, server, port, utilizator, fișier CA)."
+"The settings page.","Pagina de setări."
+"13. Settings and command line","13. Setări și linie de comandă"
+"Stores > Configuration > SMCstylus > Product Feed: products per batch (500), default time budget (600 s), the limits for Behind (2 days), read (7 days) and not read (30 days), the safety limits, alerts (enabled, recipients, sender, template) and how long the download log and run history are kept (90 days).","Stores > Configuration > SMCstylus > Product Feed: produse pe lot (500), bugetul de timp implicit (600 s), limitele pentru „în urmă” (2 zile), citit (7 zile) și necitit (30 de zile), limitele de siguranță, alertele (activare, destinatari, expeditor, șablon) și cât timp se păstrează jurnalul de descărcări și istoricul rulărilor (90 de zile)."
+"14. What it does not do","14. Ce nu face"
+"It does not upload feeds to Google Merchant Center, Meta Commerce Manager or any other channel; the channel reads the download link.","Nu încarcă feed-uri în Google Merchant Center, Meta Commerce Manager sau alt canal; canalul citește linkul de descărcare."
+"It does not run a generation inside the admin request, and it never publishes half a file.","Nu rulează o generare în cererea din admin și nu publică niciodată jumătate de fișier."
+"It does not keep the old Amasty link working, and it never changes Amasty or Magebees.","Nu păstrează funcțional vechiul link Amasty și nu modifică niciodată Amasty sau Magebees."
+"It does not send alerts to anyone until Recipients is set, and it stores no visitor IP address.","Nu trimite alerte nimănui până nu setezi Recipients și nu stochează nicio adresă IP a vizitatorilor."
+"It does not store files in the public media folder: feeds are served only through the token link.","Nu stochează fișiere în directorul public media: feed-urile sunt servite doar prin linkul cu token."
+"Downloading the lists from Google can take up to a few minutes.","Descărcarea listelor de la Google poate dura până la câteva minute."
+"The link is hidden: it carries the secret token and is shown only to users who can edit feeds.","Linkul este ascuns: conține tokenul secret și este afișat doar utilizatorilor care pot edita fluxuri."

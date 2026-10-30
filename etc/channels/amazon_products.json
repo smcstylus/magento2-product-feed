@@ -1,0 +1,206 @@
+{
+    "order": 40,
+    "label": "Amazon products",
+    "description": "Product data messages for Amazon Seller Central. Check it at first real use.",
+    "mark": "A",
+    "tone": "a",
+    "format": "xml",
+    "filename": "amazon-products.xml",
+    "preview": [
+        "MessageID",
+        "SKU",
+        "Title",
+        "Brand"
+    ],
+    "inputs": [
+        {
+            "code": "brand_attr",
+            "type": "attribute",
+            "label": "Brand comes from",
+            "default": [
+                "brand_logo",
+                "manufacturer"
+            ]
+        },
+        {
+            "code": "gtin_attr",
+            "type": "attribute",
+            "label": "Barcode (EAN) comes from",
+            "help": "Optional. Amazon wants a standard product id for most categories."
+        }
+    ],
+    "content": {
+        "header": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<AmazonEnvelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"amzn-envelope.xsd\">\n<Header><DocumentVersion>1.01</DocumentVersion><MerchantIdentifier>YOUR_MERCHANT_IDENTIFIER</MerchantIdentifier></Header>\n<MessageType>Product</MessageType>\n",
+        "footer": "</AmazonEnvelope>\n",
+        "item_tag": "Message"
+    },
+    "fields": [
+        {
+            "type": "field",
+            "tag": "MessageID",
+            "source": {
+                "kind": "attribute",
+                "code": "entity_id"
+            }
+        },
+        {
+            "type": "static",
+            "tag": "OperationType",
+            "source": {
+                "kind": "static",
+                "code": "Update"
+            }
+        },
+        {
+            "type": "group",
+            "tag": "Product",
+            "children": [
+                {
+                    "type": "field",
+                    "tag": "SKU",
+                    "source": {
+                        "kind": "attribute",
+                        "code": "sku"
+                    }
+                },
+                {
+                    "type": "group",
+                    "tag": "StandardProductID",
+                    "children": [
+                        {
+                            "type": "static",
+                            "tag": "Type",
+                            "source": {
+                                "kind": "static",
+                                "code": "EAN"
+                            }
+                        },
+                        {
+                            "type": "field",
+                            "tag": "Value",
+                            "source": {
+                                "kind": "attribute",
+                                "code": "{gtin_attr}"
+                            }
+                        }
+                    ],
+                    "needs": "gtin_attr",
+                    "optional": true
+                },
+                {
+                    "type": "field",
+                    "tag": "LaunchDate",
+                    "source": {
+                        "kind": "attribute",
+                        "code": "created_at"
+                    },
+                    "modifiers": [
+                        "date:Y-m-d"
+                    ]
+                },
+                {
+                    "type": "field",
+                    "tag": "ReleaseDate",
+                    "source": {
+                        "kind": "attribute",
+                        "code": "created_at"
+                    },
+                    "modifiers": [
+                        "date:Y-m-d"
+                    ]
+                },
+                {
+                    "type": "static",
+                    "tag": "Condition",
+                    "source": {
+                        "kind": "static",
+                        "code": "New"
+                    }
+                },
+                {
+                    "type": "group",
+                    "tag": "DescriptionData",
+                    "children": [
+                        {
+                            "type": "field",
+                            "tag": "Title",
+                            "source": {
+                                "kind": "attribute",
+                                "code": "name"
+                            },
+                            "modifiers": [
+                                "strip_tags",
+                                "length:200",
+                                "trim"
+                            ],
+                            "optional": true
+                        },
+                        {
+                            "type": "field",
+                            "tag": "Brand",
+                            "source": {
+                                "kind": "attribute",
+                                "code": "{brand_attr}"
+                            },
+                            "optional": true
+                        },
+                        {
+                            "type": "field",
+                            "tag": "Description",
+                            "source": {
+                                "kind": "attribute",
+                                "code": "description"
+                            },
+                            "modifiers": [
+                                "strip_tags",
+                                "length:500",
+                                "trim"
+                            ],
+                            "optional": true
+                        },
+                        {
+                            "type": "field",
+                            "tag": "MaxOrderQuantity",
+                            "source": {
+                                "kind": "computed",
+                                "code": "qty"
+                            },
+                            "modifiers": [
+                                "integer"
+                            ],
+                            "optional": true
+                        },
+                        {
+                            "type": "field",
+                            "tag": "RecommendedBrowseNode",
+                            "source": {
+                                "kind": "computed",
+                                "code": "category_path"
+                            },
+                            "parent": "yes",
+                            "optional": true
+                        },
+                        {
+                            "type": "field",
+                            "tag": "ShippingWeight unitOfMeasure=\"KG\"",
+                            "source": {
+                                "kind": "attribute",
+                                "code": "weight"
+                            },
+                            "optional": true
+                        },
+                        {
+                            "type": "field",
+                            "tag": "SearchTerms",
+                            "source": {
+                                "kind": "attribute",
+                                "code": "meta_keyword"
+                            },
+                            "optional": true
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

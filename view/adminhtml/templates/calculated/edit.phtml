@@ -1,0 +1,70 @@
+<?php
+/**
+ * SMCstylus_ProductFeed – Calculated field editor template.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-feed
+ */
+declare(strict_types=1);
+
+/** @var \SMCstylus\ProductFeed\Block\Adminhtml\Calculated\Edit $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$e = static fn($v) => $escaper->escapeHtml((string)$v);
+$a = static fn($v) => $escaper->escapeHtmlAttr((string)$v);
+$s = $block->state();
+$id = $block->fieldId();
+$canEdit = $block->canEdit();
+$ro = $canEdit ? '' : ' disabled';
+$sources = $block->sources();
+$kinds = ['static' => __('Fixed text'), 'attribute' => __('Product attribute'), 'computed' => __('Computed value'), 'merged' => __('Text with {placeholders}')];
+$default = $block->formValue($s['default']);
+$config = ['mode' => 'edit', 'blank' => $block::BLANK, 'confirmRemove' => (string)__('Remove this rule?'), 'rule' => (string)__('Rule %1')];
+?>
+<form class="smcpf-calc smcpf-calc-form" method="post" action="<?= $a($block->url('save')) ?>" data-calc-form autocomplete="off">
+    <input type="hidden" name="form_key" value="<?= $a($block->getFormKey()) ?>">
+    <input type="hidden" name="id" value="<?= $a($id) ?>">
+    <div class="smcpf-calc-head">
+        <a href="<?= $a($block->url('index')) ?>"><?= $e(__('Back to the list')) ?></a>
+        <?php if ($canEdit): ?><button type="submit" class="action-primary"><span><?= $e(__('Save')) ?></span></button><?php endif; ?>
+    </div>
+    <div class="smcpf-calc-ident">
+        <div class="admin__field">
+            <label class="admin__field-label" for="smcpf-calc-name"><span><?= $e(__('Name')) ?></span></label>
+            <div class="admin__field-control"><input class="admin__control-text" id="smcpf-calc-name" name="name" value="<?= $a($s['name']) ?>" maxlength="255" required<?= $ro ?>></div>
+        </div>
+        <div class="admin__field">
+            <label class="admin__field-label" for="smcpf-calc-code"><span><?= $e(__('Code')) ?></span></label>
+            <div class="admin__field-control">
+                <input class="admin__control-text smcpf-code" id="smcpf-calc-code" name="code" value="<?= $a($s['code']) ?>" maxlength="64" pattern="[A-Za-z0-9_.\-]+" required<?= $id ? ' readonly' : $ro ?>>
+                <div class="smcpf-hint"><?= $e($id ? __('Feeds point at this code, so it cannot change.') : __('Letters, digits, "_", "." and "-". Choose it in a feed as source "Calculated".')) ?></div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="smcpf-sub-h"><?= $e(__('Rules')) ?></h3>
+    <p class="smcpf-muted"><?= $e(__('Checked from top to bottom; the first rule whose conditions the product meets gives the value. A rule without conditions always matches.')) ?></p>
+    <ol class="smcpf-rules" data-rules>
+        <?php foreach ($s['rows'] as $i => $row): ?>
+            <?= /* @noEscape */ $block->rowHtml((string)($i + 1), (array)$row['conditions'], (array)$row['value'], $i + 1) ?>
+        <?php endforeach; ?>
+    </ol>
+    <?php if ($canEdit): ?><button type="button" class="action-default smcpf-add" data-add><span><?= $e(__('Add rule')) ?></span></button><?php endif; ?>
+
+    <h3 class="smcpf-sub-h"><?= $e(__('Otherwise')) ?></h3>
+    <div class="smcpf-then">
+        <select class="admin__control-select" name="default[kind]" data-kind aria-label="<?= $a(__('Default value type')) ?>"<?= $ro ?>>
+            <option value=""><?= $e(__('Empty')) ?></option>
+            <?php foreach ($kinds as $k => $label): ?><option value="<?= $a($k) ?>"<?= $default['kind'] === $k ? ' selected' : '' ?>><?= $e($label) ?></option><?php endforeach; ?>
+        </select>
+        <input class="admin__control-text" name="default[value]" value="<?= $a($default['value']) ?>" data-value aria-label="<?= $a(__('Default value')) ?>"<?= $ro ?>>
+        <input class="admin__control-text smcpf-modify" name="default[modify]" value="<?= $a($default['modify']) ?>" data-modify placeholder="+10%" aria-label="<?= $a(__('Number change')) ?>"<?= $ro ?>>
+    </div>
+    <p class="smcpf-hint"><?= $e(__('Used when no rule matches. Product attribute: a code, or several joined by | (the first with a value). In a text, {sku} is an attribute and {computed:final_price} a computed value. The number change (+5, -2.5, +10%) applies to numeric attributes.')) ?></p>
+
+    <datalist id="smcpf-dl-attribute"><?php foreach ($sources['attribute'] as $o): ?><option value="<?= $a($o['code']) ?>"><?= $e($o['label']) ?></option><?php endforeach; ?></datalist>
+    <datalist id="smcpf-dl-computed"><?php foreach ($sources['computed'] as $o): ?><option value="<?= $a($o['code']) ?>"><?= $e($o['label']) ?></option><?php endforeach; ?></datalist>
+    <template id="smcpf-rule-template"><?= /* @noEscape */ $block->rowHtml($block::BLANK, [], null, 0) ?></template>
+</form>
+<script type="text/x-magento-init">{"*": {"SMCstylus_ProductFeed/js/calculated": <?= /* @noEscape */ json_encode($config, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?>}}</script>

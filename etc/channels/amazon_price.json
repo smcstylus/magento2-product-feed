@@ -1,0 +1,97 @@
+{
+    "order": 42,
+    "label": "Amazon prices",
+    "description": "Price and sale messages for Amazon, in the currency of the store. Check it at first real use.",
+    "mark": "A",
+    "tone": "a",
+    "format": "xml",
+    "filename": "amazon-price.xml",
+    "preview": [
+        "MessageID",
+        "SKU"
+    ],
+    "inputs": [],
+    "content": {
+        "header": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<AmazonEnvelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"amzn-envelope.xsd\">\n<Header><DocumentVersion>1.01</DocumentVersion><MerchantIdentifier>YOUR_MERCHANT_IDENTIFIER</MerchantIdentifier></Header>\n<MessageType>Price</MessageType>\n",
+        "footer": "</AmazonEnvelope>\n",
+        "item_tag": "Message"
+    },
+    "fields": [
+        {
+            "type": "field",
+            "tag": "MessageID",
+            "source": {
+                "kind": "attribute",
+                "code": "entity_id"
+            }
+        },
+        {
+            "type": "group",
+            "tag": "Price",
+            "children": [
+                {
+                    "type": "field",
+                    "tag": "SKU",
+                    "source": {
+                        "kind": "attribute",
+                        "code": "sku"
+                    }
+                },
+                {
+                    "type": "field",
+                    "tag": "StandardPrice currency=\"{{currency}}\"",
+                    "source": {
+                        "kind": "computed",
+                        "code": "regular_price"
+                    },
+                    "modifiers": [
+                        "round:2"
+                    ]
+                },
+                {
+                    "type": "group",
+                    "tag": "Sale",
+                    "children": [
+                        {
+                            "type": "field",
+                            "tag": "StartDate",
+                            "source": {
+                                "kind": "attribute",
+                                "code": "special_from_date"
+                            },
+                            "modifiers": [
+                                "date:Y-m-d"
+                            ],
+                            "optional": true
+                        },
+                        {
+                            "type": "field",
+                            "tag": "EndDate",
+                            "source": {
+                                "kind": "attribute",
+                                "code": "special_to_date"
+                            },
+                            "modifiers": [
+                                "date:Y-m-d"
+                            ],
+                            "optional": true
+                        },
+                        {
+                            "type": "field",
+                            "tag": "SalePrice currency=\"{{currency}}\"",
+                            "source": {
+                                "kind": "computed",
+                                "code": "sale_price_if_lower"
+                            },
+                            "modifiers": [
+                                "round:2"
+                            ],
+                            "optional": true
+                        }
+                    ],
+                    "optional": true
+                }
+            ]
+        }
+    ]
+}

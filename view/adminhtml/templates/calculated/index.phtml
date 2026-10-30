@@ -1,0 +1,67 @@
+<?php
+/**
+ * SMCstylus_ProductFeed – Calculated fields list template.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-feed
+ */
+declare(strict_types=1);
+
+/** @var \SMCstylus\ProductFeed\Block\Adminhtml\Calculated\Index $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$e = static fn($v) => $escaper->escapeHtml((string)$v);
+$a = static fn($v) => $escaper->escapeHtmlAttr((string)$v);
+$fields = $block->fields();
+$usage = $block->usage();
+$canEdit = $block->canEdit();
+?>
+<div class="smcpf-calc">
+    <div class="smcpf-calc-head">
+        <p class="smcpf-muted"><?= $e(__('A calculated field gives a value that depends on rules, for example "out_of_stock when the stock status is 0, otherwise in_stock". Use it as the source of any field in any feed. The first rule that matches wins.')) ?></p>
+        <?php if ($canEdit): ?>
+            <a class="action-primary" href="<?= $a($block->url('edit')) ?>"><span><?= $e(__('New calculated field')) ?></span></a>
+        <?php endif; ?>
+    </div>
+    <?php if (!$fields): ?>
+        <div class="smcpf-calc-empty">
+            <strong><?= $e(__('No calculated fields yet')) ?></strong>
+            <span><?= $e(__('Create one here, or bring in the ones from Amasty with: bin/magento smcstylus:feed:import-amasty --calculated')) ?></span>
+        </div>
+    <?php else: ?>
+        <div class="admin__data-grid-wrap">
+            <table class="data-grid">
+                <thead><tr>
+                    <th class="data-grid-th"><span class="data-grid-cell-content"><?= $e(__('Name')) ?></span></th>
+                    <th class="data-grid-th"><span class="data-grid-cell-content"><?= $e(__('Code')) ?></span></th>
+                    <th class="data-grid-th"><span class="data-grid-cell-content"><?= $e(__('Rules')) ?></span></th>
+                    <th class="data-grid-th"><span class="data-grid-cell-content"><?= $e(__('Used in feeds')) ?></span></th>
+                    <th class="data-grid-th"><span class="data-grid-cell-content"><?= $e(__('Actions')) ?></span></th>
+                </tr></thead>
+                <tbody>
+                <?php foreach ($fields as $f): ?>
+                    <tr class="data-row">
+                        <td><div class="data-grid-cell-content"><a href="<?= $a($block->url('edit', ['id' => $f['field_id']])) ?>"><?= $e($f['name']) ?></a></div></td>
+                        <td><div class="data-grid-cell-content smcpf-code"><?= $e($f['code']) ?></div></td>
+                        <td><div class="data-grid-cell-content"><?= $e(count($f['rules']['rules']) . ($f['rules']['default'] ? ' + ' . __('default') : '')) ?></div></td>
+                        <td><div class="data-grid-cell-content"><?= $e($usage[$f['code']] ?? 0) ?></div></td>
+                        <td><div class="data-grid-cell-content smcpf-calc-actions">
+                            <a href="<?= $a($block->url('edit', ['id' => $f['field_id']])) ?>"><?= $e($canEdit ? __('Edit') : __('View')) ?></a>
+                            <?php if ($canEdit): ?>
+                                <form method="post" action="<?= $a($block->url('delete', ['id' => $f['field_id']])) ?>" data-confirm="<?= $a(($usage[$f['code']] ?? 0) > 0
+                                    ? __('"%1" is used in %2 feed(s); they will write an empty value. Delete it?', $f['name'], $usage[$f['code']])
+                                    : __('Delete "%1"?', $f['name'])) ?>">
+                                    <input type="hidden" name="form_key" value="<?= $a($block->getFormKey()) ?>">
+                                    <button type="submit" class="smcpf-link-danger"><?= $e(__('Delete')) ?></button>
+                                </form>
+                            <?php endif; ?>
+                        </div></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    <?php endif; ?>
+</div>
+<script type="text/x-magento-init">{"*": {"SMCstylus_ProductFeed/js/calculated": {"mode": "list"}}}</script>

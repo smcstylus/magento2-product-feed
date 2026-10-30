@@ -1,0 +1,140 @@
+{
+    "smcstylus_product_feed": {
+        "column": {
+            "feed_id": true,
+            "name": true,
+            "filename": true,
+            "token": true,
+            "is_active": true,
+            "store_id": true,
+            "channel": true,
+            "format": true,
+            "mode": true,
+            "schedule": true,
+            "settings": true,
+            "safety": true,
+            "last_slot_at": true,
+            "published_at": true,
+            "published_count": true,
+            "skipped_count": true,
+            "status": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_PRODUCT_FEED_TOKEN": true,
+            "SMCSTYLUS_PRODUCT_FEED_FILENAME": true
+        }
+    },
+    "smcstylus_product_feed_run": {
+        "column": {
+            "run_id": true,
+            "feed_id": true,
+            "started_at": true,
+            "finished_at": true,
+            "status": true,
+            "products": true,
+            "skipped": true,
+            "skipped_reasons": true,
+            "message": true,
+            "published": true
+        },
+        "index": {
+            "SMCSTYLUS_PRODUCT_FEED_RUN_FEED_ID_STARTED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_PRD_FEED_RUN_FEED_ID_SMCSTYLUS_PRD_FEED_FEED_ID": true
+        }
+    },
+    "smcstylus_product_feed_download": {
+        "column": {
+            "download_id": true,
+            "feed_id": true,
+            "at": true,
+            "agent_class": true,
+            "user_agent": true,
+            "http_status": true
+        },
+        "index": {
+            "SMCSTYLUS_PRODUCT_FEED_DOWNLOAD_FEED_ID_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_PRD_FEED_DOWNLOAD_FEED_ID_SMCSTYLUS_PRD_FEED_FEED_ID": true
+        }
+    },
+    "smcstylus_product_feed_category_map": {
+        "column": {
+            "map_id": true,
+            "feed_id": true,
+            "category_id": true,
+            "target_path": true,
+            "target_id": true,
+            "skip": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_PRD_FEED_CTGR_MAP_FEED_ID_SMCSTYLUS_PRD_FEED_FEED_ID": true,
+            "SMCSTYLUS_PRODUCT_FEED_CATEGORY_MAP_FEED_ID_CATEGORY_ID": true
+        }
+    },
+    "smcstylus_product_feed_calculated": {
+        "column": {
+            "field_id": true,
+            "code": true,
+            "name": true,
+            "rules": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_PRODUCT_FEED_CALCULATED_CODE": true
+        }
+    },
+    "smcstylus_product_feed_incident": {
+        "column": {
+            "incident_id": true,
+            "type": true,
+            "feed_id": true,
+            "opened_at": true,
+            "last_seen_at": true,
+            "notified_at": true,
+            "resolved_at": true,
+            "details": true
+        },
+        "index": {
+            "SMCSTYLUS_PRODUCT_FEED_INCIDENT_TYPE_FEED_ID_RESOLVED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_PRD_FEED_INCIDENT_FEED_ID_SMCSTYLUS_PRD_FEED_FEED_ID": true
+        }
+    },
+    "smcstylus_product_feed_request": {
+        "column": {
+            "feed_id": true,
+            "requested_at": true,
+            "requested_by": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_PRD_FEED_REQUEST_FEED_ID_SMCSTYLUS_PRD_FEED_FEED_ID": true
+        }
+    },
+    "smcstylus_product_feed_template": {
+        "column": {
+            "template_id": true,
+            "code": true,
+            "source": true,
+            "source_id": true,
+            "definition": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_PRODUCT_FEED_TEMPLATE_CODE": true,
+            "SMCSTYLUS_PRODUCT_FEED_TEMPLATE_SOURCE_SOURCE_ID": true
+        }
+    }
+}

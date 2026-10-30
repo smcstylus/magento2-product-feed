@@ -1,0 +1,194 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_ProductFeed – Feeds listing.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-feed
+ */
+-->
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">smcproductfeed_feed_listing.smcproductfeed_feed_listing_data_source</item>
+        </item>
+    </argument>
+    <settings>
+        <spinner>smcproductfeed_feed_columns</spinner>
+        <deps>
+            <dep>smcproductfeed_feed_listing.smcproductfeed_feed_listing_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="smcproductfeed_feed_listing_data_source" component="Magento_Ui/js/grid/provider">
+        <settings>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">feed_id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <aclResource>SMCstylus_ProductFeed::view</aclResource>
+        <dataProvider class="SMCstylus\ProductFeed\Ui\DataProvider\FeedDataProvider" name="smcproductfeed_feed_listing_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>feed_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <listingToolbar name="listing_top">
+        <settings>
+            <sticky>true</sticky>
+        </settings>
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <filters name="listing_filters">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="applied" xsi:type="array">
+                        <item name="used" xsi:type="string">1</item>
+                    </item>
+                </item>
+            </argument>
+        </filters>
+        <massaction name="listing_massaction" class="SMCstylus\ProductFeed\Ui\Component\MassAction">
+            <action name="generate">
+                <settings>
+                    <url path="smcproductfeed/feed/massGenerate"/>
+                    <type>generate</type>
+                    <label translate="true">Generate</label>
+                    <confirm>
+                        <title translate="true">Generate feeds</title>
+                        <message translate="true">Queue the selected feeds? They run within a minute.</message>
+                    </confirm>
+                </settings>
+            </action>
+            <action name="delete">
+                <settings>
+                    <url path="smcproductfeed/feed/massDelete"/>
+                    <type>delete</type>
+                    <label translate="true">Delete</label>
+                    <confirm>
+                        <title translate="true">Delete feeds</title>
+                        <message translate="true">Delete the selected feeds and their published files? The channels will stop receiving them.</message>
+                    </confirm>
+                </settings>
+            </action>
+        </massaction>
+        <paging name="listing_paging"/>
+    </listingToolbar>
+    <columns name="smcproductfeed_feed_columns">
+        <selectionsColumn name="ids">
+            <settings>
+                <indexField>feed_id</indexField>
+            </settings>
+        </selectionsColumn>
+        <column name="name" class="SMCstylus\ProductFeed\Ui\Component\Listing\Column\Cell">
+            <settings>
+                <label translate="true">Feed</label>
+                <bodyTmpl>ui/grid/cells/html</bodyTmpl>
+                <filter>text</filter>
+                <sortable>true</sortable>
+            </settings>
+        </column>
+        <column name="channel" class="SMCstylus\ProductFeed\Ui\Component\Listing\Column\Cell">
+            <settings>
+                <label translate="true">Channel</label>
+                <bodyTmpl>ui/grid/cells/html</bodyTmpl>
+                <filter>text</filter>
+                <sortable>true</sortable>
+            </settings>
+        </column>
+        <column name="state" class="SMCstylus\ProductFeed\Ui\Component\Listing\Column\Cell">
+            <settings>
+                <options>
+                    <option name="ok" xsi:type="array">
+                        <item name="value" xsi:type="string">ok</item>
+                        <item name="label" xsi:type="string" translate="true">Up to date</item>
+                    </option>
+                    <option name="stale" xsi:type="array">
+                        <item name="value" xsi:type="string">stale</item>
+                        <item name="label" xsi:type="string" translate="true">Behind</item>
+                    </option>
+                    <option name="error" xsi:type="array">
+                        <item name="value" xsi:type="string">error</item>
+                        <item name="label" xsi:type="string" translate="true">Error</item>
+                    </option>
+                    <option name="unused" xsi:type="array">
+                        <item name="value" xsi:type="string">unused</item>
+                        <item name="label" xsi:type="string" translate="true">Not read</item>
+                    </option>
+                    <option name="never" xsi:type="array">
+                        <item name="value" xsi:type="string">never</item>
+                        <item name="label" xsi:type="string" translate="true">Never generated</item>
+                    </option>
+                </options>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">State</label>
+                <bodyTmpl>ui/grid/cells/html</bodyTmpl>
+            </settings>
+        </column>
+        <column name="published_at" class="SMCstylus\ProductFeed\Ui\Component\Listing\Column\Cell">
+            <settings>
+                <label translate="true">Generated</label>
+                <bodyTmpl>ui/grid/cells/html</bodyTmpl>
+                <sortable>true</sortable>
+            </settings>
+        </column>
+        <column name="read_by" class="SMCstylus\ProductFeed\Ui\Component\Listing\Column\Cell">
+            <settings>
+                <label translate="true">Read by</label>
+                <bodyTmpl>ui/grid/cells/html</bodyTmpl>
+                <sortable>false</sortable>
+            </settings>
+        </column>
+        <column name="mode" class="SMCstylus\ProductFeed\Ui\Component\Listing\Column\Cell">
+            <settings>
+                <options>
+                    <option name="manual" xsi:type="array">
+                        <item name="value" xsi:type="string">manual</item>
+                        <item name="label" xsi:type="string" translate="true">Manual</item>
+                    </option>
+                    <option name="auto" xsi:type="array">
+                        <item name="value" xsi:type="string">auto</item>
+                        <item name="label" xsi:type="string" translate="true">Automatic</item>
+                    </option>
+                </options>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">Mode</label>
+                <bodyTmpl>ui/grid/cells/html</bodyTmpl>
+            </settings>
+        </column>
+        <column name="used" class="SMCstylus\ProductFeed\Ui\Component\Listing\Column\Cell">
+            <settings>
+                <options>
+                    <option name="1" xsi:type="array">
+                        <item name="value" xsi:type="string">1</item>
+                        <item name="label" xsi:type="string" translate="true">Used and new feeds</item>
+                    </option>
+                    <option name="0" xsi:type="array">
+                        <item name="value" xsi:type="string">0</item>
+                        <item name="label" xsi:type="string" translate="true">Not read lately</item>
+                    </option>
+                    <option name="all" xsi:type="array">
+                        <item name="value" xsi:type="string">all</item>
+                        <item name="label" xsi:type="string" translate="true">All feeds</item>
+                    </option>
+                </options>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">In use</label>
+                <bodyTmpl>ui/grid/cells/html</bodyTmpl>
+                <sortable>false</sortable>
+            </settings>
+        </column>
+        <actionsColumn name="actions" class="SMCstylus\ProductFeed\Ui\Component\Listing\Column\Actions">
+            <settings>
+                <indexField>feed_id</indexField>
+                <label translate="true">Actions</label>
+            </settings>
+        </actionsColumn>
+    </columns>
+</listing>

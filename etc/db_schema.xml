@@ -1,0 +1,164 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_ProductFeed – Database Schema.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-feed
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="smcstylus_product_feed" resource="default" engine="innodb" comment="SMCstylus Product Feed - Feeds">
+        <column xsi:type="int" name="feed_id" unsigned="true" nullable="false" identity="true" comment="Feed ID"/>
+        <column xsi:type="varchar" name="name" length="255" nullable="false" comment="Name"/>
+        <column xsi:type="varchar" name="filename" length="255" nullable="false" comment="File name"/>
+        <column xsi:type="char" name="token" length="32" nullable="false" comment="Download token"/>
+        <column xsi:type="boolean" name="is_active" nullable="false" default="true" comment="Active"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" default="0" comment="Store view"/>
+        <column xsi:type="varchar" name="channel" length="32" nullable="false" default="custom" comment="Channel"/>
+        <column xsi:type="varchar" name="format" length="8" nullable="false" default="csv" comment="csv, txt or xml"/>
+        <column xsi:type="varchar" name="mode" length="8" nullable="false" default="manual" comment="manual or auto"/>
+        <column xsi:type="json" name="schedule" nullable="true" comment="Schedule"/>
+        <column xsi:type="json" name="settings" nullable="true" comment="Feed settings"/>
+        <column xsi:type="json" name="safety" nullable="true" comment="Safety thresholds"/>
+        <column xsi:type="timestamp" name="last_slot_at" nullable="true" comment="Last schedule slot run (UTC)"/>
+        <column xsi:type="timestamp" name="published_at" nullable="true" comment="Last published (UTC)"/>
+        <column xsi:type="int" name="published_count" unsigned="true" nullable="false" default="0" comment="Products in the published file"/>
+        <column xsi:type="int" name="skipped_count" unsigned="true" nullable="false" default="0" comment="Products left out"/>
+        <column xsi:type="varchar" name="status" length="16" nullable="false" default="new" comment="Status"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Created (UTC)"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Updated (UTC)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="feed_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="SMCSTYLUS_PRODUCT_FEED_TOKEN">
+            <column name="token"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="SMCSTYLUS_PRODUCT_FEED_FILENAME">
+            <column name="filename"/>
+        </constraint>
+    </table>
+    <table name="smcstylus_product_feed_run" resource="default" engine="innodb" comment="SMCstylus Product Feed - Runs">
+        <column xsi:type="int" name="run_id" unsigned="true" nullable="false" identity="true" comment="Run ID"/>
+        <column xsi:type="int" name="feed_id" unsigned="true" nullable="false" comment="Feed ID"/>
+        <column xsi:type="timestamp" name="started_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Started (UTC)"/>
+        <column xsi:type="timestamp" name="finished_at" nullable="true" comment="Finished (UTC)"/>
+        <column xsi:type="varchar" name="status" length="16" nullable="false" default="running" comment="Status"/>
+        <column xsi:type="int" name="products" unsigned="true" nullable="false" default="0" comment="Products written"/>
+        <column xsi:type="int" name="skipped" unsigned="true" nullable="false" default="0" comment="Products left out"/>
+        <column xsi:type="json" name="skipped_reasons" nullable="true" comment="Why products were left out"/>
+        <column xsi:type="text" name="message" nullable="true" comment="Message"/>
+        <column xsi:type="boolean" name="published" nullable="false" default="false" comment="File was published"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="run_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="SMCSTYLUS_PRODUCT_FEED_RUN_FEED_ID_SMCSTYLUS_PRODUCT_FEED_FEED_ID"
+                    table="smcstylus_product_feed_run" column="feed_id" referenceTable="smcstylus_product_feed"
+                    referenceColumn="feed_id" onDelete="CASCADE"/>
+        <index referenceId="SMCSTYLUS_PRODUCT_FEED_RUN_FEED_ID_STARTED_AT" indexType="btree">
+            <column name="feed_id"/>
+            <column name="started_at"/>
+        </index>
+    </table>
+    <table name="smcstylus_product_feed_download" resource="default" engine="innodb" comment="SMCstylus Product Feed - Downloads">
+        <column xsi:type="int" name="download_id" unsigned="true" nullable="false" identity="true" comment="Download ID"/>
+        <column xsi:type="int" name="feed_id" unsigned="true" nullable="false" comment="Feed ID"/>
+        <column xsi:type="timestamp" name="at" nullable="false" default="CURRENT_TIMESTAMP" comment="Downloaded (UTC)"/>
+        <column xsi:type="varchar" name="agent_class" length="16" nullable="false" default="" comment="Kind of reader"/>
+        <column xsi:type="varchar" name="user_agent" length="255" nullable="false" default="" comment="User agent"/>
+        <column xsi:type="smallint" name="http_status" unsigned="true" nullable="false" default="200" comment="HTTP status"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="download_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="SMCSTYLUS_PRODUCT_FEED_DOWNLOAD_FEED_ID_SMCSTYLUS_PRODUCT_FEED_FEED_ID"
+                    table="smcstylus_product_feed_download" column="feed_id" referenceTable="smcstylus_product_feed"
+                    referenceColumn="feed_id" onDelete="CASCADE"/>
+        <index referenceId="SMCSTYLUS_PRODUCT_FEED_DOWNLOAD_FEED_ID_AT" indexType="btree">
+            <column name="feed_id"/>
+            <column name="at"/>
+        </index>
+    </table>
+    <table name="smcstylus_product_feed_category_map" resource="default" engine="innodb" comment="SMCstylus Product Feed - Category mapping">
+        <column xsi:type="int" name="map_id" unsigned="true" nullable="false" identity="true" comment="Map ID"/>
+        <column xsi:type="int" name="feed_id" unsigned="true" nullable="true" comment="Feed ID, empty for all feeds"/>
+        <column xsi:type="int" name="category_id" unsigned="true" nullable="false" comment="Category ID"/>
+        <column xsi:type="varchar" name="target_path" length="512" nullable="false" default="" comment="Category path in the channel"/>
+        <column xsi:type="varchar" name="target_id" length="64" nullable="true" comment="Category ID in the channel"/>
+        <column xsi:type="boolean" name="skip" nullable="false" default="false" comment="Leave the category out"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="map_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="SMCSTYLUS_PRODUCT_FEED_CATEGORY_MAP_FEED_ID_SMCSTYLUS_PRODUCT_FEED_FEED_ID"
+                    table="smcstylus_product_feed_category_map" column="feed_id" referenceTable="smcstylus_product_feed"
+                    referenceColumn="feed_id" onDelete="CASCADE"/>
+        <constraint xsi:type="unique" referenceId="SMCSTYLUS_PRODUCT_FEED_CATEGORY_MAP_FEED_ID_CATEGORY_ID">
+            <column name="feed_id"/>
+            <column name="category_id"/>
+        </constraint>
+    </table>
+    <table name="smcstylus_product_feed_calculated" resource="default" engine="innodb" comment="SMCstylus Product Feed - Calculated fields">
+        <column xsi:type="int" name="field_id" unsigned="true" nullable="false" identity="true" comment="Field ID"/>
+        <column xsi:type="varchar" name="code" length="64" nullable="false" comment="Code"/>
+        <column xsi:type="varchar" name="name" length="255" nullable="false" comment="Name"/>
+        <column xsi:type="json" name="rules" nullable="true" comment="Rules"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="field_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="SMCSTYLUS_PRODUCT_FEED_CALCULATED_CODE">
+            <column name="code"/>
+        </constraint>
+    </table>
+    <table name="smcstylus_product_feed_template" resource="default" engine="innodb" comment="SMCstylus Product Feed - Imported channel templates">
+        <column xsi:type="int" name="template_id" unsigned="true" nullable="false" identity="true" comment="Template ID"/>
+        <column xsi:type="varchar" name="code" length="64" nullable="false" comment="Channel code"/>
+        <column xsi:type="varchar" name="source" length="16" nullable="false" comment="Where it was imported from"/>
+        <column xsi:type="int" name="source_id" unsigned="true" nullable="false" comment="Id on the source side"/>
+        <column xsi:type="json" name="definition" nullable="false" comment="Template (label, format, fields, content settings)"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Created (UTC)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="template_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="SMCSTYLUS_PRODUCT_FEED_TEMPLATE_CODE">
+            <column name="code"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="SMCSTYLUS_PRODUCT_FEED_TEMPLATE_SOURCE_SOURCE_ID">
+            <column name="source"/>
+            <column name="source_id"/>
+        </constraint>
+    </table>
+    <table name="smcstylus_product_feed_incident" resource="default" engine="innodb" comment="SMCstylus Product Feed - Incidents">
+        <column xsi:type="int" name="incident_id" unsigned="true" nullable="false" identity="true" comment="Incident ID"/>
+        <column xsi:type="varchar" name="type" length="32" nullable="false" comment="Incident type"/>
+        <column xsi:type="int" name="feed_id" unsigned="true" nullable="true" comment="Feed ID"/>
+        <column xsi:type="timestamp" name="opened_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Opened (UTC)"/>
+        <column xsi:type="timestamp" name="last_seen_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Last seen (UTC)"/>
+        <column xsi:type="timestamp" name="notified_at" nullable="true" comment="Alert sent (UTC)"/>
+        <column xsi:type="timestamp" name="resolved_at" nullable="true" comment="Resolved (UTC)"/>
+        <column xsi:type="text" name="details" nullable="true" comment="Details"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="incident_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="SMCSTYLUS_PRODUCT_FEED_INCIDENT_FEED_ID_SMCSTYLUS_PRODUCT_FEED_FEED_ID"
+                    table="smcstylus_product_feed_incident" column="feed_id" referenceTable="smcstylus_product_feed"
+                    referenceColumn="feed_id" onDelete="CASCADE"/>
+        <index referenceId="SMCSTYLUS_PRODUCT_FEED_INCIDENT_TYPE_FEED_ID_RESOLVED_AT" indexType="btree">
+            <column name="type"/>
+            <column name="feed_id"/>
+            <column name="resolved_at"/>
+        </index>
+    </table>
+    <table name="smcstylus_product_feed_request" resource="default" engine="innodb" comment="SMCstylus Product Feed - Generate now requests">
+        <column xsi:type="int" name="feed_id" unsigned="true" nullable="false" comment="Feed ID"/>
+        <column xsi:type="timestamp" name="requested_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Requested (UTC)"/>
+        <column xsi:type="varchar" name="requested_by" length="64" nullable="true" comment="Admin user name"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="feed_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="SMCSTYLUS_PRODUCT_FEED_REQUEST_FEED_ID_SMCSTYLUS_PRODUCT_FEED_FEED_ID"
+                    table="smcstylus_product_feed_request" column="feed_id" referenceTable="smcstylus_product_feed"
+                    referenceColumn="feed_id" onDelete="CASCADE"/>
+    </table>
+</schema>

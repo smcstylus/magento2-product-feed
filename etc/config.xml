@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_ProductFeed – Default Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-feed
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <smc_product_feed>
+            <general>
+                <batch_size>500</batch_size>
+                <budget_seconds>600</budget_seconds>
+            </general>
+            <safety>
+                <stale_days>2</stale_days>
+                <used_window_days>7</used_window_days>
+                <unused_days>30</unused_days>
+                <drop_percent>20</drop_percent>
+                <missing_percent>10</missing_percent>
+            </safety>
+            <alerts>
+                <enabled>1</enabled>
+                <recipients></recipients>
+                <sender>general</sender>
+                <email_template>smc_product_feed_alerts_email_template</email_template>
+            </alerts>
+            <retention>
+                <download_days>90</download_days>
+                <run_days>90</run_days>
+            </retention>
+        </smc_product_feed>
+    </default>
+</config>
