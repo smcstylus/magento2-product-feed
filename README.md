@@ -41,6 +41,7 @@ tells you when it is not, and it shows which channel actually reads each feed.
 - **Categories Mapping** to Google / Meta categories, with search in Google's lists (downloaded from Google, not shipped), and **Calculated Fields** built from ordered rules.
 - **Safe publishing:** an empty or broken file is never published; a big drop in products or many missing required fields blocks the file until someone confirms it.
 - **Download link** with a random token per feed, never cached, with a log of the readers (Google, Meta, Bing, Amazon, Roomvo, other robots, browsers). No IP address is stored.
+- **Disabled store views:** the feed of a store view that is switched off is still served (setting "Serve feeds of disabled store views", on by default); turn it off to answer 404. It works on the host of any active store view; a host tied by the web server to the disabled store view itself is refused by Magento before the module is reached.
 - **Schedules** in the store time zone and optional **FTP, FTPS or SFTP** upload (host key pinned on first use).
 - **Email alerts** for a failed generation, a refused publication, a feed that is read but out of date, and a failed upload.
 - **Migration:** imports the Amasty Feed profiles and the Magebees templates, read only, with a report.

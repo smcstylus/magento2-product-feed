@@ -38,6 +38,11 @@ class Config
         return $this->positive('general/budget_seconds', 600);
     }
 
+    public function isServeInactiveStores(): bool
+    {
+        return $this->scopeConfig->isSetFlag(self::PREFIX . 'general/serve_inactive_stores');
+    }
+
     public function getStaleDays(): int
     {
         return $this->positive('safety/stale_days', 2);

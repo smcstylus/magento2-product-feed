@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.0] - 2026-10-31
+
+- New setting "Serve feeds of disabled store views" (default Yes): the feed of a store view that is switched off stays downloadable at its `/smcfeed/` address, on the host of any active store view, without Magento's "Current store is not active" error. With the setting off, or for an unknown token or an inactive feed, the download answers a clean 404. A host that the web server ties to the disabled store view itself (run mode `store`) is refused by Magento before the module is reached. Only this module's download is affected.
+
 ## [1.0.0] - 2026-10-31
 
 First public release, under the MIT licence. Needs SMCstylus Main Core 1.14.0 or later.

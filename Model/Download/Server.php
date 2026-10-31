@@ -12,7 +12,10 @@ declare(strict_types=1);
 namespace SMCstylus\ProductFeed\Model\Download;
 
 use Magento\Framework\App\Filesystem\DirectoryList;
+use Magento\Store\Model\StoreManagerInterface;
 use SMCstylus\MainCore\Logger\LoggerManager;
+use SMCstylus\ProductFeed\Model\Config;
+use SMCstylus\ProductFeed\Model\Feed;
 use SMCstylus\ProductFeed\Model\FeedRepository;
 
 /** Decides status and headers of a feed download and logs it; the controller only streams the result. */
@@ -26,7 +29,9 @@ class Server
         private readonly Logger $logger,
         private readonly AgentClassifier $classifier,
         private readonly DirectoryList $directories,
-        private readonly LoggerManager $loggerManager
+        private readonly LoggerManager $loggerManager,
+        private readonly Config $config,
+        private readonly StoreManagerInterface $storeManager
     ) {
     }
 
@@ -42,7 +47,7 @@ class Server
             return $none;
         }
         $result = $none;
-        $served = $feed->getIsActive() ? $this->feeds->servedName($feed) : null;
+        $served = $feed->getIsActive() && $this->storeServable($feed) ? $this->feeds->servedName($feed) : null;
         $path = $served !== null && $served === $name ? $this->directories->getPath(DirectoryList::VAR_DIR) . '/smcstylus/product-feed/public/' . $served : null;
         // open first and take the size from the same handle: a republish between stat and read cannot skew Content-Length
         $fh = $path !== null && is_file($path) ? @fopen($path, 'rb') : false;
@@ -60,7 +65,7 @@ class Server
         return $result;
     }
 
-    private function ok(\SMCstylus\ProductFeed\Model\Feed $feed, string $served, string $path, array $request, $fh): array
+    private function ok(Feed $feed, string $served, string $path, array $request, $fh): array
     {
         $st = fstat($fh);
         $size = (int)$st['size'];
@@ -82,5 +87,18 @@ class Server
         $headers['Content-Type'] = self::TYPES[$ext] ?? 'text/plain; charset=UTF-8';
         $headers['Content-Length'] = (string)$size;
         return ['status' => 200, 'headers' => $headers, 'path' => $path, 'handle' => $fh];
+    }
+
+    /** A feed of a disabled store view is served only while the setting allows it; a missing store counts as disabled. */
+    private function storeServable(Feed $feed): bool
+    {
+        if ($this->config->isServeInactiveStores() || $feed->getStoreId() === 0) {
+            return true;
+        }
+        try {
+            return (bool)$this->storeManager->getStore($feed->getStoreId())->isActive();
+        } catch (\Throwable $e) {
+            return false;
+        }
     }
 }

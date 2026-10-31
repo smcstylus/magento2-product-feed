@@ -21,4 +21,7 @@
             </argument>
         </arguments>
     </type>
+    <type name="Magento\Store\App\Action\Plugin\StoreCheck">
+        <plugin name="smcstylus_productfeed_serve_inactive_store" type="SMCstylus\ProductFeed\Plugin\StoreCheckPlugin" sortOrder="1"/>
+    </type>
 </config>

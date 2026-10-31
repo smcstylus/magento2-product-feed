@@ -16,6 +16,7 @@
             <general>
                 <batch_size>500</batch_size>
                 <budget_seconds>600</budget_seconds>
+                <serve_inactive_stores>1</serve_inactive_stores>
             </general>
             <safety>
                 <stale_days>2</stale_days>

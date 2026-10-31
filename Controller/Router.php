@@ -15,11 +15,12 @@ use Magento\Framework\App\ActionFactory;
 use Magento\Framework\App\ActionInterface;
 use Magento\Framework\App\RequestInterface;
 use Magento\Framework\App\RouterInterface;
+use SMCstylus\ProductFeed\Model\Download\RouteFlag;
 
 /** Maps smcfeed/get/<token>/<filename> to the download controller. */
 class Router implements RouterInterface
 {
-    public function __construct(private readonly ActionFactory $actionFactory)
+    public function __construct(private readonly ActionFactory $actionFactory, private readonly RouteFlag $flag)
     {
     }
 
@@ -28,6 +29,7 @@ class Router implements RouterInterface
         if (!preg_match('#^/?smcfeed/get/([0-9a-f]{32})/([^/]+)/?$#', (string)$request->getPathInfo(), $m)) {
             return null;
         }
+        $this->flag->mark();
         $request->setModuleName('smcfeed')->setControllerName('get')->setActionName('index')
             ->setParams(['token' => $m[1], 'file' => rawurldecode($m[2])]);
         return $this->actionFactory->create(Get\Index::class);
