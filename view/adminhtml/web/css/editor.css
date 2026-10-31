@@ -92,3 +92,6 @@
 .smcpf-ed .smcpf-c-tag select, .smcpf-ed .smcpf-source select { padding-right: 24px; }
 .smcpf-text-area { margin-bottom: 18px; width: 100%; box-sizing: border-box; min-height: 320px; white-space: pre; overflow: auto; }
 [data-text-errors] > div { margin: 2px 0; }
+.smcpf-viewtabs { display: flex; gap: 2px; border-bottom: 1px solid #e3e1dd; margin: 0 0 14px; }
+.smcpf-viewtabs .smcpf-tab { padding: 8px 14px; }
+.smcpf-viewtabs .smcpf-tab[aria-busy="true"] { cursor: progress; }

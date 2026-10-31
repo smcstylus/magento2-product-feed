@@ -73,6 +73,8 @@ bin/magento setup:static-content:deploy <your admin locales>   # production mode
 bin/magento cache:flush
 ```
 
+Developer mode: static files keep one version number and browsers cache them for a year, so after an update that changes `editor.js` or the CSS, write a new Unix time into `pub/static/deployed_version.txt` (or hard-reload once).
+
 This also installs SMCstylus Main Core, which the module needs. Then, on first run:
 
 1. **Stores → Configuration → SMCstylus → Product Feed → Alerts → Recipients**: the addresses to warn. Alerts are sent only when at least one valid address is set.

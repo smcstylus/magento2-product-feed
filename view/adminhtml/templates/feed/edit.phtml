@@ -145,16 +145,17 @@ $withErr = static fn(string $control, string $key) => $control . $err($key);
                 <p class="smcpf-muted smcpf-sample" data-sample aria-live="polite"></p>
             </div>
             <?= $err('fields') ?>
-            <p class="smcpf-actions-row">
-                <button type="button" class="action-default" data-text-toggle aria-pressed="false" data-label-on="<?= $a(__('Edit as table')) ?>" data-label-off="<?= $a(__('Edit as text')) ?>"><?= $e(__('Edit as text')) ?></button>
-                <span class="smcpf-muted" data-text-hint hidden><?= $e(__('One line per column (CSV) or the item tags (XML). Placeholders: {source="kind|code" modify="a|b" parent="yes" optional="yes" cdata="yes"}; Amasty placeholders {attribute="group|code"} are read too.')) ?></span>
-            </p>
+            <div class="smcpf-viewtabs" role="tablist" aria-label="<?= $a(__('Fields view')) ?>">
+                <button type="button" role="tab" class="smcpf-tab is-current" id="smcpf-view-table" data-view="table" aria-selected="true" aria-controls="smcpf-viewpane-table"><?= $e(__('Table')) ?></button>
+                <button type="button" role="tab" class="smcpf-tab" id="smcpf-view-text" data-view="text" aria-selected="false" tabindex="-1" aria-controls="smcpf-viewpane-text"><?= $e(__('Text')) ?></button>
+            </div>
             <input type="hidden" name="feed[fields_mode]" value="<?= $a(($s['fields_mode'] ?? '') === 'text' ? 'text' : 'table') ?>" data-fields-mode>
             <div class="smcpf-field-error" role="alert" data-text-errors hidden></div>
-            <div data-text-view hidden>
+            <div role="tabpanel" id="smcpf-viewpane-text" aria-labelledby="smcpf-view-text" data-text-view hidden>
+                <p class="smcpf-muted" data-text-hint><?= $e(__('One line per column (CSV) or the item tags (XML). Placeholders: {source="kind|code" modify="a|b" parent="yes" optional="yes" cdata="yes"}; Amasty placeholders {attribute="group|code"} are read too.')) ?></p>
                 <textarea class="admin__control-textarea smcpf-code smcpf-text-area" name="feed[fields_text]" rows="18" spellcheck="false" wrap="off" aria-label="<?= $a(__('Fields as text')) ?>" data-fields-text><?= $e($s['fields_text'] ?? '') ?></textarea>
             </div>
-            <div data-table-view>
+            <div role="tabpanel" id="smcpf-viewpane-table" aria-labelledby="smcpf-view-table" data-table-view>
             <div class="smcpf-fields-head" aria-hidden="true">
                 <span></span><span><?= $e(__('Field in feed')) ?></span><span><?= $e(__('Source')) ?></span><span><?= $e(__('Modifiers')) ?></span><span><?= $e(__('Example')) ?></span><span></span>
             </div>

@@ -4,6 +4,11 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.3.2] - 2026-10-31
+
+- The Content tab switches between the field list and the text view with two tabs, "Table" and "Text" (translated ro, fr, de, it), instead of an "Edit as text" button: ARIA tablist, arrow keys, same look as the editor tabs. On a conversion error the current tab stays and the errors are shown.
+- In developer mode the browser could keep an old `editor.js` (static files keep one version and are cached for a year), so the old button did nothing; the README now says how to refresh the static version.
+
 ## [1.3.1] - 2026-10-31
 
 - A feed imported from Magebees or Amasty is never active for delivery: FTP/SFTP is imported switched off (the protocol is remembered) with a "to correct" note.

@@ -537,8 +537,9 @@ define(['jquery', 'Magento_Ui/js/modal/confirm'], function ($, confirm) {
         // ---- text view of the field list (Amasty-like placeholders); the server converts both ways
         var textArea = form.find('[data-fields-text]'),
             modeInput = form.find('[data-fields-mode]'),
-            toggle = root.find('[data-text-toggle]'),
-            textErrors = form.find('[data-text-errors]');
+            viewTabs = root.find('[data-view]'),
+            textErrors = form.find('[data-text-errors]'),
+            busy = false;
 
         function fileFormat() {
             return form.find('[name="feed[file_format]"]').val() === 'xml' ? 'xml' : 'csv';
@@ -546,11 +547,14 @@ define(['jquery', 'Magento_Ui/js/modal/confirm'], function ($, confirm) {
 
         function textView(on) {
             form.find('[data-text-view]').prop('hidden', !on);
-            form.find('[data-text-hint]').prop('hidden', !on);
             form.find('[data-table-view]').prop('hidden', on);
             form.find('.smcpf-content-tools').css('display', on ? 'none' : '');
             modeInput.val(on ? 'text' : 'table');
-            toggle.attr('aria-pressed', on ? 'true' : 'false').text(on ? T.editTable : T.editText);
+            viewTabs.each(function () {
+                var cur = $(this).data('view') === (on ? 'text' : 'table');
+
+                $(this).toggleClass('is-current', cur).attr({'aria-selected': cur ? 'true' : 'false', tabindex: cur ? 0 : -1});
+            });
         }
 
         function showTextErrors(list) {
@@ -560,9 +564,15 @@ define(['jquery', 'Magento_Ui/js/modal/confirm'], function ($, confirm) {
             });
         }
 
-        toggle.on('click', function () {
-            var toText = modeInput.val() !== 'text', btn = toggle.prop('disabled', true);
+        // the server converts in both directions; on an error the current tab stays and the errors are shown
+        function switchView(view) {
+            var toText = view === 'text';
 
+            if (busy || toText === (modeInput.val() === 'text')) {
+                return;
+            }
+            busy = true;
+            viewTabs.attr('aria-busy', 'true');
             showTextErrors([]);
             $.ajax({
                 url: config.textUrl, type: 'POST', dataType: 'json',
@@ -584,8 +594,21 @@ define(['jquery', 'Magento_Ui/js/modal/confirm'], function ($, confirm) {
             }).fail(function () {
                 showTextErrors([T.textFailed]);
             }).always(function () {
-                btn.prop('disabled', false);
+                busy = false;
+                viewTabs.removeAttr('aria-busy');
             });
+        }
+
+        viewTabs.on('click', function () {
+            switchView($(this).data('view'));
+        }).on('keydown', function (ev) {
+            var i = viewTabs.index(this), n = {39: i + 1, 40: i + 1, 37: i - 1, 38: i - 1, 36: 0, 35: viewTabs.length - 1}[ev.which];
+
+            if (n !== undefined && n >= 0 && n < viewTabs.length) {
+                ev.preventDefault();
+                viewTabs.eq(n).trigger('focus');
+                switchView(viewTabs.eq(n).data('view'));
+            }
         });
         if (config.textMode) {
             textView(true);

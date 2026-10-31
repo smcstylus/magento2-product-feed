@@ -254,7 +254,7 @@ class Edit extends Template
                 'galleryNote' => (string)__('The gallery images of the product, from the first up to the maximum. No source needed.'),
                 'tagName' => (string)__('Tag or column name'), 'drag' => (string)__('Drag to reorder'), 'up' => (string)__('Move up'),
                 'down' => (string)__('Move down'), 'removeField' => (string)__('Remove field'), 'more' => (string)__('More'),
-                'textFailed' => (string)__('The text could not be converted. Try again.'), 'editText' => (string)__('Edit as text'), 'editTable' => (string)__('Edit as table'),
+                'textFailed' => (string)__('The text could not be converted. Try again.'), 'viewText' => (string)__('Text'), 'viewTable' => (string)__('Table'),
                 'copied' => (string)__('Copied'), 'copy' => (string)__('Copy'), 'fieldType' => (string)__('Field type'),
             ],
         ];
