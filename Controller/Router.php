@@ -20,13 +20,16 @@ use SMCstylus\ProductFeed\Model\Download\RouteFlag;
 /** Maps smcfeed/get/<token>/<filename> to the download controller. */
 class Router implements RouterInterface
 {
+    /** The one download path; the store resolver plugin uses the same pattern. */
+    public const PATH = '#^/?smcfeed/get/([0-9a-f]{32})/([^/]+)/?$#';
+
     public function __construct(private readonly ActionFactory $actionFactory, private readonly RouteFlag $flag)
     {
     }
 
     public function match(RequestInterface $request): ?ActionInterface
     {
-        if (!preg_match('#^/?smcfeed/get/([0-9a-f]{32})/([^/]+)/?$#', (string)$request->getPathInfo(), $m)) {
+        if (!preg_match(self::PATH, (string)$request->getPathInfo(), $m)) {
             return null;
         }
         $this->flag->mark();

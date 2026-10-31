@@ -24,6 +24,9 @@
             </argument>
         </arguments>
     </type>
+    <type name="Magento\Store\Model\StoreResolver">
+        <plugin name="smcstylus_productfeed_resolve_disabled_store" type="SMCstylus\ProductFeed\Plugin\StoreResolverPlugin" sortOrder="1"/>
+    </type>
     <type name="SMCstylus\ProductFeed\Ui\DataProvider\FeedDataProvider">
         <arguments>
             <argument name="name" xsi:type="string">smcproductfeed_feed_listing_data_source</argument>

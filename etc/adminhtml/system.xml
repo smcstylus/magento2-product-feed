@@ -31,7 +31,7 @@
                 <field id="serve_inactive_stores" translate="label comment" type="select" sortOrder="30" showInDefault="1" canRestore="1">
                     <label>Serve feeds of disabled store views</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                    <comment>Feeds of a store view that is switched off stay downloadable at their /smcfeed/ address on the host of any active store view; turn off to answer 404 for them.</comment>
+                    <comment>Feeds of a store view that is switched off stay downloadable at their /smcfeed/ address, also on a host tied to that store view; turn off to answer 404 for them.</comment>
                 </field>
             </group>
             <group id="safety" translate="label comment" sortOrder="20" showInDefault="1">
