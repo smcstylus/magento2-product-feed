@@ -91,7 +91,7 @@ class Generator
         $tmp = sprintf('%s/tmp/%d-%s-%d', $root, $feed->getId(), $feed->getToken(), $runId);
 
         if (!$feed->getFields()) {
-            return new RunResult('failed', 0, 0, [], 'The feed has no fields; add them in the Content tab.');
+            return new RunResult('failed', 0, 0, [], (string)__('The feed has no fields; add them in the Content tab.'));
         }
         $writer = $this->writers->create($feed);
         $closed = false;

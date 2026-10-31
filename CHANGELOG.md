@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.3.1] - 2026-10-31
+
+- A feed imported from Magebees or Amasty is never active for delivery: FTP/SFTP is imported switched off (the protocol is remembered) with a "to correct" note.
+- `smcstylus:feed:import-magebees --replace` keeps the analytics settings of the feed.
+- A dry run of an import reports file name collisions like a real run.
+- The Magebees schedule conversion uses the time zone offset in force on each day.
+- Text editor: faster line numbers, errors capped at 50 plus "…and N more", translated error messages (ro, fr, de, it).
+
 ## [1.3.0] - 2026-10-31
 
 - Import of the Magebees feeds, not only their templates: `bin/magento smcstylus:feed:import-magebees [--ids=1,3,6] [--dry-run] [--replace]`. It reads the Magebees feed table (never writes it) and creates the same feeds: fields, store view, product filters, price and date format, schedule (Magebees times are UTC and are converted to the time zone of the store view), FTP (a plain password is stored encrypted) and the file name. A feed is Automatic only when its schedule is enabled in Magebees. Importing again skips what exists; `--replace` refreshes a feed. The report lists what was imported as it was, adapted, has no equivalent or should be corrected.

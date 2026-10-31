@@ -39,6 +39,11 @@ class TemplateParser
     /** @var array<int, array{0: int, 1: string}> offset and message of every syntax problem (native mode) */
     private array $errors = [];
 
+    private const MAX_ERRORS = 50;
+
+    /** @var int[] offset of every "\n" in the text being parsed (native mode) */
+    private array $newlines = [];
+
     /** @var int[] offset where each top-level node starts (native mode) */
     private array $starts = [];
 
@@ -128,17 +133,30 @@ class TemplateParser
         } finally {
             $this->native = false;
         }
-        $errors = [];
-        foreach ($this->errors as [$at, $msg]) {
-            $errors[] = 'line ' . $this->lineOf($text, $at) . ': ' . $msg;
+        $this->newlines = [];
+        for ($o = -1; ($o = strpos($text, "\n", $o + 1)) !== false;) {
+            $this->newlines[] = $o;
         }
-        $lines = array_map(fn(int $at) => $this->lineOf($text, $at), $this->starts);
+        $errors = [];
+        foreach (array_slice($this->errors, 0, self::MAX_ERRORS) as [$at, $msg]) {
+            $errors[] = (string)__('line %1: %2', $this->lineOf($at), $msg);
+        }
+        if (count($this->errors) > self::MAX_ERRORS) {
+            $errors[] = (string)__('…and %1 more', count($this->errors) - self::MAX_ERRORS);
+        }
+        $lines = array_map(fn(int $at) => $this->lineOf($at), $this->starts);
         return [$errors ? [] : array_map([Definition::class, 'fromArray'], $nodes), $errors, $lines];
     }
 
-    private function lineOf(string $text, int $at): int
+    /** Line of an offset: 1 + the newlines before it, by binary search in the offsets found once per parse. */
+    private function lineOf(int $at): int
     {
-        return substr_count($text, "\n", 0, max(0, $at)) + 1;
+        [$lo, $hi] = [0, count($this->newlines)];
+        while ($lo < $hi) {
+            $mid = intdiv($lo + $hi, 2);
+            $this->newlines[$mid] < $at ? $lo = $mid + 1 : $hi = $mid;
+        }
+        return $lo + 1;
     }
 
     private function problem(int $at, string $msg): void
@@ -168,7 +186,7 @@ class TemplateParser
                 $name .= $line[$i++];
             }
             if ($i >= $n) {
-                $this->problem($at, 'expected "column name = value"');
+                $this->problem($at, (string)__('expected "column name = value"'));
                 continue;
             }
             if (str_ends_with($name, ' ')) {
@@ -179,7 +197,7 @@ class TemplateParser
                 $value = substr($value, 1);
             }
             if ($name === '') {
-                $this->problem($at, 'the column name is empty');
+                $this->problem($at, (string)__('the column name is empty'));
                 continue;
             }
             $out[] = str_starts_with($value, '{raw="') ? $this->rawToken($value, $at, $name) : $this->leaf($name, $value, $value, 'Y-m-d', $at + $i + 1);
@@ -192,7 +210,7 @@ class TemplateParser
     {
         $ph = $this->placeholders($s);
         if (!$ph || $ph[0]['offset'] !== 0 || trim(substr($s, strlen($ph[0]['text']))) !== '') {
-            $this->problem($at, 'bad {raw="…"} fragment');
+            $this->problem($at, (string)__('bad {raw="…"} fragment'));
         }
         return ['type' => 'raw', 'raw' => $ph[0]['attrs']['raw'] ?? ''] + ($name !== '' ? ['tag' => $name] : []);
     }
@@ -298,7 +316,7 @@ class TemplateParser
             }
             $top && $this->starts[] = $base + $pos;
             if ($this->native && substr_compare($s, '{raw="', $pos, 6) === 0) {
-                $ph = $this->placeholders(substr($s, $pos));
+                $ph = $this->placeholders($s, $pos);
                 $out[] = $this->rawToken(substr($s, $pos, $ph ? strlen($ph[0]['text']) : 0), $base + $pos);
                 $pos += $ph ? strlen($ph[0]['text']) : $len;
                 continue;
@@ -307,7 +325,7 @@ class TemplateParser
                 $mixed = true;
                 [$text, $pos] = $this->strayText($s, $pos);
                 if ($this->native && !str_starts_with($text, '<!--') && !str_starts_with($text, '<?') && !str_starts_with($text, '<![CDATA[')) {
-                    $this->problem($base + $pos - strlen($text), 'unexpected text "' . mb_substr(trim($text), 0, 30) . '" (every value belongs inside a tag)');
+                    $this->problem($base + $pos - strlen($text), (string)__('unexpected text "%1" (every value belongs inside a tag)', mb_substr(trim($text), 0, 30)));
                 }
                 $out[] = ['type' => 'raw', 'raw' => $text];
                 $this->placeholderNote($text, 'text outside tags');
@@ -325,7 +343,7 @@ class TemplateParser
                 if ($end === null) {
                     $mixed = true;
                     $text = substr($s, $start);
-                    $this->problem($base + $start, "<$name> is never closed");
+                    $this->problem($base + $start, (string)__('<%1> is never closed', $name));
                     $out[] = ['type' => 'raw', 'raw' => $text];
                     $this->placeholderNote($text, "unclosed <$name>");
                     break;
@@ -371,7 +389,7 @@ class TemplateParser
         $ph = $this->placeholders($inner);
         $found = count($ph);
         if ($this->native && preg_match_all('/\{(?:attribute|source|type)="/', $inner) !== $found) {
-            $this->problem($at, "<$tag> has a placeholder that is not closed with } or has a bad attribute");
+            $this->problem($at, (string)__('<%1> has a placeholder that is not closed with } or has a bad attribute', $tag));
         }
         if ($found === 0) {
             $value = $this->decode($inner);
@@ -379,7 +397,7 @@ class TemplateParser
             return $this->field('static', $tag, ['kind' => 'static', 'code' => $value]);
         }
         if ($found > 1) {
-            $this->native && $this->problem($at, "<$tag> holds $found placeholders; use one per value");
+            $this->native && $this->problem($at, (string)__('<%1> holds %2 placeholders; use one per value', $tag, $found));
             $this->note('none', "<$tag> holds $found placeholders; kept as a raw fragment, which the engine does not resolve");
             return ['type' => 'raw', 'raw' => $whole];
         }
@@ -391,7 +409,7 @@ class TemplateParser
             return $this->field((string)($a['type'] ?? 'field'), $tag, ['kind' => $kind, 'code' => $code], ['prefix' => $before, 'suffix' => $after] + $this->nativeProps($a));
         }
         if ($this->native && !isset($a['attribute'])) {
-            $this->problem($at, "<$tag> placeholder needs source=\"kind|code\" or attribute=\"group|code\"");
+            $this->problem($at, (string)__('<%1> placeholder needs source="kind|code" or attribute="group|code"', $tag));
             return $this->field('static', $tag, ['kind' => 'static', 'code' => '']);
         }
         $modify = $a['modify'] ?? '';
@@ -440,10 +458,10 @@ class TemplateParser
      *
      * @return array<int, array{text: string, offset: int, attrs: array<string, string>}>
      */
-    private function placeholders(string $s): array
+    private function placeholders(string $s, int $from = 0): array
     {
         $out = [];
-        $pos = 0;
+        $pos = $from;
         $len = strlen($s);
         $start = $this->native ? '/\{(?:attribute|source|type|raw)="/' : '/\{attribute="/';
         while (preg_match($start, $s, $sm, PREG_OFFSET_CAPTURE, $pos)) {

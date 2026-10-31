@@ -91,6 +91,7 @@ class Importer
                 $report->add($id, isset($setByCode[$code]) ? 'imported' : 'none',
                     isset($setByCode[$code]) ? "category mapping set '$code' (" . count($this->reader->categoryMappings((int)$setByCode[$code]['feed_category_id'])) . ' rows) copied to this feed' : "category mapping set '$code' does not exist");
             }
+            $used[strtolower($filename)] = true;
             if ($dryRun) {
                 $report->setAction($id, ($existing ? 'would update feed ' . $existing->getId() : 'would create'), $existing ? (int)$existing->getId() : null);
                 continue;
@@ -102,7 +103,6 @@ class Importer
                     $copied[$code][] = $id;
                 }
             }
-            $used[strtolower($filename)] = true;
             $report->setAction($id, ($existing ? 'updated' : 'created') . ' as feed ' . $feed->getId(), (int)$feed->getId());
         }
         $this->categoryNotes($report, $sets, $setUse, $copied, $globalSet, $dryRun, $replace);
@@ -257,15 +257,17 @@ class Importer
                 $notes[] = ['none', 'the FTP password could not be decrypted; enter it again'];
             }
         }
-        $d = ['type' => $enabled ? $type : 'none', 'host' => $host, 'user' => (string)($p['delivery_user'] ?? ''),
+        // never active after an import: a copy on stage must not upload to the production server
+        $d = ['type' => 'none', 'host' => $host, 'user' => (string)($p['delivery_user'] ?? ''),
             'password' => $plain === '' ? '' : $this->encryptor->encrypt($plain), 'path' => (string)($p['delivery_path'] ?? ''),
             'passive' => (bool)($p['delivery_passive_mode'] ?? false)];
         if ($port !== null) {
             $d['port'] = $port;
         }
-        if (!$enabled && $host !== '') {
+        if ($host !== '') {
             $d['saved_type'] = $type;
         }
+        $enabled && $notes[] = ['correct', 'FTP delivery imported disabled — enable it after checking host/credentials'];
         return [$d, $notes];
     }
 
@@ -353,8 +355,8 @@ class Importer
         }
         $report->add($id, 'imported', 'mode ' . $mode . ', ' . ((int)$p['is_active'] ? 'active' : 'inactive') . ', store ' . (int)$p['store_id']
             . ($schedule['days'] ? ', schedule days ' . implode(',', $schedule['days']) . ' at ' . implode(',', $schedule['times']) : ''));
-        $report->add($id, 'imported', 'FTP: ' . ($delivery['type'] === 'none' ? 'not enabled' : $delivery['type'] . ' ' . $delivery['host']
-            . ($delivery['password'] !== '' ? ' (password decrypted and encrypted again)' : '')));
+        $report->add($id, 'imported', 'FTP: ' . (isset($delivery['saved_type']) ? 'disabled, was ' . $delivery['saved_type'] . ' ' . $delivery['host'] : 'not enabled')
+            . ($delivery['password'] !== '' ? ' (password decrypted and encrypted again)' : ''));
 
         $priceFormat = ['currency' => (string)$p['format_price_currency'], 'currency_show' => (bool)$p['format_price_currency_show'],
             'decimals' => self::DECIMALS[$p['format_price_decimals']] ?? 2, 'decimal_point' => self::SEPARATORS[$p['format_price_decimal_point']] ?? '.',

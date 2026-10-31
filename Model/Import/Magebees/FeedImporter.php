@@ -28,7 +28,7 @@ use SMCstylus\ProductFeed\Model\Rule\Condition\Product;
  * Reads the Magebees feeds (magebees_productfeed_feed, read only) and creates ours. Content is parsed by the template
  * importer; the rest (store view, conditions, price format, schedule, FTP, file name) is mapped here.
  * A feed already imported (settings.import.magebees_id) is skipped, or with $replace refreshed in place: content, format,
- * conditions and delivery come from Magebees again; file name, token, mode, schedule and active flag stay.
+ * conditions and delivery (always disabled) come from Magebees again; analytics, file name, token, mode, schedule and active flag stay.
  */
 class FeedImporter
 {
@@ -85,12 +85,12 @@ class FeedImporter
             if ($existing) {
                 $report->add($id, 'imported', 'kept as they are (decided by you after the import): file name, token, mode, schedule, active flag');
             }
+            $used[strtolower($filename)] = true;
             if ($dryRun) {
                 $report->setAction($id, $existing ? 'would update feed ' . $existing->getId() : 'would create', $existing ? (int)$existing->getId() : null);
                 continue;
             }
             $feed = $this->save($built, $existing);
-            $used[strtolower($filename)] = true;
             $report->setAction($id, ($existing ? 'updated' : 'created') . ' as feed ' . $feed->getId(), (int)$feed->getId());
         }
         return $report;
@@ -170,7 +170,7 @@ class FeedImporter
         $active = (string)($dl['feedstatus'] ?? '1') !== '0';
         $report->add($id, 'imported', 'mode ' . $mode . ', ' . ($active ? 'active' : 'inactive (feedstatus 0 in Magebees)') . ', store ' . $storeId
             . ($schedule['days'] ? ', schedule days ' . implode(',', $schedule['days']) . ' at ' . implode(',', $schedule['times']) : ''));
-        $report->add($id, 'imported', 'FTP: ' . ($delivery['type'] === 'none' ? 'not enabled' : $delivery['type'] . ' ' . $delivery['host']));
+        $report->add($id, 'imported', 'FTP: ' . (isset($delivery['saved_type']) ? 'disabled, was ' . $delivery['saved_type'] . ' ' . $delivery['host'] : 'not enabled'));
         $report->add($id, 'imported', 'channel custom');
         $report->add($id, 'none', 'Magebees "last generated" (' . $p['lastgeneratedate'] . ') and the product count ' . (int)($dl['total_products'] ?? 0) . ' are statistics; not imported');
 
@@ -311,7 +311,9 @@ class FeedImporter
             return [['days' => [], 'times' => []], $notes];
         }
         $tz = new \DateTimeZone((string)($this->scopeConfig->getValue('general/locale/timezone', 'store', $storeId) ?: 'UTC'));
-        $monday = new \DateTimeImmutable('sunday this week 00:00:00', new \DateTimeZone('UTC'));
+        // each Magebees day (0 = Sunday) is placed on its next date counting from today (UTC), so the offset used is the one in force then
+        $today = new \DateTimeImmutable('today', new \DateTimeZone('UTC'));
+        $weekday = (int)$today->format('w');
         $pairs = [];
         $days = [];
         $times = [];
@@ -322,7 +324,7 @@ class FeedImporter
                     $notes[] = ['adapted', "schedule entry day $day, $minutes minutes is outside a week; left out"];
                     continue;
                 }
-                $local = $monday->modify('+' . (int)$day . ' days +' . $minutes . ' minutes')->setTimezone($tz);
+                $local = $today->modify('+' . (((int)$day - $weekday + 7) % 7) . ' days +' . $minutes . ' minutes')->setTimezone($tz);
                 $time = $local->format('H:i');
                 $d = (int)$local->format('w');
                 $pairs[$d . ' ' . $time] = true;
@@ -335,7 +337,7 @@ class FeedImporter
         sort($days);
         sort($times);
         $notes[] = ['adapted', sprintf('schedule times are UTC minutes in Magebees; converted to %s with today\'s offset (%s; the times here follow the local clock, so they stay put when summer time changes): days %s at %s',
-            $tz->getName(), $monday->setTimezone($tz)->format('T'), implode(',', $days), implode(',', $times))];
+            $tz->getName(), $today->setTimezone($tz)->format('T'), implode(',', $days), implode(',', $times))];
         if (count($pairs) !== count($days) * count($times)) {
             $notes[] = ['adapted', 'after the conversion to the store time zone the day/time pairs are not every day x every time; the schedule runs the full grid of days x times'];
         }
@@ -355,13 +357,15 @@ class FeedImporter
             [$host, $port] = [$m[1], (int)$m[2]];
         }
         $plain = (string)($f['password'] ?? '');
-        $d = ['type' => $enabled ? $protocol : 'none', 'host' => $host, 'user' => (string)($f['username'] ?? ''),
+        // never active after an import: a copy on stage must not upload to the production server
+        $d = ['type' => 'none', 'host' => $host, 'user' => (string)($f['username'] ?? ''),
             'password' => $plain === '' ? '' : $this->encryptor->encrypt($plain), 'path' => (string)($f['directory_path'] ?? ''),
             'passive' => empty($f['use_active_mode'])];
         $port !== null && $d['port'] = $port;
-        if (!$enabled && $host !== '') {
+        if ($host !== '') {
             $d['saved_type'] = $protocol;
         }
+        $enabled && $notes[] = ['correct', 'FTP delivery imported disabled — enable it after checking host/credentials'];
         if ($plain !== '') {
             $notes[] = ['correct', 'the FTP password is stored in plain text in the Magebees table; it is encrypted here. Change it on the server if the Magebees table has been seen by others'];
         }
@@ -374,7 +378,7 @@ class FeedImporter
         $settings = $built['settings'];
         if ($existing) {
             // runtime state of the feed in this module survives an update
-            foreach (['state'] as $keep) {
+            foreach (['state', 'analytics'] as $keep) {
                 if ($existing->getSettings($keep)) {
                     $settings[$keep] = $existing->getSettings($keep);
                 }

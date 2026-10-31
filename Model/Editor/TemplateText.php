@@ -47,7 +47,7 @@ class TemplateText
         $problems = Schema::validate(array_map(static fn(Definition $d) => $d->toArray(), $defs));
         foreach ($problems as $p) {
             // "#3 (tag): ..." names the third top-level field; say which line it starts on
-            $errors[] = preg_replace_callback('/^#(\d+)/', static fn(array $m) => 'line ' . ($lines[(int)$m[1] - 1] ?? '?'), $p);
+            $errors[] = preg_replace_callback('/^#(\d+)/', static fn(array $m) => (string)__('line %1', $lines[(int)$m[1] - 1] ?? '?'), $p);
         }
         return [$errors ? [] : $defs, $errors];
     }
