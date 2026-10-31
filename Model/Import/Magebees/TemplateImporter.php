@@ -239,7 +239,8 @@ class TemplateImporter
         if (preg_match('/^image_([1-9]|10)$/', $value, $m)) {
             return ['computed', 'gallery_all_' . $m[1]];
         }
-        $map = ['url' => 'url_short', 'image' => 'image_base', 'is_in_stock' => 'stock_status', 'category' => 'category_deepest'];
+        $map = ['url' => 'url_short', 'image' => 'image_base', 'thumbnail' => 'image_thumbnail', 'small_image' => 'image_small',
+            'is_in_stock' => 'stock_status', 'category' => 'category_deepest'];
         if (isset($map[$value])) {
             $value === 'category' && $this->note("<$tag> category -> category_deepest (name of the last category)");
             return ['computed', $map[$value]];

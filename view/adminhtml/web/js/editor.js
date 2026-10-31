@@ -507,7 +507,7 @@ define(['jquery', 'Magento_Ui/js/modal/confirm'], function ($, confirm) {
         function preview() {
             var mine = ++token, sample = form.find('[data-sample]');
 
-            if (!config.canEdit && !config.previewUrl) {
+            if ((!config.canEdit && !config.previewUrl) || modeInput.val() === 'text') {
                 return;
             }
             hidden.val(JSON.stringify(fields));
@@ -532,6 +532,64 @@ define(['jquery', 'Magento_Ui/js/modal/confirm'], function ($, confirm) {
         render(holder[0], fields);
         hidden.val(JSON.stringify(fields));
         markFieldErrors();
+
+
+        // ---- text view of the field list (Amasty-like placeholders); the server converts both ways
+        var textArea = form.find('[data-fields-text]'),
+            modeInput = form.find('[data-fields-mode]'),
+            toggle = root.find('[data-text-toggle]'),
+            textErrors = form.find('[data-text-errors]');
+
+        function fileFormat() {
+            return form.find('[name="feed[file_format]"]').val() === 'xml' ? 'xml' : 'csv';
+        }
+
+        function textView(on) {
+            form.find('[data-text-view]').prop('hidden', !on);
+            form.find('[data-text-hint]').prop('hidden', !on);
+            form.find('[data-table-view]').prop('hidden', on);
+            form.find('.smcpf-content-tools').css('display', on ? 'none' : '');
+            modeInput.val(on ? 'text' : 'table');
+            toggle.attr('aria-pressed', on ? 'true' : 'false').text(on ? T.editTable : T.editText);
+        }
+
+        function showTextErrors(list) {
+            textErrors.empty().prop('hidden', !list.length);
+            list.forEach(function (msg) {
+                textErrors.append($('<div>').text(msg));
+            });
+        }
+
+        toggle.on('click', function () {
+            var toText = modeInput.val() !== 'text', btn = toggle.prop('disabled', true);
+
+            showTextErrors([]);
+            $.ajax({
+                url: config.textUrl, type: 'POST', dataType: 'json',
+                data: toText ? {form_key: config.formKey, isAjax: true, direction: 'text', format: fileFormat(), fields_json: JSON.stringify(fields)}
+                    : {form_key: config.formKey, isAjax: true, direction: 'fields', format: fileFormat(), text: textArea.val()}
+            }).done(function (r) {
+                if (r.errors) {
+                    showTextErrors(r.errors);
+                    return;
+                }
+                if (toText) {
+                    textArea.val(r.text);
+                } else {
+                    fields = r.fields;
+                    render(holder[0], fields);
+                    sync();
+                }
+                textView(toText);
+            }).fail(function () {
+                showTextErrors([T.textFailed]);
+            }).always(function () {
+                btn.prop('disabled', false);
+            });
+        });
+        if (config.textMode) {
+            textView(true);
+        }
 
         root.find('[data-add-field]').on('click', function () {
             fields.push(blank('field'));

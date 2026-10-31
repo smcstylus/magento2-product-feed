@@ -19,6 +19,7 @@
                 <item name="smcstylus_feed_generate" xsi:type="object">SMCstylus\ProductFeed\Console\Command\Generate</item>
                 <item name="smcstylus_feed_list" xsi:type="object">SMCstylus\ProductFeed\Console\Command\ListFeeds</item>
                 <item name="smcstylus_feed_import_amasty" xsi:type="object">SMCstylus\ProductFeed\Console\Command\ImportAmasty</item>
+                <item name="smcstylus_feed_import_magebees" xsi:type="object">SMCstylus\ProductFeed\Console\Command\ImportMagebees</item>
                 <item name="smcstylus_feed_import_magebees_templates" xsi:type="object">SMCstylus\ProductFeed\Console\Command\ImportMagebeesTemplates</item>
                 <item name="smcstylus_feed_taxonomy_update" xsi:type="object">SMCstylus\ProductFeed\Console\Command\TaxonomyUpdate</item>
             </argument>

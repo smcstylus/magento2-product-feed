@@ -57,7 +57,7 @@ class Index extends AbstractHelp
                 'id' => 'feeds',
                 'title' => (string)__('1. Feeds'),
                 'blocks' => [
-                    ['type' => 'p', 'text' => (string)__('Marketing > Product Feed > Feeds lists every feed with its channel, format, state, the products in the last published file (and how many were left out), the last generation, who read it, a Manual / Automatic switch and the actions Generate, Edit, Duplicate, Download and Delete. The filter "in use" is on by default; clear it to see feeds nobody reads.')],
+                    ['type' => 'p', 'text' => (string)__('Marketing > Product Feed > Feeds lists every feed with its channel, format, state, the products in the last published file (and how many were left out), the last generation, who read it, a Manual / Automatic switch and the actions Generate, Edit, Duplicate, Download and Delete. All feeds are listed; the optional filter "In use" keeps only the feeds somebody read lately.')],
                     ['type' => 'p', 'text' => (string)__('Generate never runs inside the page. It queues the feed and the next cron minute builds it, so a large catalog cannot time out the admin. The same works for several feeds at once (mass action).')],
                     ['type' => 'h3', 'text' => (string)__('States and which one wins')],
                     ['type' => 'p', 'text' => (string)__('When more than one state fits, the first of this list is shown.')],
@@ -84,6 +84,7 @@ class Index extends AbstractHelp
                 'title' => (string)__('3. The feed editor'),
                 'blocks' => [
                     ['type' => 'p', 'text' => (string)__('A tab with a red number holds values that were refused; nothing is saved until they are fixed, and what you typed stays on the page.')],
+                    ['type' => 'p', 'text' => (string)__('Content can also be edited as text ("Edit as text" above the fields): XML shows the item tags, CSV one line "Column name = value" per column. A value is fixed text, or text around one placeholder such as {source="attribute|sku" modify="trim|length:150" parent="yes" optional="yes" cdata="yes"}; the source is kind|code (attribute, computed or calculated), modifiers are separated by |, and Amasty placeholders such as {attribute="product|name" format="price"} are understood too. Switching back to the table shows the parsed fields; a mistake is shown with its line number, and your text stays where it is until you fix it. The header and footer of an XML feed are the boxes below the fields.')],
                     ['type' => 'ul', 'items' => [
                         (string)__('General: name, file name, active, store view, format (CSV, TXT, XML), compression, time budget and the optional email when a run succeeds. Prices, URLs, texts and currency come from the store view. Here are also the download link and the button to create a new one.'),
                         (string)__('Content: the fields of the file. For each field choose the source (a product attribute, a computed value, a calculated field or a fixed text), the modifiers applied in order, "from parent" (never, always, or only when empty) and text before and after. XML adds nested groups (such as shipping), repeated fields (the gallery images) and the option to leave the tag out when empty. The example column shows a real product (type its SKU, or use the first product) and marks the fields the channel requires.'),
@@ -175,7 +176,7 @@ class Index extends AbstractHelp
                 'blocks' => [
                     ['type' => 'p', 'text' => (string)__('smcstylus:feed:import-amasty reads the Amasty Feed profiles, their category mapping and custom fields and creates the same feeds here, with the same Manual or Automatic mode. Run it with --dry-run first: the report lists what was imported as it was, what was adapted, what has no equivalent and what should be corrected (for example an availability value Google does not accept). The Amasty tables, files and settings are only read, never changed.')],
                     ['type' => 'p', 'text' => (string)__('Before switching, a developer can compare the imported feeds with the Amasty files: an equivalence check script (in the private repository and in the deployment notes) compares both per product id and lists every difference. When the result is accepted, change the address in the channel yourself; switching off Amasty is a separate step.')],
-                    ['type' => 'p', 'text' => (string)__('smcstylus:feed:import-magebees-templates imports the Magebees templates as "Imported: name" channel templates. Magebees feeds themselves are not imported.')],
+                    ['type' => 'p', 'text' => (string)__('smcstylus:feed:import-magebees reads the Magebees feeds (--ids=1,3,6 for some of them) and creates the same feeds here: fields, store view, product filters, price and date format, schedule (Magebees times are UTC; they are converted to the time zone of the store view) and FTP (the password is stored encrypted). A feed is Automatic only when its schedule is enabled in Magebees. Run it with --dry-run first, read the report in the same four groups, and use --replace to refresh a feed imported before. Importing again does not duplicate anything. smcstylus:feed:import-magebees-templates imports the Magebees templates as "Imported: name" channel templates.')],
                 ],
             ],
             [
@@ -196,7 +197,7 @@ class Index extends AbstractHelp
                 'title' => (string)__('13. Settings and command line'),
                 'blocks' => [
                     ['type' => 'p', 'text' => (string)__('Stores > Configuration > SMCstylus > Product Feed: products per batch (500), default time budget (600 s), the limits for Behind (2 days), read (7 days) and not read (30 days), the safety limits, alerts (enabled, recipients, sender, template) and how long the download log and run history are kept (90 days).')],
-                    ['type' => 'code', 'text' => "bin/magento smcstylus:feed:list\nbin/magento smcstylus:feed:generate <id> | --all-due [--force]\nbin/magento smcstylus:feed:taxonomy-update [--locale=de-DE]\nbin/magento smcstylus:feed:import-amasty [--dry-run] [--replace] [--calculated] [--category-set=CODE]\nbin/magento smcstylus:feed:import-magebees-templates [--dry-run]"],
+                    ['type' => 'code', 'text' => "bin/magento smcstylus:feed:list\nbin/magento smcstylus:feed:generate <id> | --all-due [--force]\nbin/magento smcstylus:feed:taxonomy-update [--locale=de-DE]\nbin/magento smcstylus:feed:import-amasty [--dry-run] [--replace] [--calculated] [--category-set=CODE]\nbin/magento smcstylus:feed:import-magebees [--ids=1,3,6] [--dry-run] [--replace]\nbin/magento smcstylus:feed:import-magebees-templates [--dry-run]"],
                 ],
             ],
             [

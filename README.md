@@ -36,15 +36,15 @@ tells you when it is not, and it shows which channel actually reads each feed.
 ## What it does
 
 - **Channels:** Google Shopping, Meta (Facebook and Instagram), Amazon (products, stock, prices, images), Bing, Roomvo, plain CSV and plain XML. Templates are small JSON files in `etc/channels/`.
-- **Feeds list:** state, products in the file and left out, last generation, who reads it, Manual / Automatic, Generate, Duplicate, Download, Delete.
-- **Guided new feed** in 3 steps with a preview that marks the problems of each product, then a **full editor**: any attribute, computed value, calculated field or fixed text as a field source, modifiers, nested and repeated XML fields, a live example, a rule builder, price and date formats, campaign parameters.
+- **Feeds list:** every feed, with state, products in the file and left out, last generation, who reads it, Manual / Automatic, Generate, Duplicate, Download, Delete; an optional "In use" filter keeps only the feeds somebody read lately.
+- **Guided new feed** in 3 steps with a preview that marks the problems of each product, then a **full editor**: any attribute, computed value, calculated field or fixed text as a field source, modifiers, nested and repeated XML fields, a live example, a rule builder, price and date formats, campaign parameters. The Content tab can also be edited **as text** (one line per CSV column, the item tags for XML, Amasty-style placeholders), with errors shown by line number.
 - **Categories Mapping** to Google / Meta categories, with search in Google's lists (downloaded from Google, not shipped), and **Calculated Fields** built from ordered rules.
 - **Safe publishing:** an empty or broken file is never published; a big drop in products or many missing required fields blocks the file until someone confirms it.
 - **Download link** with a random token per feed, never cached, with a log of the readers (Google, Meta, Bing, Amazon, Roomvo, other robots, browsers). No IP address is stored.
 - **Disabled store views:** the feed of a store view that is switched off is still served (setting "Serve feeds of disabled store views", on by default); turn it off to answer 404. It also works on a host that the web server ties to the disabled store view itself.
 - **Schedules** in the store time zone and optional **FTP, FTPS or SFTP** upload (host key pinned on first use).
 - **Email alerts** for a failed generation, a refused publication, a feed that is read but out of date, and a failed upload.
-- **Migration:** imports the Amasty Feed profiles and the Magebees templates, read only, with a report.
+- **Migration:** imports the Amasty Feed profiles, the Magebees feeds and the Magebees templates, read only, with a report (`smcstylus:feed:import-amasty`, `smcstylus:feed:import-magebees`, `smcstylus:feed:import-magebees-templates`).
 
 **New feed**
 

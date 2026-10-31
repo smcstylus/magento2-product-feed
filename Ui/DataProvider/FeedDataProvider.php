@@ -82,19 +82,12 @@ class FeedDataProvider extends AbstractDataProvider
         return array_map(static fn(array $r) => (int)$r['feed_id'], $this->getRows($filters));
     }
 
-    /**
-     * Without a "used" filter only feeds in use are listed: read within the unused window, plus feeds that never
-     * ran or failed (a new feed must not vanish from the list). used=all lists every feed, used=0 the unread ones.
-     */
+    /** Every feed by default. The optional "used" filter: 1 = read within the unused window, 0 = not read lately. */
     public function getRows(array $filters, ?int $now = null): array
     {
-        // choosing a state means the user wants to see that state, so the "in use" default steps aside
-        $used = $filters['used'] ?? '1';
-        if ($used === '1' && ($filters['state'] ?? '') !== '') {
-            $used = 'all';
-        }
+        $used = (string)($filters['used'] ?? '');
         $rows = array_filter($this->buildRows($now ?? time()), static function (array $r) use ($filters, $used): bool {
-            if (($used === '0' && $r['used']) || ($used !== '0' && $used !== 'all' && !$r['visible'])) {
+            if (($used === '1' && !$r['used']) || ($used === '0' && $r['used'])) {
                 return false;
             }
             foreach (['state', 'mode'] as $exact) {
@@ -151,7 +144,6 @@ class FeedDataProvider extends AbstractDataProvider
                 'mode' => $feed->getMode(),
                 'is_active' => $feed->getIsActive(),
                 'used' => $used,
-                'visible' => $used || in_array($state, ['never', 'error'], true),
                 // the link carries the secret token: only who can edit gets it, so it is not in the JSON for others
                 'url' => $published && $this->authorization->isAllowed('SMCstylus_ProductFeed::edit') ? $this->repository->publicUrl($feed) : '',
             ];

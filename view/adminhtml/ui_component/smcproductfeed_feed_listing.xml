@@ -42,15 +42,7 @@
         </settings>
         <bookmark name="bookmarks"/>
         <columnsControls name="columns_controls"/>
-        <filters name="listing_filters">
-            <argument name="data" xsi:type="array">
-                <item name="config" xsi:type="array">
-                    <item name="applied" xsi:type="array">
-                        <item name="used" xsi:type="string">1</item>
-                    </item>
-                </item>
-            </argument>
-        </filters>
+        <filters name="listing_filters"/>
         <massaction name="listing_massaction" class="SMCstylus\ProductFeed\Ui\Component\MassAction">
             <action name="generate">
                 <settings>
@@ -166,14 +158,14 @@
                 <options>
                     <option name="1" xsi:type="array">
                         <item name="value" xsi:type="string">1</item>
-                        <item name="label" xsi:type="string" translate="true">Used and new feeds</item>
+                        <item name="label" xsi:type="string" translate="true">In use (read lately)</item>
                     </option>
                     <option name="0" xsi:type="array">
                         <item name="value" xsi:type="string">0</item>
                         <item name="label" xsi:type="string" translate="true">Not read lately</item>
                     </option>
                     <option name="all" xsi:type="array">
-                        <item name="value" xsi:type="string">all</item>
+                        <item name="value" xsi:type="string"></item>
                         <item name="label" xsi:type="string" translate="true">All feeds</item>
                     </option>
                 </options>

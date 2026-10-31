@@ -227,6 +227,8 @@ class Edit extends Template
             'requiredByChannel' => ['custom' => [], 'google' => $this->channelRules->required('google'), 'meta' => $this->channelRules->required('meta')],
             'previewUrl' => $this->url('fieldPreview'),
             'testUrl' => $this->url('testConnection'),
+            'textUrl' => $this->url('fieldText'),
+            'textMode' => ($this->state()['fields_mode'] ?? '') === 'text',
             'formKey' => $this->getFormKey(),
             'errors' => $this->errors(),
             'tab' => $this->activeTab(),
@@ -252,6 +254,7 @@ class Edit extends Template
                 'galleryNote' => (string)__('The gallery images of the product, from the first up to the maximum. No source needed.'),
                 'tagName' => (string)__('Tag or column name'), 'drag' => (string)__('Drag to reorder'), 'up' => (string)__('Move up'),
                 'down' => (string)__('Move down'), 'removeField' => (string)__('Remove field'), 'more' => (string)__('More'),
+                'textFailed' => (string)__('The text could not be converted. Try again.'), 'editText' => (string)__('Edit as text'), 'editTable' => (string)__('Edit as table'),
                 'copied' => (string)__('Copied'), 'copy' => (string)__('Copy'), 'fieldType' => (string)__('Field type'),
             ],
         ];

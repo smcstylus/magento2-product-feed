@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.3.0] - 2026-10-31
+
+- Import of the Magebees feeds, not only their templates: `bin/magento smcstylus:feed:import-magebees [--ids=1,3,6] [--dry-run] [--replace]`. It reads the Magebees feed table (never writes it) and creates the same feeds: fields, store view, product filters, price and date format, schedule (Magebees times are UTC and are converted to the time zone of the store view), FTP (a plain password is stored encrypted) and the file name. A feed is Automatic only when its schedule is enabled in Magebees. Importing again skips what exists; `--replace` refreshes a feed. The report lists what was imported as it was, adapted, has no equivalent or should be corrected.
+- "Edit as text" in the Content tab: the whole field list as text (XML as the item tags, CSV as one `Column name = value` line per column) with Amasty-style placeholders. Switching back shows the parsed fields; a mistake is reported with its line number and the text is never lost.
+- The feeds list shows all feeds by default; the "In use" filter is optional.
+- A feed with no fields now fails the run with a clear message instead of publishing empty rows.
+
 ## [1.2.0] - 2026-10-31
 
 - A feed of a disabled store view is now also served on a host that the web server binds to that store view (run mode `store`), where Magento used to fail with "Default store is inactive" before any module ran. Only a strict `/smcfeed/get/<token>/<file>` path of an active feed is affected; every other URL on that host, and an unknown token, keeps Magento's behaviour. With the setting off the download answers 404.

@@ -90,3 +90,5 @@
 
 .smcpf-ed .smcpf-cols { align-items: start; }
 .smcpf-ed .smcpf-c-tag select, .smcpf-ed .smcpf-source select { padding-right: 24px; }
+.smcpf-text-area { margin-bottom: 18px; width: 100%; box-sizing: border-box; min-height: 320px; white-space: pre; overflow: auto; }
+[data-text-errors] > div { margin: 2px 0; }

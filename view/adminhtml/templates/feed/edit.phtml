@@ -145,6 +145,16 @@ $withErr = static fn(string $control, string $key) => $control . $err($key);
                 <p class="smcpf-muted smcpf-sample" data-sample aria-live="polite"></p>
             </div>
             <?= $err('fields') ?>
+            <p class="smcpf-actions-row">
+                <button type="button" class="action-default" data-text-toggle aria-pressed="false" data-label-on="<?= $a(__('Edit as table')) ?>" data-label-off="<?= $a(__('Edit as text')) ?>"><?= $e(__('Edit as text')) ?></button>
+                <span class="smcpf-muted" data-text-hint hidden><?= $e(__('One line per column (CSV) or the item tags (XML). Placeholders: {source="kind|code" modify="a|b" parent="yes" optional="yes" cdata="yes"}; Amasty placeholders {attribute="group|code"} are read too.')) ?></span>
+            </p>
+            <input type="hidden" name="feed[fields_mode]" value="<?= $a(($s['fields_mode'] ?? '') === 'text' ? 'text' : 'table') ?>" data-fields-mode>
+            <div class="smcpf-field-error" role="alert" data-text-errors hidden></div>
+            <div data-text-view hidden>
+                <textarea class="admin__control-textarea smcpf-code smcpf-text-area" name="feed[fields_text]" rows="18" spellcheck="false" wrap="off" aria-label="<?= $a(__('Fields as text')) ?>" data-fields-text><?= $e($s['fields_text'] ?? '') ?></textarea>
+            </div>
+            <div data-table-view>
             <div class="smcpf-fields-head" aria-hidden="true">
                 <span></span><span><?= $e(__('Field in feed')) ?></span><span><?= $e(__('Source')) ?></span><span><?= $e(__('Modifiers')) ?></span><span><?= $e(__('Example')) ?></span><span></span>
             </div>
@@ -153,6 +163,7 @@ $withErr = static fn(string $control, string $key) => $control . $err($key);
                 <button type="button" class="action-default" data-add-field><?= $e(__('Add field')) ?></button>
                 <span class="smcpf-muted"><?= $e(__('Any product attribute, a computed value, a calculated field or a fixed text. Drag the handle (or use the arrows) to reorder.')) ?></span>
             </p>
+            </div>
 
             <div class="smcpf-opts" data-opts-csv>
                 <h3 class="smcpf-sub-h"><?= $e(__('CSV / TXT options')) ?></h3>

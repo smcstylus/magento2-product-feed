@@ -47,7 +47,8 @@ class FormSaver
         private readonly Registry $channels,
         private readonly StoreManagerInterface $storeManager,
         private readonly EncryptorInterface $encryptor,
-        private readonly RuleFactory $ruleFactory
+        private readonly RuleFactory $ruleFactory,
+        private readonly TemplateText $text
     ) {
     }
 
@@ -131,7 +132,17 @@ class FormSaver
     {
         $content = $feed->getSettings('content');
         $raw = json_decode((string)($in['fields_json'] ?? ''), true);
-        if (!is_array($raw) || !array_is_list($raw)) {
+        if (($in['fields_mode'] ?? '') === 'text') {
+            // the text view is the truth when it was the one on screen; a bad line refuses the save and the text stays in the form
+            [$defs, $problems] = $this->text->parse((string)($in['fields_text'] ?? ''), ($in['file_format'] ?? '') === 'xml' ? 'xml' : 'csv');
+            if ($problems) {
+                $errors['fields'] = $problems;
+            } elseif (!$defs) {
+                $errors['fields'] = [(string)__('Add at least one field.')];
+            } else {
+                $content['fields'] = array_map(static fn(Definition $d) => $d->toArray(), $defs);
+            }
+        } elseif (!is_array($raw) || !array_is_list($raw)) {
             $errors['fields'] = [(string)__('The field list could not be read. Reload the page and try again.')];
         } elseif (!$raw) {
             $errors['fields'] = [(string)__('Add at least one field.')];

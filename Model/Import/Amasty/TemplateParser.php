@@ -33,6 +33,15 @@ class TemplateParser
     /** @var string[] codes of mapped_category sets the last parse used */
     private array $categorySets = [];
 
+    /** Text editor mode: our own placeholder attributes are read and bad syntax is reported instead of kept raw. */
+    private bool $native = false;
+
+    /** @var array<int, array{0: int, 1: string}> offset and message of every syntax problem (native mode) */
+    private array $errors = [];
+
+    /** @var int[] offset where each top-level node starts (native mode) */
+    private array $starts = [];
+
     /** @return array<int, array{0: string, 1: string}> */
     public function notes(): array
     {
@@ -93,6 +102,99 @@ class TemplateParser
             );
         }
         return array_map([Definition::class, 'fromArray'], $out);
+    }
+
+    /**
+     * Editor text to definitions. XML: tags with {source="kind|code" modify="a|b" parent optional cdata type from max}
+     * or Amasty's {attribute="group|code" format modify ...}. CSV: one "column = value" line per column, the value
+     * written like the inside of an XML tag.
+     *
+     * @return array{0: Definition[], 1: string[], 2: int[]} definitions, errors with line numbers, first line of each top-level field
+     */
+    public function parseText(string $text, string $format): array
+    {
+        $this->notes = [];
+        $this->categorySets = [];
+        $this->errors = [];
+        $this->starts = [];
+        $this->native = true;
+        $text = str_replace("\r\n", "\n", $text);
+        try {
+            if ($format === 'xml') {
+                $nodes = $this->nodes($text, 'Y-m-d', 0, true)[0];
+            } else {
+                $nodes = $this->csvLines($text);
+            }
+        } finally {
+            $this->native = false;
+        }
+        $errors = [];
+        foreach ($this->errors as [$at, $msg]) {
+            $errors[] = 'line ' . $this->lineOf($text, $at) . ': ' . $msg;
+        }
+        $lines = array_map(fn(int $at) => $this->lineOf($text, $at), $this->starts);
+        return [$errors ? [] : array_map([Definition::class, 'fromArray'], $nodes), $errors, $lines];
+    }
+
+    private function lineOf(string $text, int $at): int
+    {
+        return substr_count($text, "\n", 0, max(0, $at)) + 1;
+    }
+
+    private function problem(int $at, string $msg): void
+    {
+        $this->errors[] = [$at, $msg];
+    }
+
+    /** @return array[] */
+    private function csvLines(string $text): array
+    {
+        $out = [];
+        $pos = 0;
+        foreach (explode("\n", $text) as $line) {
+            $at = $pos;
+            $pos += strlen($line) + 1;
+            if (trim($line) === '') {
+                continue;
+            }
+            $this->starts[] = $at;
+            $name = '';
+            $i = 0;
+            $n = strlen($line);
+            while ($i < $n && $line[$i] !== '=') {
+                if ($line[$i] === '\\' && $i + 1 < $n) {
+                    $i++;
+                }
+                $name .= $line[$i++];
+            }
+            if ($i >= $n) {
+                $this->problem($at, 'expected "column name = value"');
+                continue;
+            }
+            if (str_ends_with($name, ' ')) {
+                $name = substr($name, 0, -1);
+            }
+            $value = substr($line, $i + 1);
+            if (str_starts_with($value, ' ')) {
+                $value = substr($value, 1);
+            }
+            if ($name === '') {
+                $this->problem($at, 'the column name is empty');
+                continue;
+            }
+            $out[] = str_starts_with($value, '{raw="') ? $this->rawToken($value, $at, $name) : $this->leaf($name, $value, $value, 'Y-m-d', $at + $i + 1);
+        }
+        return $out;
+    }
+
+    /** @return array raw definition from a standalone {raw="…"} token */
+    private function rawToken(string $s, int $at, string $name = ''): array
+    {
+        $ph = $this->placeholders($s);
+        if (!$ph || $ph[0]['offset'] !== 0 || trim(substr($s, strlen($ph[0]['text']))) !== '') {
+            $this->problem($at, 'bad {raw="…"} fragment');
+        }
+        return ['type' => 'raw', 'raw' => $ph[0]['attrs']['raw'] ?? ''] + ($name !== '' ? ['tag' => $name] : []);
     }
 
     /** @return array{0: string, 1: string}|null kind and code, null when Amasty's attribute has no equivalent here */
@@ -181,7 +283,7 @@ class TemplateParser
     /**
      * @return array{0: array[], 1: bool} field arrays and whether text outside tags was met
      */
-    private function nodes(string $s, string $dateFormat): array
+    private function nodes(string $s, string $dateFormat, int $base = 0, bool $top = false): array
     {
         $out = [];
         $mixed = false;
@@ -194,9 +296,19 @@ class TemplateParser
             if ($pos >= $len) {
                 break;
             }
+            $top && $this->starts[] = $base + $pos;
+            if ($this->native && substr_compare($s, '{raw="', $pos, 6) === 0) {
+                $ph = $this->placeholders(substr($s, $pos));
+                $out[] = $this->rawToken(substr($s, $pos, $ph ? strlen($ph[0]['text']) : 0), $base + $pos);
+                $pos += $ph ? strlen($ph[0]['text']) : $len;
+                continue;
+            }
             if (!preg_match('#\G<([A-Za-z_][\w.:-]*)((?:\s[^<>]*?)?)(/?)>#', $s, $m, 0, $pos)) {
                 $mixed = true;
                 [$text, $pos] = $this->strayText($s, $pos);
+                if ($this->native && !str_starts_with($text, '<!--') && !str_starts_with($text, '<?') && !str_starts_with($text, '<![CDATA[')) {
+                    $this->problem($base + $pos - strlen($text), 'unexpected text "' . mb_substr(trim($text), 0, 30) . '" (every value belongs inside a tag)');
+                }
                 $out[] = ['type' => 'raw', 'raw' => $text];
                 $this->placeholderNote($text, 'text outside tags');
                 continue;
@@ -204,6 +316,7 @@ class TemplateParser
             [$open, $name, $attrs, $self] = $m;
             $start = $pos;
             $pos += strlen($open);
+            $innerStart = $pos;
             if ($self === '/') {
                 $inner = '';
                 $whole = $open;
@@ -212,6 +325,7 @@ class TemplateParser
                 if ($end === null) {
                     $mixed = true;
                     $text = substr($s, $start);
+                    $this->problem($base + $start, "<$name> is never closed");
                     $out[] = ['type' => 'raw', 'raw' => $text];
                     $this->placeholderNote($text, "unclosed <$name>");
                     break;
@@ -220,44 +334,104 @@ class TemplateParser
                 $whole = substr($s, $start, $end[1] - $start);
                 $pos = $end[1];
             }
-            $out[] = $this->element($name, trim($attrs), $inner, $whole, $self === '/', $dateFormat);
+            $out[] = $this->element($name, trim($attrs), $inner, $whole, $self === '/', $dateFormat, $base + $innerStart);
         }
         return [$out, $mixed];
     }
 
-    private function element(string $tag, string $attrs, string $inner, string $whole, bool $self, string $dateFormat): array
+    private function element(string $tag, string $attrs, string $inner, string $whole, bool $self, string $dateFormat, int $at = 0): array
     {
-        if ($attrs !== '') {
+        if ($attrs !== '' && !$this->native) {
             $this->placeholderNote($whole, "<$tag $attrs>");
             return ['type' => 'raw', 'raw' => $whole];
         }
+        // the editor text keeps attributes in the tag name, as the engine writes them
+        $attrs !== '' && $tag .= ' ' . $attrs;
         if (str_contains($inner, '<')) {
-            [$children, $mixed] = $this->nodes($inner, $dateFormat);
+            $props = [];
+            if ($this->native && preg_match('/^\s*\{type="group"/', $inner) && ($ph = $this->placeholders($inner)) && ($ph[0]['attrs']['type'] ?? '') === 'group') {
+                $cut = $ph[0]['offset'] + strlen($ph[0]['text']);
+                $props = $this->nativeProps($ph[0]['attrs']);
+                $inner = substr($inner, $cut);
+                $at += $cut;
+            }
+            [$children, $mixed] = $this->nodes($inner, $dateFormat, $at);
             if ($mixed || !$children) {
                 $this->placeholderNote($whole, "<$tag> with mixed content");
                 return ['type' => 'raw', 'raw' => $whole];
             }
-            return ['type' => 'group', 'tag' => $tag, 'children' => $children];
+            return ['type' => 'group', 'tag' => $tag, 'children' => $children] + $props;
         }
+        return $this->leaf($tag, $inner, $whole, $dateFormat, $at);
+    }
+
+    /** One value: fixed text, or text around a single placeholder. */
+    private function leaf(string $tag, string $inner, string $whole, string $dateFormat, int $at): array
+    {
         $ph = $this->placeholders($inner);
         $found = count($ph);
+        if ($this->native && preg_match_all('/\{(?:attribute|source|type)="/', $inner) !== $found) {
+            $this->problem($at, "<$tag> has a placeholder that is not closed with } or has a bad attribute");
+        }
         if ($found === 0) {
             $value = $this->decode($inner);
             $this->staticNote($tag, $value);
             return $this->field('static', $tag, ['kind' => 'static', 'code' => $value]);
         }
         if ($found > 1) {
+            $this->native && $this->problem($at, "<$tag> holds $found placeholders; use one per value");
             $this->note('none', "<$tag> holds $found placeholders; kept as a raw fragment, which the engine does not resolve");
             return ['type' => 'raw', 'raw' => $whole];
         }
         $a = $ph[0]['attrs'];
+        $before = $this->decode(substr($inner, 0, $ph[0]['offset']));
+        $after = $this->decode(substr($inner, $ph[0]['offset'] + strlen($ph[0]['text'])));
+        if ($this->native && isset($a['source'])) {
+            [$kind, $code] = array_pad(explode('|', $a['source'], 2), 2, '');
+            return $this->field((string)($a['type'] ?? 'field'), $tag, ['kind' => $kind, 'code' => $code], ['prefix' => $before, 'suffix' => $after] + $this->nativeProps($a));
+        }
+        if ($this->native && !isset($a['attribute'])) {
+            $this->problem($at, "<$tag> placeholder needs source=\"kind|code\" or attribute=\"group|code\"");
+            return $this->field('static', $tag, ['kind' => 'static', 'code' => '']);
+        }
         $modify = $a['modify'] ?? '';
         return $this->placeholderField(
             'field', $tag, $a['attribute'], $a['format'] ?? 'as_is', $a['parent'] ?? 'no', ($a['optional'] ?? '') === 'yes',
-            $this->xmlModifiers($modify, "<$tag>"),
-            $this->decode(substr($inner, 0, $ph[0]['offset'])), $this->decode(substr($inner, $ph[0]['offset'] + strlen($ph[0]['text']))),
-            $modify !== '' && $modify !== '0', $dateFormat
+            $this->xmlModifiers($modify, "<$tag>"), $before, $after, $modify !== '' && $modify !== '0', $dateFormat
         );
+    }
+
+    /** @return array settings every native placeholder can carry (also the one that opens a group) */
+    private function nativeProps(array $a): array
+    {
+        $props = [
+            'modifiers' => $this->splitModifiers($a['modify'] ?? ''), 'parent' => $a['parent'] ?? 'no',
+            'cdata' => ($a['cdata'] ?? '') === 'yes', 'optional' => ($a['optional'] ?? '') === 'yes',
+            'repeat' => ['from' => $a['from'] ?? 'gallery', 'max' => (int)($a['max'] ?? 1)],
+        ];
+        if (isset($a['source'])) {
+            [$kind, $code] = array_pad(explode('|', $a['source'], 2), 2, '');
+            $props['source'] = ['kind' => $kind, 'code' => $code];
+        }
+        return $props;
+    }
+
+    /** @return string[] modifier specs; "|" separates, "\\|" is a literal pipe and "\\\\" a backslash */
+    private function splitModifiers(string $s): array
+    {
+        $out = [];
+        $cur = '';
+        for ($i = 0, $n = strlen($s); $i < $n; $i++) {
+            if ($s[$i] === '\\' && $i + 1 < $n) {
+                $cur .= $s[++$i];
+            } elseif ($s[$i] === '|') {
+                $out[] = $cur;
+                $cur = '';
+            } else {
+                $cur .= $s[$i];
+            }
+        }
+        return $s === '' ? [] : array_merge($out, [$cur]);
     }
 
     /**
@@ -271,7 +445,9 @@ class TemplateParser
         $out = [];
         $pos = 0;
         $len = strlen($s);
-        while (($at = strpos($s, '{attribute="', $pos)) !== false) {
+        $start = $this->native ? '/\{(?:attribute|source|type|raw)="/' : '/\{attribute="/';
+        while (preg_match($start, $s, $sm, PREG_OFFSET_CAPTURE, $pos)) {
+            $at = $sm[0][1];
             $i = $at + 1;
             $attrs = [];
             $closed = false;
@@ -288,6 +464,11 @@ class TemplateParser
                 while ($i < $len && $s[$i] !== '"') {
                     if ($s[$i] === '\\' && ($s[$i + 1] ?? '') === '"') {
                         $v .= '"';
+                        $i += 2;
+                        continue;
+                    }
+                    if ($this->native && $s[$i] === '\\' && isset(['\\' => 1, 'n' => 1, 'r' => 1][$s[$i + 1] ?? ''])) {
+                        $v .= ['\\' => '\\', 'n' => "\n", 'r' => "\r"][$s[$i + 1]];
                         $i += 2;
                         continue;
                     }

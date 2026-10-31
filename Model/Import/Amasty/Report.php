@@ -18,6 +18,8 @@ class Report
     /** @var bool false when the Amasty tables are not there */
     public bool $available = true;
     public bool $dryRun = false;
+    /** @var string name of the plugin the profiles come from, for the headings */
+    public string $source = 'Amasty';
     /** @var bool only the calculated fields were imported (no profiles in this report) */
     public bool $calculatedOnly = false;
 
@@ -56,12 +58,12 @@ class Report
     public function text(): string
     {
         if (!$this->available) {
-            return "Amasty Feed tables not found; nothing to import.\n";
+            return "{$this->source} feed table not found; nothing to import.\n";
         }
         if ($this->calculatedOnly) {
             return sprintf("Amasty calculated fields import%s\n", $this->dryRun ? ' (dry run, nothing written)' : '') . implode("\n", $this->notes) . "\n";
         }
-        $out = sprintf("Amasty import %s: %d profiles\n", $this->dryRun ? '(dry run, nothing written)' : '', count($this->feeds));
+        $out = sprintf("{$this->source} import %s: %d profiles\n", $this->dryRun ? '(dry run, nothing written)' : '', count($this->feeds));
         foreach ($this->feeds as $f) {
             $out .= sprintf("\n[%d] %s -> %s%s\n", $f['amasty_id'], $f['name'], $f['filename'], $f['feed_id'] ? ' (feed ' . $f['feed_id'] . ')' : '');
             $out .= '  ' . $f['action'] . "\n";
