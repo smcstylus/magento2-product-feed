@@ -52,7 +52,11 @@ class Evaluator implements CalculatedValueInterface
     {
         $key .= ':' . md5(json_encode($array));
         if (!array_key_exists($key, $this->trees)) {
-            $this->trees[$key] = empty($array['conditions']) ? null : $this->rules->create()->loadTree($array);
+            $tree = empty($array['conditions']) ? null : $this->rules->create()->loadTree($array);
+            if ($tree?->isInvalid()) {
+                throw new \Magento\Framework\Exception\LocalizedException(__('A rule contains a condition this module does not know.'));
+            }
+            $this->trees[$key] = $tree;
         }
         return $this->trees[$key];
     }

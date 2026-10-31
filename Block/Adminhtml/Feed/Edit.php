@@ -190,7 +190,11 @@ class Edit extends Template
         $rule = $this->ruleFactory->create();
         $posted = FormSaver::postedTree((array)($this->restored()['post'] ?? [])) ?? [];
         if ($posted && !isset($this->errors()['conditions'])) {
-            $rule->loadPost(['conditions' => $posted]);
+            try {
+                $rule->loadPost(['conditions' => $posted]);
+            } catch (\Magento\Framework\Exception\LocalizedException $e) {
+                $rule = $this->ruleFactory->create(); // a refused tree is not shown again
+            }
         } elseif (is_array($tree = $this->feed()->getSettings('conditions')['rules'] ?? null) && $tree) {
             $rule->loadTree($tree);
         }

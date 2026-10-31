@@ -23,9 +23,6 @@ use SMCstylus\ProductFeed\Model\FeedRepository;
 use SMCstylus\ProductFeed\Model\Field\Definition;
 use SMCstylus\ProductFeed\Model\Field\Schema;
 use SMCstylus\ProductFeed\Model\Publisher;
-use SMCstylus\ProductFeed\Model\Rule\Condition\Combine;
-use SMCstylus\ProductFeed\Model\Rule\Condition\Inventory;
-use SMCstylus\ProductFeed\Model\Rule\Condition\Product;
 use SMCstylus\ProductFeed\Model\Rule\RuleFactory;
 
 /**
@@ -40,7 +37,6 @@ class FormSaver
     private const DELIMITERS = [',', ';', '|', "\t"];
     private const ENCLOSURES = ['"', "'", ' ', 'none'];
     private const DELIVERY = ['none', 'ftp', 'ftps', 'sftp'];
-    private const RULE_TYPES = [Combine::class, Product::class, Inventory::class];
 
     public function __construct(
         private readonly FeedRepository $feeds,
@@ -264,18 +260,14 @@ class FormSaver
         if ($tree === null) {
             isset($stored['rules']) && $out['rules'] = $stored['rules'];
         } else {
-            foreach ($tree as $node) {
-                if (!is_array($node) || !in_array($node['type'] ?? '', self::RULE_TYPES, true)) {
-                    $errors['conditions'] = (string)__('The rule contains a condition this module does not know.');
-                    break;
-                }
-            }
-            if (!isset($errors['conditions'])) {
-                $rule = $this->ruleFactory->create();
+            $rule = $this->ruleFactory->create();
+            try {
                 $rule->loadPost(['conditions' => $tree]);
                 $array = self::plain($rule->getConditions()->asArray());
                 // a tree with no conditions left is how the widget says "no rule": the stored rules go
                 !empty($array['conditions']) && $out['rules'] = $array;
+            } catch (LocalizedException $e) {
+                $errors['conditions'] = (string)__('The rule contains a condition this module does not know.');
             }
         }
         $feed->setSettings('conditions', $out + array_diff_key($stored, ['quick' => 1, 'rules' => 1]));

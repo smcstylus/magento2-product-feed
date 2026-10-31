@@ -17,9 +17,6 @@ use Magento\Framework\App\Action\HttpPostActionInterface;
 use Magento\Framework\App\Request\DataPersistorInterface;
 use Magento\Framework\Exception\LocalizedException;
 use SMCstylus\ProductFeed\Model\Calculated\Repository;
-use SMCstylus\ProductFeed\Model\Rule\Condition\Combine;
-use SMCstylus\ProductFeed\Model\Rule\Condition\Inventory;
-use SMCstylus\ProductFeed\Model\Rule\Condition\Product;
 use SMCstylus\ProductFeed\Model\Rule\RuleFactory;
 
 /** POST: id, code, name, order[] (row keys in screen order), row[key][kind|value|modify], rule[c<key>] (the rule widget), default[...] */
@@ -66,14 +63,9 @@ class Save extends Action implements HttpPostActionInterface
         return $id ? $redirect->setPath('*/*/edit', ['id' => $id]) : $redirect->setPath('*/*/edit');
     }
 
-    /** The widget posts a flat map "1", "1--1", ...; unknown classes are refused before anything is built from them. */
+    /** The widget posts a flat map "1", "1--1", ...; Rule::loadPost refuses unknown classes before anything is built from them. */
     private function tree(array $flat): array
     {
-        foreach ($flat as $node) {
-            if (!is_array($node) || !in_array(Repository::canonicalType((string)($node['type'] ?? Combine::class)), [Combine::class, Product::class, Inventory::class], true)) {
-                throw new LocalizedException(__('A rule contains a condition this module does not know.'));
-            }
-        }
         if (!$flat) {
             return [];
         }

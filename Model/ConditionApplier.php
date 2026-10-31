@@ -13,6 +13,7 @@ namespace SMCstylus\ProductFeed\Model;
 
 use Magento\Catalog\Model\ResourceModel\Product\Collection;
 use Magento\Eav\Model\Config as EavConfig;
+use Magento\Framework\Exception\LocalizedException;
 use SMCstylus\ProductFeed\Model\Condition\ConditionApplierInterface;
 use SMCstylus\ProductFeed\Model\Condition\Sql;
 use SMCstylus\ProductFeed\Model\Product\Row;
@@ -77,6 +78,11 @@ class ConditionApplier implements ConditionApplierInterface
         if (!is_array($tree) || empty($tree['conditions'])) {
             return null;
         }
-        return $this->ruleFactory->create()->loadTree($tree);
+        $rule = $this->ruleFactory->create()->loadTree($tree);
+        if ($rule->isInvalid()) {
+            // fail safe: a feed with a damaged rule stops instead of exporting more than the rule meant
+            throw new LocalizedException(__('A rule contains a condition this module does not know.'));
+        }
+        return $rule;
     }
 }

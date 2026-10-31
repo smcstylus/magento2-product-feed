@@ -42,6 +42,7 @@ class NewConditionHtml extends Action implements HttpPostActionInterface, HttpGe
             if (!empty($types[1])) {
                 $model->setAttribute($types[1]);
             }
+            $model instanceof Combine && $model->setConditions([]); // a new group has no children yet (the widget iterates them)
             if ($model instanceof AbstractCondition) {
                 $form = (string)$this->getRequest()->getParam('form');
                 $model->setJsFormObject(preg_match('/^[A-Za-z0-9_]+$/', $form) ? $form : '');

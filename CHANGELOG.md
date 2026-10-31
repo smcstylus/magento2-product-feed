@@ -4,6 +4,18 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.3.3] - 2026-10-31
+
+### Security
+
+- The rule builder (feed conditions and calculated fields) only builds this module's three condition classes, checked where the conditions are instantiated and not only on the top level of a posted tree: a forged admin request naming another class in a nested condition, or a node carrying its own `conditions` list, is refused before any class is created; deeper than 5 levels is refused too.
+- A stored rule with an unknown class or too deep is logged and matches nothing; generating the feed (or a calculated field) fails with a clear message instead of exporting more products than the rule allows.
+- A nested group without conditions counts as no rule and can no longer widen an "any" group.
+
+### Fixed
+
+- "Conditions Combination" in the rule builder adds a nested group again.
+
 ## [1.3.2] - 2026-10-31
 
 - The Content tab switches between the field list and the text view with two tabs, "Table" and "Text" (translated ro, fr, de, it), instead of an "Edit as text" button: ARIA tablist, arrow keys, same look as the editor tabs. On a conversion error the current tab stays and the errors are shown.

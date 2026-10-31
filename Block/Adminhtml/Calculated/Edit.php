@@ -83,9 +83,13 @@ class Edit extends Template
         if (!$flat) {
             return [];
         }
-        $rule = $this->ruleFactory->create();
-        $rule->loadPost(['conditions' => $flat]);
-        return $rule->getConditions()->asArray();
+        try {
+            $rule = $this->ruleFactory->create();
+            $rule->loadPost(['conditions' => $flat]);
+            return $rule->getConditions()->asArray();
+        } catch (\Magento\Framework\Exception\LocalizedException $e) {
+            return []; // a refused tree is not shown again
+        }
     }
 
     /** The rule widget for one rule row; ids and names carry the row key as prefix so several widgets share the page. */
