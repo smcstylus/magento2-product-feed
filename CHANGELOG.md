@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.4.0] - 2026-11-11
+
+### Added
+
+- Google item sanity, applied to every item of a feed that writes `g:` tags or uses the Google channel: a `g:sale_price` that is not lower than `g:price` is left out together with `g:sale_price_effective_date`; a sale period that already ended drops the sale price and the period; a period without a sale price is left out; `g:availability` values such as "In Stock", "out of stock", "pre-order" or "back order" are written as `in_stock`, `out_of_stock`, `preorder`, `backorder`. In CSV the dropped values are emptied so the columns stay; in XML the elements are left out. The product data is not changed and other channels keep their formats. Always on, no setting.
+
 ## [1.3.3] - 2026-10-31
 
 ### Security

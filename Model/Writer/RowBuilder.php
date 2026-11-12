@@ -12,20 +12,22 @@ declare(strict_types=1);
 namespace SMCstylus\ProductFeed\Model\Writer;
 
 use SMCstylus\ProductFeed\Model\Feed;
+use SMCstylus\ProductFeed\Model\Output\GoogleItemGuard;
 use SMCstylus\ProductFeed\Model\Product\Row;
 use SMCstylus\ProductFeed\Model\Source\Resolver;
 
 /** Resolves a product row against the feed definitions so the writers stay pure. */
 class RowBuilder
 {
-    public function __construct(private readonly Resolver $resolver)
+    public function __construct(private readonly Resolver $resolver, private readonly GoogleItemGuard $guard)
     {
     }
 
     /** @return array<int, array{def: \SMCstylus\ProductFeed\Model\Field\Definition, value: string|array}> */
     public function build(Row $row, Feed $feed): array
     {
-        return $this->walk($row, $feed, $feed->getFields());
+        // Google sale/availability sanity on the finished row; CSV keeps its columns, XML drops the elements
+        return $this->guard->apply($this->walk($row, $feed, $feed->getFields()), $feed->getChannel() === 'google', $feed->getFormat() !== 'xml');
     }
 
     private function walk(Row $row, Feed $feed, array $defs): array
