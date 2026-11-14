@@ -13,6 +13,7 @@
       layout="admin-1column"
       xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <update handle="smc_admin_page"/>
+    <update handle="smcproductfeed_nav"/>
     <head>
         <css src="SMCstylus_ProductFeed::css/category.css"/>
     </head>

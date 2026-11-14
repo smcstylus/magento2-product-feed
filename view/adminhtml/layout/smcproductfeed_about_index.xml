@@ -12,6 +12,7 @@
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <update handle="smc_admin_page"/>
+    <update handle="smcproductfeed_nav"/>
     <body>
         <referenceContainer name="content">
             <block class="SMCstylus\ProductFeed\Block\Adminhtml\About\Index" name="smcstylus_productfeed_about" template="SMCstylus_MainCore::about.phtml"/>

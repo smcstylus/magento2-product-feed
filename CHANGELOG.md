@@ -4,6 +4,17 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.5.0] - 2026-11-14
+
+### Added
+
+- Admin: a tab bar at the top of every page of the module, with the same entries as its menu and in the same order (also on its Settings page in Stores > Configuration). The current page is marked, and an admin only sees the tabs of the pages their role may open.
+- Requires SMCstylus_MainCore 1.30.5 or later (the tab bar, with the page buttons on the same row).
+
+### Changed
+
+- Admin menu: Calculated Fields needs only the View permission, the same as the page itself (saving still needs Edit), so a read-only role sees it in the menu and in the tabs.
+
 ## [1.4.0] - 2026-11-11
 
 ### Added

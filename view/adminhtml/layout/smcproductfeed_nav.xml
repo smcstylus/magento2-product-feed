@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_ProductFeed – Module tabs on the admin pages.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-feed
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="page.main.actions">
+            <block class="SMCstylus\MainCore\Block\Adminhtml\ModuleNav" name="smcproductfeed.module.nav" before="-">
+                <arguments>
+                    <argument name="menu_id" xsi:type="string">SMCstylus_ProductFeed::section</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>
