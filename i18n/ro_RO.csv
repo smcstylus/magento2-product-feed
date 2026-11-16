@@ -657,3 +657,5 @@ the column name is empty,numele coloanei este gol
 "<%1> placeholder needs source=""kind|code"" or attribute=""group|code""","înlocuitorul din <%1> cere source=""tip|cod"" sau attribute=""grup|cod"""
 line %1,linia %1
 The feed has no fields; add them in the Content tab.,Feedul nu are câmpuri; adaugă-le în fila Conținut.
+Download feed,Descarcă feed-ul
+"Generate this feed now from the saved settings? Unsaved changes are lost. It is queued and runs within a minute.","Generezi acum feed-ul din setările salvate? Modificările nesalvate se pierd. Intră în coadă și rulează în cel mult un minut."

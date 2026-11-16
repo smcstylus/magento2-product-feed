@@ -657,3 +657,5 @@ the column name is empty,the column name is empty
 "<%1> placeholder needs source=""kind|code"" or attribute=""group|code""","<%1> placeholder needs source=""kind|code"" or attribute=""group|code"""
 line %1,line %1
 The feed has no fields; add them in the Content tab.,The feed has no fields; add them in the Content tab.
+Download feed,Download feed
+"Generate this feed now from the saved settings? Unsaved changes are lost. It is queued and runs within a minute.","Generate this feed now from the saved settings? Unsaved changes are lost. It is queued and runs within a minute."

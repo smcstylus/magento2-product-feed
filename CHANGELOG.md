@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.6.0] - 2026-11-16
+
+### Added
+
+- Feed editor: "Generate feed" and "Download feed" buttons next to Save. Generate queues the feed from its saved settings (runs within a minute) and comes back to the editor; Download opens the published file. Each button shows only to the roles that may use it, as in the feed list.
+
 ## [1.5.0] - 2026-11-14
 
 ### Added

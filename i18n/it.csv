@@ -657,3 +657,5 @@ the column name is empty,il nome della colonna è vuoto
 "<%1> placeholder needs source=""kind|code"" or attribute=""group|code""","il segnaposto in <%1> richiede source=""tipo|codice"" o attribute=""gruppo|codice"""
 line %1,riga %1
 The feed has no fields; add them in the Content tab.,Il feed non ha campi; aggiungili nella scheda Contenuto.
+Download feed,Scarica il feed
+"Generate this feed now from the saved settings? Unsaved changes are lost. It is queued and runs within a minute.","Generare ora il feed dalle impostazioni salvate? Le modifiche non salvate vanno perse. Viene messo in coda e parte entro un minuto."

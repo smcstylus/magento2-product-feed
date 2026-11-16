@@ -29,12 +29,16 @@ abstract class AbstractChange extends Action implements HttpPostActionInterface
 
     public function execute()
     {
+        $id = (int)$this->getRequest()->getParam('id');
         try {
-            $this->messageManager->addSuccessMessage($this->apply((int)$this->getRequest()->getParam('id')));
+            $this->messageManager->addSuccessMessage($this->apply($id));
         } catch (\Exception $e) {
             $this->messageManager->addErrorMessage($e->getMessage());
         }
-        return $this->resultRedirectFactory->create()->setPath('*/*/');
+        // the editor's buttons ask to come back to the feed
+        return $this->getRequest()->getParam('back') === 'edit'
+            ? $this->resultRedirectFactory->create()->setPath('*/*/edit', ['id' => $id])
+            : $this->resultRedirectFactory->create()->setPath('*/*/');
     }
 
     protected function userName(): string

@@ -657,3 +657,5 @@ the column name is empty,le nom de la colonne est vide
 "<%1> placeholder needs source=""kind|code"" or attribute=""group|code""","le marqueur de <%1> demande source=""type|code"" ou attribute=""groupe|code"""
 line %1,ligne %1
 The feed has no fields; add them in the Content tab.,Le flux n’a aucun champ ; ajoutez-en dans l’onglet Contenu.
+Download feed,Télécharger le flux
+"Generate this feed now from the saved settings? Unsaved changes are lost. It is queued and runs within a minute.","Générer ce flux maintenant à partir des réglages enregistrés ? Les modifications non enregistrées sont perdues. Il est mis en file et s’exécute sous une minute."

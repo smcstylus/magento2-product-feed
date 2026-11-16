@@ -71,6 +71,12 @@ $withErr = static fn(string $control, string $key) => $control . $err($key);
         </div>
         <div class="smcpf-ed-buttons">
             <a class="action-default" href="<?= $a($block->getUrl('smcproductfeed/feed/index')) ?>"><?= $e(__('Back to feeds')) ?></a>
+            <?php if ($block->allowed('generate')): ?>
+                <button type="submit" form="smcpf-act-generate" class="action-default" data-confirm="<?= $a(__('Generate this feed now from the saved settings? Unsaved changes are lost. It is queued and runs within a minute.')) ?>"><?= $e(__('Generate feed')) ?></button>
+            <?php endif; ?>
+            <?php if ($canEdit && $block->publicUrl() !== ''): ?>
+                <a class="action-default" href="<?= $a($block->publicUrl()) ?>" target="_blank" rel="noopener"><?= $e(__('Download feed')) ?></a>
+            <?php endif; ?>
             <?php if ($canEdit): ?>
                 <button type="submit" form="smcpf-edit-form" class="action-primary" data-save><span><?= $e(__('Save')) ?></span></button>
             <?php endif; ?>
@@ -378,6 +384,9 @@ $withErr = static fn(string $control, string $key) => $control . $err($key);
         </section>
     </form>
 
+    <?php if ($block->allowed('generate')): ?>
+        <form id="smcpf-act-generate" method="post" action="<?= $a($block->url('generate', ['back' => 'edit'])) ?>"><input type="hidden" name="form_key" value="<?= $a($block->getFormKey()) ?>"></form>
+    <?php endif; ?>
     <?php if ($canManage): ?>
         <form id="smcpf-act-token" method="post" action="<?= $a($block->url('regenerateToken')) ?>"><input type="hidden" name="form_key" value="<?= $a($block->getFormKey()) ?>"></form>
         <form id="smcpf-act-hostkey" method="post" action="<?= $a($block->url('clearHostKey')) ?>"><input type="hidden" name="form_key" value="<?= $a($block->getFormKey()) ?>"></form>

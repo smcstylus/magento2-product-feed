@@ -2,7 +2,7 @@
     "name": "smcstylus/module-product-feed",
     "description": "SMCstylus Product Feed (Magento 2) – build the product feeds for Google, Facebook and other channels on a schedule, and never publish a broken file.",
     "type": "magento2-module",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "license": "MIT",
     "require": {
         "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0",
@@ -55,7 +55,7 @@
                 "docs": "https://github.com/smcstylus/magento2-product-feed#readme",
                 "changelog": "https://github.com/smcstylus/magento2-product-feed/blob/main/CHANGELOG.md"
             },
-            "release_date": "2026-11-14",
+            "release_date": "2026-11-16",
             "magento": {
                 "min": "2.4.6",
                 "maxTested": "2.4.6-p15"

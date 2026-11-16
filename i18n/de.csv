@@ -657,3 +657,5 @@ the column name is empty,der Spaltenname ist leer
 "<%1> placeholder needs source=""kind|code"" or attribute=""group|code""","der Platzhalter in <%1> braucht source=""Art|Code"" oder attribute=""Gruppe|Code"""
 line %1,Zeile %1
 The feed has no fields; add them in the Content tab.,Der Feed hat keine Felder; fügen Sie sie im Tab Inhalt hinzu.
+Download feed,Feed herunterladen
+"Generate this feed now from the saved settings? Unsaved changes are lost. It is queued and runs within a minute.","Feed jetzt aus den gespeicherten Einstellungen erzeugen? Nicht gespeicherte Änderungen gehen verloren. Er wird eingereiht und läuft innerhalb einer Minute."
