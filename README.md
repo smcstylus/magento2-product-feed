@@ -135,6 +135,7 @@ Left behind: the tables `smcstylus_product_feed*`, the settings under `smc_produ
 - Repository: <https://github.com/smcstylus/magento2-product-feed>
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Issues: <https://github.com/smcstylus/magento2-product-feed/issues>
+- Packagist: <https://packagist.org/packages/smcstylus/module-product-feed>
 
 ## License
 
