@@ -74,6 +74,8 @@ bin/magento setup:static-content:deploy <your admin locales>   # production mode
 bin/magento cache:flush
 ```
 
+**Update:** `composer update smcstylus/module-product-feed`, then `bin/magento setup:upgrade`, `setup:di:compile` and `setup:static-content:deploy` (production mode) and `cache:flush`.
+
 Developer mode: static files keep one version number and browsers cache them for a year, so after an update that changes `editor.js` or the CSS, write a new Unix time into `pub/static/deployed_version.txt` (or hard-reload once).
 
 This also installs SMCstylus Main Core, which the module needs. Then, on first run:
