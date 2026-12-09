@@ -3,15 +3,15 @@
 /**
  * SMCstylus_ProductFeed – Module Declaration.
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-product-feed
  */
 -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
-    <module name="SMCstylus_ProductFeed" setup_version="1.6.0">
+    <module name="SMCstylus_ProductFeed" setup_version="1.6.1">
         <sequence>
             <module name="Magento_Catalog"/>
             <module name="Magento_InventorySalesApi"/>
